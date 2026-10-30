@@ -28,3 +28,5 @@ xfer: ind vs lgbm [all] n=53787108: daily 94.91 vs 88.09 d=+6.825 | pooled 95.84
 xfer: indqsd vs lgbm [all] n=53787108: daily 95.29 vs 88.09 d=+7.198 | pooled 96.223 vs 88.874 d=+7.349 | better 0.0% of 41d p=9.1e-13
 xfer: seq vs q [all] n=53787108: daily 94.50 vs 85.71 d=+8.792 | pooled 95.400 vs 86.460 d=+8.940 | better 0.0% of 41d p=9.1e-13
 xfer: ind vs q [all] n=53787108: daily 94.91 vs 85.71 d=+9.204 | pooled 95.848 vs 86.460 d=+9.389 | better 0.0% of 41d p=9.1e-13
+xfer: indqsd vs q [all] n=53787108: daily 95.29 vs 85.71 d=+9.577 | pooled 96.223 vs 86.460 d=+9.764 | better 0.0% of 41d p=9.1e-13
+exit code 0
