@@ -12,6 +12,7 @@ jobs/logs/
 *.o[0-9]*
 # reference papers are copyrighted; keep local only
 research papers/
+
 # manuscripts, notes and generated figures stay local
 /paper/
 /paper_mdpi/
