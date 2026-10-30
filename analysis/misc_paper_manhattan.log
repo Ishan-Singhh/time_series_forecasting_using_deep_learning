@@ -1,0 +1,34 @@
+robustness rows 25608377
+  analysis/stgnn_mta_drop0: 96.764
+  analysis/stgnn_mta_drop25: 97.476
+  analysis/stgnn_mta_drop50: 99.335
+  analysis/stgnn_mta_drop75: 102.733
+  analysis/stgnn_mta_drop90: 105.890
+  analysis/stgnn_mta_q_drop0: 96.676
+  analysis/stgnn_mta_q_drop25: 97.387
+  analysis/stgnn_mta_q_drop50: 99.204
+  analysis/stgnn_mta_q_drop75: 102.110
+  analysis/stgnn_mta_q_drop90: 105.032
+  analysis/gwnet_mta_drop0: 96.890
+  analysis/gwnet_mta_drop25: 97.220
+  analysis/gwnet_mta_drop50: 98.602
+  analysis/gwnet_mta_drop75: 101.170
+  analysis/gwnet_mta_drop90: 102.779
+  analysis/stgnn_mta_qsdrop_drop0: 97.029
+  analysis/stgnn_mta_qsdrop_drop25: 97.139
+  analysis/stgnn_mta_qsdrop_drop50: 97.333
+  analysis/stgnn_mta_qsdrop_drop75: 97.711
+  analysis/stgnn_mta_qsdrop_drop90: 98.426
+  seq_mta: 98.875
+  mta_cal: 116.087
+analysis/rashvand_mlp (h1, n=1739645): vs GPS MAE 38.24 RMSE 67.82 | vs MTA MAE 35.75 RMSE 84.21
+analysis/rashvand_mlp_mtalabel (h1, n=1739645): vs GPS MAE 43.69 RMSE 71.74 | vs MTA MAE 33.46 RMSE 81.27
+stgnn_mta_q: n=25608377 MAE 96.676 median bias -3.49 within60 49.29 within120 73.56
+stgnn_mta_q_s1: n=25608377 MAE 96.486 median bias -2.87 within60 49.29 within120 73.61
+stgnn_mta_q_s2: n=25608377 MAE 96.664 median bias -2.51 within60 49.18 within120 73.46
+mta: n=25608377 MAE 117.846 median bias -3.98 within60 43.24 within120 67.91
+mta_cal: n=25608377 MAE 116.087 median bias +7.43 within60 43.28 within120 67.84
+hist_avg: n=25608377 MAE 115.342 median bias +3.72 within60 44.05 within120 68.07
+lgbm_mta: n=25608377 MAE 99.060 median bias -2.76 within60 48.73 within120 72.94
+test days 41 2026-09-01 2026-10-11
+exit code 0

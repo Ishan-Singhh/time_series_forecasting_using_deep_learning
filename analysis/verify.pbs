@@ -1,0 +1,14 @@
+#PBS -N verify_paper
+#PBS -l select=1:ncpus=40:mem=200gb,walltime=06:00:00
+#PBS -q workq
+#PBS -j oe
+#
+# Recompute the paper's numbers from saved predictions. Submit from the repo root:
+#   qsub -v SCRIPT=paired_paper analysis/verify.pbs
+#   qsub -v SCRIPT=paired_paper,BUS_ETA_BOROUGH=brooklyn analysis/verify.pbs
+cd "${PBS_O_WORKDIR}"
+source /apps/anaconda3/bin/activate bus_eta
+export PYTHONUNBUFFERED=1
+LOG="analysis/${SCRIPT}_${BUS_ETA_BOROUGH:-manhattan}.log"
+python "analysis/${SCRIPT}.py" > "$LOG" 2>&1
+echo "exit code $?" >> "$LOG"
