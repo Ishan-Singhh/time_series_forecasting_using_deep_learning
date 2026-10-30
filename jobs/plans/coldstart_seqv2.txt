@@ -1,0 +1,5 @@
+# No-graph control with the same inputs as the inductive cold-start model (nn_v2: school day +
+# segment attributes as token inputs), so inductive vs no graph changes only the graph.
+seq_mta_v2_ho_abl 0 --data nn_v2 --no-graph --holdout-routes M102 M7 M14D+ M5 M15+ M42 --ablate-p 0.3
+seq_mta_v2_ho_abl_s1 1 --data nn_v2 --no-graph --holdout-routes M102 M7 M14D+ M5 M15+ M42 --ablate-p 0.3
+seq_mta_v2_ho_abl_s2 2 --data nn_v2 --no-graph --holdout-routes M102 M7 M14D+ M5 M15+ M42 --ablate-p 0.3

@@ -12,6 +12,9 @@ Figures:
   permutation MAE increase when one input group is shuffled on test
   tod         MAE and graph gain by hour of day
   map         the segment graph of Manhattan, coloured by the graph gain per segment
+
+Every figure is computed on the main table's rows (MTA's published prediction present), and
+the graph gain (tod, map) compares the L1 model with and without the graph, nothing else changed.
   trip        one worked departure: actual vs predicted arrival times with 90% interval
 """
 import argparse
@@ -154,7 +157,7 @@ PERM = [("rt", "Real-time segment estimate"), ("schedule", "Schedule / distances
 
 
 def build_permutation() -> pl.DataFrame:
-    cols = ["stgnn_mta"] + [f"analysis/stgnn_mta_perm_{g}" for g, _ in PERM]
+    cols = ["stgnn_mta"] + [f"analysis/stgnn_mta_perm_{g}" for g, _ in PERM] + ["mta"]
     df = load_common(cols)
     base = df.select((pl.col("stgnn_mta") - pl.col("y")).abs().mean()).item()
     return pl.DataFrame([{"group": g, "label": lab, "base": base,
@@ -178,12 +181,15 @@ def plot_permutation(d: pl.DataFrame) -> None:
 
 # ---------------------------------------------------------------- time of day
 TOD = [MAIN, "seq_mta", "lgbm_mta", "mta_cal"]
+GAIN = ("stgnn_mta", "seq_mta")  # graph gain like for like: L1 loss with vs without the graph
+SEEDED.add(GAIN[0])
 
 
 def build_tod() -> pl.DataFrame:
-    cols = [s for m in TOD for s in seeds(m)]
-    df = load_common(cols).with_columns(*seed_mean_abs(TOD), pl.col("tod_hour").floor().cast(pl.Int8).alias("hour"))
-    return df.group_by("hour").agg(pl.len().alias("n"), *[pl.col(m).mean() for m in TOD]).sort("hour")
+    ms = TOD + [GAIN[0]]
+    cols = [s for m in ms for s in seeds(m)]
+    df = load_common(cols).with_columns(*seed_mean_abs(ms), pl.col("tod_hour").floor().cast(pl.Int8).alias("hour"))
+    return df.group_by("hour").agg(pl.len().alias("n"), *[pl.col(m).mean() for m in ms]).sort("hour")
 
 
 def plot_tod(d: pl.DataFrame) -> None:
@@ -195,7 +201,7 @@ def plot_tod(d: pl.DataFrame) -> None:
     a.set_ylabel("MAE (s)")
     a.legend(frameon=False, ncol=4, loc="lower center", bbox_to_anchor=(0.5, 1.0), columnspacing=1.0,
              handlelength=1.5)
-    b.bar(hr, d["seq_mta"] - d[MAIN], color="#D55E00", width=0.75)
+    b.bar(hr, d[GAIN[1]] - d[GAIN[0]], color="#D55E00", width=0.75)
     b.set(xlabel="Hour of day (issue time)", ylabel="Graph gain (s)", xticks=range(0, 24, 3))
     save(fig, "tod")
 
@@ -205,17 +211,17 @@ MIN_N_SEG = 500
 
 
 def build_map() -> pl.DataFrame:
-    """Graph gain per segment: no-graph minus ours (seed-averaged absolute error) over every
-    prediction whose target stop k + h is reached through that segment, all horizons."""
+    """Graph gain per segment: no-graph minus graph L1 model (seed-averaged absolute error) over
+    every prediction whose target stop k + h is reached through that segment, all horizons."""
     from bus_eta.features import stop_segments
-    cols = seeds(MAIN) + seeds("seq_mta")
-    df = (load_common(cols).with_columns(seed_mean_abs([MAIN, "seq_mta"]))
+    g, s = GAIN
+    cols = seeds(g) + seeds(s) + ["mta"]
+    df = (load_common(cols).with_columns(seed_mean_abs([g, s]))
           .with_columns((pl.col("k") + pl.col("h")).cast(pl.Int32).alias("stop_idx"))
-          .select("trip_id", "stop_idx", MAIN, "seq_mta"))
+          .select("trip_id", "stop_idx", pl.col(g).alias("ours"), pl.col(s).alias("seq")))
     seg = stop_segments().with_columns(pl.col("stop_idx").cast(pl.Int32)).collect()
     per = (df.join(seg, on=["trip_id", "stop_idx"], how="inner").group_by("node")
-           .agg(pl.len().alias("n"), pl.col(MAIN).mean().alias("ours"),
-                pl.col("seq_mta").mean().alias("seq")))
+           .agg(pl.len().alias("n"), pl.col("ours").mean(), pl.col("seq").mean()))
     nodes = pl.read_parquet(INTERIM / "graph" / "nodes.parquet").select("node", "x0", "y0", "x1", "y1", "n_routes")
     return (nodes.with_columns(pl.col("node").cast(pl.Int64)).join(per, on="node", how="left")
             .with_columns((pl.col("seq") - pl.col("ours")).alias("gain")))
@@ -243,7 +249,7 @@ def plot_map(d: pl.DataFrame) -> None:
     a.text(x0 + 1, y0 + 0.3, "2 km", ha="center", fontsize=7)
     a.text(x0, a.get_ylim()[1], "Manhattan north \u2191", fontsize=7, va="top")
     cb = fig.colorbar(lc, ax=a, shrink=0.6, pad=0.02)
-    cb.set_label("Graph gain (s): no-graph MAE minus ours")
+    cb.set_label("Graph gain (s): MAE without minus with the graph")
     pos = (ok["gain"] > 0).mean()
     a.set_title(f"{ok.height:,} segments with \u2265{MIN_N_SEG} predictions; graph helps on {pos:.0%}")
     save(fig, "map")

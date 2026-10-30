@@ -1,0 +1,8 @@
+orig vs seq [all] n=53787108: daily 85.71 vs 87.76 d=-2.050 | pooled 86.469 vs 88.587 d=-2.118 | better 100.0% of 41d p=9.1e-13
+orig vs seq [h1] n=3124290: daily 23.72 vs 24.15 d=-0.435 | pooled 23.942 vs 24.381 d=-0.439 | better 100.0% of 41d p=9.1e-13
+orig vs seq [h2-5] n=13401415: daily 47.18 vs 48.04 d=-0.863 | pooled 47.637 vs 48.520 d=-0.883 | better 100.0% of 41d p=9.1e-13
+orig vs seq [h6-10] n=14638177: daily 79.79 vs 81.48 d=-1.694 | pooled 80.547 vs 82.291 d=-1.744 | better 100.0% of 41d p=9.1e-13
+orig vs seq [h11-15] n=12380249: daily 109.24 vs 111.97 d=-2.727 | pooled 110.188 vs 113.012 d=-2.824 | better 100.0% of 41d p=9.1e-13
+orig vs seq [h16-20] n=10242977: daily 135.13 vs 138.92 d=-3.785 | pooled 136.144 vs 140.071 d=-3.927 | better 100.0% of 41d p=9.1e-13
+hist_avg vs mta [all] n=53787108: daily 107.79 vs 102.99 d=+4.798 | pooled 109.028 vs 104.071 d=+4.957 | better 4.9% of 41d p=4.5e-12
+exit code 0

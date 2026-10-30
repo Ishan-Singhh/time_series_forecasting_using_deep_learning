@@ -1,0 +1,7 @@
+cold: seq_v2 vs seq_ho [all] n=5195337: daily 103.87 vs 103.71 d=+0.156 | pooled 103.675 vs 103.511 d=+0.163 | better 41.5% of 41d p=0.21
+cold: ind vs seq_v2 [all] n=5195337: daily 101.45 vs 103.87 d=-2.422 | pooled 101.304 vs 103.675 d=-2.371 | better 97.6% of 41d p=1.8e-12
+cold: indnone vs seq_v2 [all] n=5195337: daily 101.65 vs 103.87 d=-2.217 | pooled 101.538 vs 103.675 d=-2.137 | better 100.0% of 41d p=9.1e-13
+cold: indlen vs seq_v2 [all] n=5195337: daily 101.41 vs 103.87 d=-2.455 | pooled 101.303 vs 103.675 d=-2.372 | better 100.0% of 41d p=9.1e-13
+cold: indqsd vs seq_v2 [all] n=5195337: daily 102.06 vs 103.87 d=-1.807 | pooled 101.899 vs 103.675 d=-1.776 | better 100.0% of 41d p=9.1e-13
+seq_v2 held out: n=5195337 MAE 103.67 +- 0.12 RMSE 169.5
+exit code 0
