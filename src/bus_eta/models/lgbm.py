@@ -19,7 +19,7 @@ import polars as pl
 
 from bus_eta.config import PROCESSED, SPLITS, n_cpus
 from bus_eta.evaluate import KEY, PREDS
-from bus_eta.features import CATEGORICAL, EVAL_FRAC, feature_columns, load
+from bus_eta.features import CATEGORICAL, EVAL_FRAC, RANDSPLIT_SCORED_FRAC, feature_columns, load
 
 MODELS = PROCESSED / "models"
 
@@ -54,6 +54,8 @@ def main() -> None:
                    help="leave test issues whose service_date is before the test range (late trips of Aug 31 "
                         "in the Sep 1 file) out of scoring; random-split models trained before that fix saw them")
     args = p.parse_args()
+    # the random-split model trains on the unscored 75% of the test period (features.load)
+    assert args.split == "chrono" or EVAL_FRAC == RANDSPLIT_SCORED_FRAC, "random split is scored on its 25% only"
     if args.predict_only:
         meta = json.loads((MODELS / f"{args.name}.json").read_text())
         saved = meta["args"]

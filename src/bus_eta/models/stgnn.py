@@ -25,6 +25,12 @@ Test-time analyses of a trained checkpoint (no training; writes preds/analysis/<
     python -m bus_eta.models.stgnn --eval-only stgnn_mta --permute weather --name stgnn_mta_perm_weather
     python -m bus_eta.models.stgnn --eval-only stgnn_mta_q --split val --name stgnn_mta_q_val   # + y, for conformal
 
+Full test period (the main results score a 25% sample of test issues): pack the whole test
+period with the model's statistics, then rescore each checkpoint under its own name into preds_full/:
+    BUS_ETA_EVAL_FRAC=1 python -m bus_eta.models.stgnn_data --stats-from data/processed/nn/stats.json --out nn_full
+    BUS_ETA_EVAL_FRAC=1 python -m bus_eta.models.stgnn --eval-only stgnn_mta_q --test-pack nn_full --main-table \
+        --name stgnn_mta_q
+
 Zero-shot transfer: a checkpoint trained on another borough, scored on this one's test
 (only inductive or no-graph models; the test pack must use the source statistics, see
 stgnn_data --stats-from):
@@ -647,9 +653,20 @@ def evaluate_split(model, split, state, device, batch_size):
 
 
 @torch.no_grad()
-def predict(model, split, state, device, batch_size, with_y: bool = False) -> pl.DataFrame:
+def predict(model, split, state, device, batch_size, path: Path, with_y: bool = False) -> None:
+    """Write predictions to `path`, in chunks: the full test period has about 10^8 rows per model."""
     model.eval()
-    parts = []
+    parts, chunks, n = [], [], 0
+    tmp = path.with_name(path.stem + "_parts")
+    tmp.mkdir(parents=True, exist_ok=True)
+
+    def flush():
+        if parts:
+            f = tmp / f"{len(chunks):05d}.parquet"
+            pl.concat(parts).write_parquet(f)
+            chunks.append(f)
+            parts.clear()
+
     for idx in split.batches(batch_size, False, np.random.default_rng(0)):
         b = to_device(split, idx, device)
         with torch.autocast("cuda", dtype=torch.bfloat16, enabled=device.type == "cuda"):
@@ -665,7 +682,15 @@ def predict(model, split, state, device, batch_size, with_y: bool = False) -> pl
         if with_y:                                                    # val has no _truth file
             cols["y"] = b["y"].cpu().numpy()[r, h]
         parts.append(pl.DataFrame(cols))
-    return pl.concat(parts)
+        n += len(r)
+        if sum(p.height for p in parts) >= 10_000_000:
+            flush()
+    flush()
+    pl.scan_parquet([str(f) for f in chunks]).sink_parquet(path)
+    for f in chunks:
+        f.unlink()
+    tmp.rmdir()
+    print(f"wrote {n:,} predictions to {path}", flush=True)
 
 
 ISSUE_GROUPS = {
@@ -688,7 +713,14 @@ def eval_only(args) -> None:
     models = xfer / "processed" / "models" if xfer else MODELS
     src = json.loads((models / f"{args.eval_only}.json").read_text())["args"]
     global NN
-    NN = PROCESSED / (args.transfer_pack if xfer else src.get("data", "nn"))
+    NN = PROCESSED / (args.transfer_pack if xfer else args.test_pack or src.get("data", "nn"))
+    if args.test_pack:
+        # a test-only pack of this borough (e.g. the full test period) made with the model's own
+        # statistics and route list: stgnn_data --stats-from <its pack>/stats.json --out <test_pack>
+        assert not xfer and args.split == "test"
+        packed_from = json.loads((NN / "stats.json").read_text()).get("stats_from", "")
+        assert Path(packed_from).resolve() == (PROCESSED / src.get("data", "nn") / "stats.json").resolve(), \
+            f"{NN} was packed with {packed_from!r}, not the model's statistics"
     if xfer:
         assert args.transfer_pack and args.split == "test", "--transfer-from needs --transfer-pack, test only"
         assert src.get("inductive") or src["no_graph"], "only inductive or no-graph models transfer"
@@ -744,12 +776,15 @@ def eval_only(args) -> None:
             assert state is not None, "--permute graph needs a graph model"
             state.permute_bins(test.bin.numpy(), args.seed)
     bs = args.batch_size if args.batch_size > 0 else auto_batch_size(device)
-    mae = evaluate_split(model, test, state, device, 4 * bs)
-    print(f"{args.name}: {args.split} MAE {mae:.2f}s (from {args.eval_only}, state_drop={args.state_drop}, "
-          f"permute={args.permute})", flush=True)
-    out = PREDS / "analysis"              # kept out of the main table; evaluate with --models analysis/<name>
+    if not args.test_pack:   # full-test rescoring is scored by evaluate; skip the extra pass
+        mae = evaluate_split(model, test, state, device, 4 * bs)
+        print(f"{args.name}: {args.split} MAE {mae:.2f}s (from {args.eval_only}, state_drop={args.state_drop}, "
+              f"permute={args.permute})", flush=True)
+    # kept out of the main table (evaluate with --models analysis/<name>), unless --main-table:
+    # rescoring a main-table checkpoint on another test pack under its own name
+    out = PREDS if args.main_table else PREDS / "analysis"
     out.mkdir(parents=True, exist_ok=True)
-    predict(model, test, state, device, 4 * bs, with_y=args.split == "val").write_parquet(out / f"{args.name}.parquet")
+    predict(model, test, state, device, 4 * bs, out / f"{args.name}.parquet", with_y=args.split == "val")
 
 
 def main() -> None:
@@ -784,6 +819,9 @@ def main() -> None:
     p.add_argument("--split", choices=["test", "val"], default="test", help="eval-only: split to predict")
     p.add_argument("--transfer-from", help="eval-only: data root of the borough the checkpoint was trained on")
     p.add_argument("--transfer-pack", help="eval-only transfer: pack of this borough made with the source stats")
+    p.add_argument("--test-pack", help="eval-only: test-only pack of this borough made with the model's stats "
+                                       "(e.g. nn_full, the full test period with BUS_ETA_EVAL_FRAC=1)")
+    p.add_argument("--main-table", action="store_true", help="eval-only: write to preds/ instead of preds/analysis/")
     args = p.parse_args()
     assert not args.quantiles or 0.5 in args.quantiles, "--quantiles must include 0.5"
     args.quantiles = sorted(args.quantiles)
@@ -870,7 +908,7 @@ def main() -> None:
     model.load_state_dict(torch.load(ckpt, map_location=device))
     out = PREDS / "analysis" if args.holdout_routes else PREDS   # cold-start runs stay out of the main table
     out.mkdir(parents=True, exist_ok=True)
-    predict(model, test, state, device, 4 * args.batch_size).write_parquet(out / f"{args.name}.parquet")
+    predict(model, test, state, device, 4 * args.batch_size, out / f"{args.name}.parquet")
     (MODELS / f"{args.name}.json").write_text(json.dumps({"args": vars(args), "best_val_mae": best,
                                                           "seen_nodes": None if seen is None else seen.tolist()}))
     print("wrote test predictions", flush=True)

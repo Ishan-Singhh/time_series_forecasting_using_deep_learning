@@ -1,0 +1,89 @@
+# Full-test rescoring, Manhattan (BUS_ETA_EVAL_FRAC=1): every checkpoint the paper reports, scored
+# on the whole test period. Needs jobs/rescore_full.pbs first (packs nn_full, nn_v2_full).
+#   qsub -v PLAN=jobs/plans/full_manhattan.txt,BUS_ETA_EVAL_FRAC=1,BATCH=1024 jobs/stgnn.pbs
+# main table
+stgnn_mta_q 0 --eval-only stgnn_mta_q --test-pack nn_full --main-table
+stgnn_mta_q_s1 0 --eval-only stgnn_mta_q_s1 --test-pack nn_full --main-table
+stgnn_mta_q_s2 0 --eval-only stgnn_mta_q_s2 --test-pack nn_full --main-table
+seq_mta 0 --eval-only seq_mta --test-pack nn_full --main-table
+seq_mta_s1 0 --eval-only seq_mta_s1 --test-pack nn_full --main-table
+seq_mta_s2 0 --eval-only seq_mta_s2 --test-pack nn_full --main-table
+stgnn_mta 0 --eval-only stgnn_mta --test-pack nn_full --main-table
+stgnn_mta_s1 0 --eval-only stgnn_mta_s1 --test-pack nn_full --main-table
+stgnn_mta_s2 0 --eval-only stgnn_mta_s2 --test-pack nn_full --main-table
+gwnet_mta 0 --eval-only gwnet_mta --test-pack nn_full --main-table
+gwnet_mta_s1 0 --eval-only gwnet_mta_s1 --test-pack nn_full --main-table
+gwnet_mta_s2 0 --eval-only gwnet_mta_s2 --test-pack nn_full --main-table
+stgnn_mta_qsdrop 0 --eval-only stgnn_mta_qsdrop --test-pack nn_full --main-table
+stgnn_mta_qsdrop_s1 0 --eval-only stgnn_mta_qsdrop_s1 --test-pack nn_full --main-table
+stgnn_mta_qsdrop_s2 0 --eval-only stgnn_mta_qsdrop_s2 --test-pack nn_full --main-table
+gwnet_mta_q 0 --eval-only gwnet_mta_q --test-pack nn_full --main-table
+gwnet_mta_q_s1 0 --eval-only gwnet_mta_q_s1 --test-pack nn_full --main-table
+gwnet_mta_q_s2 0 --eval-only gwnet_mta_q_s2 --test-pack nn_full --main-table
+dcrnn_mta 0 --eval-only dcrnn_mta --test-pack nn_full --main-table
+dcrnn_mta_s1 0 --eval-only dcrnn_mta_s1 --test-pack nn_full --main-table
+dcrnn_mta_s2 0 --eval-only dcrnn_mta_s2 --test-pack nn_full --main-table
+a3tgcn_mta 0 --eval-only a3tgcn_mta --test-pack nn_full --main-table
+a3tgcn_mta_s1 0 --eval-only a3tgcn_mta_s1 --test-pack nn_full --main-table
+a3tgcn_mta_s2 0 --eval-only a3tgcn_mta_s2 --test-pack nn_full --main-table
+staeformer_mta 0 --eval-only staeformer_mta --test-pack nn_full --main-table
+staeformer_mta_s1 0 --eval-only staeformer_mta_s1 --test-pack nn_full --main-table
+staeformer_mta_s2 0 --eval-only staeformer_mta_s2 --test-pack nn_full --main-table
+convlstm_mta_e20 0 --eval-only convlstm_mta_e20 --test-pack nn_full --main-table
+convlstm_mta_e20_s1 0 --eval-only convlstm_mta_e20_s1 --test-pack nn_full --main-table
+convlstm_mta_e20_s2 0 --eval-only convlstm_mta_e20_s2 --test-pack nn_full --main-table
+stgnn_no_mta 0 --eval-only stgnn_no_mta --test-pack nn_full --main-table
+stgnn_no_mta_s1 0 --eval-only stgnn_no_mta_s1 --test-pack nn_full --main-table
+stgnn_no_mta_s2 0 --eval-only stgnn_no_mta_s2 --test-pack nn_full --main-table
+seq_no_mta 0 --eval-only seq_no_mta --test-pack nn_full --main-table
+seq_no_mta_s1 0 --eval-only seq_no_mta_s1 --test-pack nn_full --main-table
+seq_no_mta_s2 0 --eval-only seq_no_mta_s2 --test-pack nn_full --main-table
+tgcn_mta 0 --eval-only tgcn_mta --test-pack nn_full --main-table
+# missing network data (seed 0; drop0 = the main-table file)
+stgnn_mta_drop25 0 --eval-only stgnn_mta --test-pack nn_full --state-drop 0.25
+stgnn_mta_drop50 0 --eval-only stgnn_mta --test-pack nn_full --state-drop 0.50
+stgnn_mta_drop75 0 --eval-only stgnn_mta --test-pack nn_full --state-drop 0.75
+stgnn_mta_drop90 0 --eval-only stgnn_mta --test-pack nn_full --state-drop 0.90
+stgnn_mta_q_drop25 0 --eval-only stgnn_mta_q --test-pack nn_full --state-drop 0.25
+stgnn_mta_q_drop50 0 --eval-only stgnn_mta_q --test-pack nn_full --state-drop 0.50
+stgnn_mta_q_drop75 0 --eval-only stgnn_mta_q --test-pack nn_full --state-drop 0.75
+stgnn_mta_q_drop90 0 --eval-only stgnn_mta_q --test-pack nn_full --state-drop 0.90
+gwnet_mta_drop25 0 --eval-only gwnet_mta --test-pack nn_full --state-drop 0.25
+gwnet_mta_drop50 0 --eval-only gwnet_mta --test-pack nn_full --state-drop 0.50
+gwnet_mta_drop75 0 --eval-only gwnet_mta --test-pack nn_full --state-drop 0.75
+gwnet_mta_drop90 0 --eval-only gwnet_mta --test-pack nn_full --state-drop 0.90
+stgnn_mta_qsdrop_drop25 0 --eval-only stgnn_mta_qsdrop --test-pack nn_full --state-drop 0.25
+stgnn_mta_qsdrop_drop50 0 --eval-only stgnn_mta_qsdrop --test-pack nn_full --state-drop 0.50
+stgnn_mta_qsdrop_drop75 0 --eval-only stgnn_mta_qsdrop --test-pack nn_full --state-drop 0.75
+stgnn_mta_qsdrop_drop90 0 --eval-only stgnn_mta_qsdrop --test-pack nn_full --state-drop 0.90
+# permutation importance (L1, seed 0)
+stgnn_mta_perm_graph 0 --eval-only stgnn_mta --test-pack nn_full --permute graph
+stgnn_mta_perm_rt 0 --eval-only stgnn_mta --test-pack nn_full --permute rt
+stgnn_mta_perm_schedule 0 --eval-only stgnn_mta --test-pack nn_full --permute schedule
+stgnn_mta_perm_mta 0 --eval-only stgnn_mta --test-pack nn_full --permute mta
+stgnn_mta_perm_bus_state 0 --eval-only stgnn_mta --test-pack nn_full --permute bus_state
+stgnn_mta_perm_time 0 --eval-only stgnn_mta --test-pack nn_full --permute time
+stgnn_mta_perm_calendar_weather 0 --eval-only stgnn_mta --test-pack nn_full --permute calendar_weather
+stgnn_mta_perm_route 0 --eval-only stgnn_mta --test-pack nn_full --permute route
+stgnn_mta_perm_dow 0 --eval-only stgnn_mta --test-pack nn_full --permute dow
+# cold start (held-out routes)
+stgnn_mta_v2ind_ho_abl 0 --eval-only stgnn_mta_v2ind_ho_abl --test-pack nn_v2_full
+stgnn_mta_v2ind_ho_abl_s1 0 --eval-only stgnn_mta_v2ind_ho_abl_s1 --test-pack nn_v2_full
+stgnn_mta_v2ind_ho_abl_s2 0 --eval-only stgnn_mta_v2ind_ho_abl_s2 --test-pack nn_v2_full
+seq_mta_ho_abl 0 --eval-only seq_mta_ho_abl --test-pack nn_full
+seq_mta_ho_abl_s1 0 --eval-only seq_mta_ho_abl_s1 --test-pack nn_full
+seq_mta_ho_abl_s2 0 --eval-only seq_mta_ho_abl_s2 --test-pack nn_full
+seq_mta_v2_ho_abl 0 --eval-only seq_mta_v2_ho_abl --test-pack nn_v2_full
+seq_mta_v2_ho_abl_s1 0 --eval-only seq_mta_v2_ho_abl_s1 --test-pack nn_v2_full
+seq_mta_v2_ho_abl_s2 0 --eval-only seq_mta_v2_ho_abl_s2 --test-pack nn_v2_full
+stgnn_mta_v2indqsd_ho_abl 0 --eval-only stgnn_mta_v2indqsd_ho_abl --test-pack nn_v2_full
+stgnn_mta_v2indqsd_ho_abl_s1 0 --eval-only stgnn_mta_v2indqsd_ho_abl_s1 --test-pack nn_v2_full
+stgnn_mta_v2indqsd_ho_abl_s2 0 --eval-only stgnn_mta_v2indqsd_ho_abl_s2 --test-pack nn_v2_full
+gwnet_mta_ho_abl 0 --eval-only gwnet_mta_ho_abl --test-pack nn_full
+gwnet_mta_ho_abl_s1 0 --eval-only gwnet_mta_ho_abl_s1 --test-pack nn_full
+gwnet_mta_ho_abl_s2 0 --eval-only gwnet_mta_ho_abl_s2 --test-pack nn_full
+stgnn_mta_ho_abl 0 --eval-only stgnn_mta_ho_abl --test-pack nn_full
+stgnn_mta_ho_abl_s1 0 --eval-only stgnn_mta_ho_abl_s1 --test-pack nn_full
+stgnn_mta_ho_abl_s2 0 --eval-only stgnn_mta_ho_abl_s2 --test-pack nn_full
+stgnn_mta_v2indlen_ho_abl 0 --eval-only stgnn_mta_v2indlen_ho_abl --test-pack nn_v2_full
+stgnn_mta_v2indnone_ho_abl 0 --eval-only stgnn_mta_v2indnone_ho_abl --test-pack nn_v2_full

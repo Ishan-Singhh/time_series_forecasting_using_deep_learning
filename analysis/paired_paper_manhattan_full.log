@@ -1,0 +1,69 @@
+q vs mta [all] n=102417984: daily 96.42 vs 117.69 d=-21.270 | pooled 96.730 vs 117.963 d=-21.233 | better 100.0% of 41d p=9.1e-13
+orig vs mta [all] n=102417984: daily 96.62 vs 117.69 d=-21.078 | pooled 96.922 vs 117.963 d=-21.040 | better 100.0% of 41d p=9.1e-13
+qsdrop vs mta [all] n=102417984: daily 96.89 vs 117.69 d=-20.806 | pooled 97.196 vs 117.963 d=-20.767 | better 100.0% of 41d p=9.1e-13
+gwnet vs mta [all] n=102417984: daily 96.65 vs 117.69 d=-21.050 | pooled 96.965 vs 117.963 d=-20.998 | better 100.0% of 41d p=9.1e-13
+gwnet_q vs mta [all] n=102417984: daily 96.74 vs 117.69 d=-20.958 | pooled 97.066 vs 117.963 d=-20.897 | better 100.0% of 41d p=9.1e-13
+dcrnn vs mta [all] n=102417984: daily 97.42 vs 117.69 d=-20.278 | pooled 97.713 vs 117.963 d=-20.250 | better 100.0% of 41d p=9.1e-13
+a3tgcn vs mta [all] n=102417984: daily 97.71 vs 117.69 d=-19.984 | pooled 97.993 vs 117.963 d=-19.969 | better 100.0% of 41d p=9.1e-13
+tgcn vs mta [all] n=102417984: daily 97.73 vs 117.69 d=-19.963 | pooled 98.018 vs 117.963 d=-19.945 | better 100.0% of 41d p=9.1e-13
+seq vs mta [all] n=102417984: daily 98.71 vs 117.69 d=-18.988 | pooled 98.959 vs 117.963 d=-19.004 | better 100.0% of 41d p=9.1e-13
+staeformer vs mta [all] n=102417984: daily 98.80 vs 117.69 d=-18.890 | pooled 99.068 vs 117.963 d=-18.895 | better 100.0% of 41d p=9.1e-13
+convlstm vs mta [all] n=102417984: daily 99.24 vs 117.69 d=-18.455 | pooled 99.515 vs 117.963 d=-18.448 | better 100.0% of 41d p=9.1e-13
+lgbm vs mta [all] n=102417984: daily 98.99 vs 117.69 d=-18.705 | pooled 99.165 vs 117.963 d=-18.798 | better 100.0% of 41d p=9.1e-13
+hist_avg vs mta [all] n=102417984: daily 115.05 vs 117.69 d=-2.648 | pooled 115.428 vs 117.963 d=-2.535 | better 78.0% of 41d p=3e-06
+mta_cal vs mta [all] n=102417984: daily 116.01 vs 117.69 d=-1.688 | pooled 116.215 vs 117.963 d=-1.748 | better 90.2% of 41d p=2.2e-07
+q vs mta_cal [all] n=102417984: daily 96.42 vs 116.01 d=-19.582 | pooled 96.730 vs 116.215 d=-19.485 | better 100.0% of 41d p=9.1e-13
+q vs mta_cal [h1] n=6957514: daily 28.34 vs 38.46 d=-10.114 | pooled 28.545 vs 38.678 d=-10.133 | better 100.0% of 41d p=9.1e-13
+q vs mta_cal [h2-5] n=27962185: daily 56.62 vs 70.08 d=-13.459 | pooled 57.001 vs 70.433 d=-13.432 | better 100.0% of 41d p=9.1e-13
+q vs mta_cal [h6-10] n=28483751: daily 94.89 vs 113.01 d=-18.119 | pooled 95.328 vs 113.369 d=-18.041 | better 100.0% of 41d p=9.1e-13
+q vs mta_cal [h11-15] n=21962658: daily 126.66 vs 150.81 d=-24.148 | pooled 126.904 vs 150.887 d=-23.983 | better 100.0% of 41d p=9.1e-13
+q vs mta_cal [h16-20] n=17051876: daily 153.30 vs 183.44 d=-30.139 | pooled 153.177 vs 183.023 d=-29.846 | better 100.0% of 41d p=9.1e-13
+hist_avg vs mta_cal [all] n=102417984: daily 115.05 vs 116.01 d=-0.960 | pooled 115.428 vs 116.215 d=-0.787 | better 70.7% of 41d p=0.024
+q vs seq [all] n=102417984: daily 96.42 vs 98.71 d=-2.282 | pooled 96.730 vs 98.959 d=-2.229 | better 100.0% of 41d p=9.1e-13
+q vs seq [h1] n=6957514: daily 28.34 vs 28.84 d=-0.493 | pooled 28.545 vs 29.037 d=-0.492 | better 100.0% of 41d p=9.1e-13
+q vs seq [h2-5] n=27962185: daily 56.62 vs 57.73 d=-1.108 | pooled 57.001 vs 58.107 d=-1.106 | better 100.0% of 41d p=9.1e-13
+q vs seq [h6-10] n=28483751: daily 94.89 vs 97.06 d=-2.172 | pooled 95.328 vs 97.463 d=-2.135 | better 100.0% of 41d p=9.1e-13
+q vs seq [h11-15] n=21962658: daily 126.66 vs 129.82 d=-3.157 | pooled 126.904 vs 129.966 d=-3.061 | better 100.0% of 41d p=9.1e-13
+q vs seq [h16-20] n=17051876: daily 153.30 vs 157.34 d=-4.032 | pooled 153.177 vs 157.039 d=-3.862 | better 100.0% of 41d p=9.1e-13
+orig vs seq [all] n=102417984: daily 96.62 vs 98.71 d=-2.090 | pooled 96.922 vs 98.959 d=-2.036 | better 100.0% of 41d p=9.1e-13
+orig vs seq [h1] n=6957514: daily 28.36 vs 28.84 d=-0.476 | pooled 28.562 vs 29.037 d=-0.475 | better 100.0% of 41d p=9.1e-13
+orig vs seq [h2-5] n=27962185: daily 56.72 vs 57.73 d=-1.003 | pooled 57.107 vs 58.107 d=-1.000 | better 100.0% of 41d p=9.1e-13
+orig vs seq [h6-10] n=28483751: daily 95.07 vs 97.06 d=-1.993 | pooled 95.507 vs 97.463 d=-1.955 | better 100.0% of 41d p=9.1e-13
+orig vs seq [h11-15] n=21962658: daily 126.89 vs 129.82 d=-2.926 | pooled 127.138 vs 129.966 d=-2.828 | better 100.0% of 41d p=9.1e-13
+orig vs seq [h16-20] n=17051876: daily 153.68 vs 157.34 d=-3.654 | pooled 153.552 vs 157.039 d=-3.487 | better 100.0% of 41d p=9.1e-13
+stgnn_no_mta vs seq_no_mta [all] n=102417984: daily 96.90 vs 100.09 d=-3.194 | pooled 97.192 vs 100.295 d=-3.102 | better 100.0% of 41d p=9.1e-13
+stgnn_mta vs stgnn_no_mta [all] n=102417984: daily 96.62 vs 96.90 d=-0.281 | pooled 96.922 vs 97.192 d=-0.270 | better 100.0% of 41d p=9.1e-13
+seq_mta vs seq_no_mta [all] n=102417984: daily 98.71 vs 100.09 d=-1.385 | pooled 98.959 vs 100.295 d=-1.336 | better 100.0% of 41d p=9.1e-13
+lgbm_mta vs lgbm_no_mta [all] n=102417984: daily 98.99 vs 100.48 d=-1.490 | pooled 99.165 vs 100.632 d=-1.467 | better 100.0% of 41d p=9.1e-13
+q vs gwnet [all] n=102417984: daily 96.42 vs 96.65 d=-0.220 | pooled 96.730 vs 96.965 d=-0.235 | better 80.5% of 41d p=0.00027
+q vs gwnet_q [all] n=102417984: daily 96.42 vs 96.74 d=-0.313 | pooled 96.730 vs 97.066 d=-0.336 | better 78.0% of 41d p=2.6e-05
+q vs dcrnn [all] n=102417984: daily 96.42 vs 97.42 d=-0.992 | pooled 96.730 vs 97.713 d=-0.983 | better 100.0% of 41d p=9.1e-13
+q vs a3tgcn [all] n=102417984: daily 96.42 vs 97.71 d=-1.287 | pooled 96.730 vs 97.993 d=-1.264 | better 100.0% of 41d p=9.1e-13
+q vs tgcn [all] n=102417984: daily 96.42 vs 97.73 d=-1.307 | pooled 96.730 vs 98.018 d=-1.288 | better 100.0% of 41d p=9.1e-13
+q vs staeformer [all] n=102417984: daily 96.42 vs 98.80 d=-2.380 | pooled 96.730 vs 99.068 d=-2.338 | better 100.0% of 41d p=9.1e-13
+q vs convlstm [all] n=102417984: daily 96.42 vs 99.24 d=-2.815 | pooled 96.730 vs 99.515 d=-2.785 | better 100.0% of 41d p=9.1e-13
+q vs lgbm [all] n=102417984: daily 96.42 vs 98.99 d=-2.565 | pooled 96.730 vs 99.165 d=-2.435 | better 100.0% of 41d p=9.1e-13
+q vs orig [all] n=102417984: daily 96.42 vs 96.62 d=-0.192 | pooled 96.730 vs 96.922 d=-0.192 | better 85.4% of 41d p=1.5e-08
+q vs qsdrop [all] n=102417984: daily 96.42 vs 96.89 d=-0.464 | pooled 96.730 vs 97.196 d=-0.466 | better 95.1% of 41d p=2.3e-11
+q vs lgbm [all] n=102417984: daily 96.42 vs 98.99 d=-2.565 | pooled 96.730 vs 99.165 d=-2.435 | better 100.0% of 41d p=9.1e-13
+q vs lgbm [h1] n=6957514: daily 28.34 vs 28.20 d=+0.148 | pooled 28.545 vs 28.363 d=+0.182 | better 24.4% of 41d p=0.0025
+q vs lgbm [h2-5] n=27962185: daily 56.62 vs 57.57 d=-0.953 | pooled 57.001 vs 57.909 d=-0.908 | better 100.0% of 41d p=9.1e-13
+q vs lgbm [h6-10] n=28483751: daily 94.89 vs 97.37 d=-2.477 | pooled 95.328 vs 97.695 d=-2.367 | better 100.0% of 41d p=9.1e-13
+q vs lgbm [h11-15] n=21962658: daily 126.66 vs 130.50 d=-3.840 | pooled 126.904 vs 130.546 d=-3.641 | better 100.0% of 41d p=9.1e-13
+q vs lgbm [h16-20] n=17051876: daily 153.30 vs 158.15 d=-4.849 | pooled 153.177 vs 157.742 d=-4.565 | better 100.0% of 41d p=9.1e-13
+stgnn_mta vs gwnet [all] n=102417984: daily 96.62 vs 96.65 d=-0.029 | pooled 96.922 vs 96.965 d=-0.042 | better 58.5% of 41d p=0.34
+stgnn_mta vs dcrnn [all] n=102417984: daily 96.62 vs 97.42 d=-0.800 | pooled 96.922 vs 97.713 d=-0.790 | better 100.0% of 41d p=9.1e-13
+gwnet vs dcrnn [all] n=102417984: daily 96.65 vs 97.42 d=-0.772 | pooled 96.965 vs 97.713 d=-0.748 | better 97.6% of 41d p=4.5e-12
+staeformer vs seq [all] n=102417984: daily 98.80 vs 98.71 d=+0.098 | pooled 99.068 vs 98.959 d=+0.109 | better 36.6% of 41d p=0.1
+cold: ind vs seq_ho [all] n=20745947: daily 101.40 vs 103.65 d=-2.248 | pooled 101.296 vs 103.493 d=-2.198 | better 92.7% of 41d p=2.3e-11
+cold: ind vs lgbm_ho [all] n=20745947: daily 101.40 vs 105.39 d=-3.982 | pooled 101.296 vs 105.147 d=-3.851 | better 100.0% of 41d p=9.1e-13
+cold: ind vs stgnn_ho [all] n=20745947: daily 101.40 vs 111.33 d=-9.930 | pooled 101.296 vs 111.228 d=-9.933 | better 100.0% of 41d p=9.1e-13
+cold: ind vs gwnet_ho [all] n=20745947: daily 101.40 vs 109.32 d=-7.918 | pooled 101.296 vs 109.309 d=-8.014 | better 100.0% of 41d p=9.1e-13
+cold: ind vs indqsd [all] n=20745947: daily 101.40 vs 102.02 d=-0.613 | pooled 101.296 vs 101.892 d=-0.596 | better 87.8% of 41d p=3.4e-09
+cold: ind vs mta_cal [all] n=20745947: daily 101.40 vs 116.50 d=-15.095 | pooled 101.296 vs 116.200 d=-14.905 | better 100.0% of 41d p=9.1e-13
+cold: ind vs q trained [all] n=20745947: daily 101.40 vs 96.83 d=+4.572 | pooled 101.296 vs 96.717 d=+4.578 | better 0.0% of 41d p=9.1e-13
+cold: ind vs indnone [all] n=20745947: daily 101.40 vs 101.62 d=-0.217 | pooled 101.296 vs 101.535 d=-0.240 | better 70.7% of 41d p=0.014
+cold: ind vs indlen [all] n=20745947: daily 101.40 vs 101.36 d=+0.040 | pooled 101.296 vs 101.279 d=+0.017 | better 63.4% of 41d p=0.83
+cold: indnone vs seq_ho [all] n=20745947: daily 101.62 vs 103.65 d=-2.031 | pooled 101.535 vs 103.493 d=-1.958 | better 97.6% of 41d p=1.8e-12
+cold: gwnet_ho vs stgnn_ho [all] n=20745947: daily 109.32 vs 111.33 d=-2.012 | pooled 109.309 vs 111.228 d=-1.919 | better 95.1% of 41d p=1.3e-11
+exit code 0

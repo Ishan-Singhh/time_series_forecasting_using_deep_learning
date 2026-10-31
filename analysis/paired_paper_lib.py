@@ -1,7 +1,8 @@
 """Helpers for the paired-day comparisons (paired_paper.py, paired_extra.py).
 
 Every comparison is restricted to rows where MTA's published prediction exists, so all numbers
-are on the same support as the main results table (25.6M Manhattan / 53.8M Brooklyn rows).
+are on the same support as the main results table (full test: 102.4M Manhattan / 215.1M Brooklyn
+rows with BUS_ETA_EVAL_FRAC=1; 25.6M / 53.8M on the 25% sample).
 Levels are pooled MAE (as in the table); differences, share of days better and the Wilcoxon p
 are on daily MAE (seed-averaged). Brooklyn: BUS_ETA_BOROUGH=brooklyn.
 """

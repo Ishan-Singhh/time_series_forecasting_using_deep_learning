@@ -6,6 +6,7 @@ from paired_paper_lib import run, seeds, A, HO
 if BOROUGH == "brooklyn":
     run("orig vs seq", seeds("stgnn_mta"), seeds("seq_mta"), bands=True)
     run("hist_avg vs mta", ["hist_avg"], ["mta"])
+    run("qsdrop: 90% hidden vs complete (seed 0)", ["analysis/stgnn_mta_qsdrop_drop90"], ["analysis/stgnn_mta_qsdrop_drop0"])
 else:
     S2 = A("seq_mta_v2_ho_abl")
     run("cold: seq_v2 vs seq_ho", S2, A("seq_mta_ho_abl"), HO)

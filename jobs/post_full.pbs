@@ -1,0 +1,58 @@
+#PBS -N bus_eta_post_full
+#PBS -l select=1:ncpus=48:mem=240gb,walltime=24:00:00
+#PBS -q workq
+#PBS -j oe
+#
+# Score the full-test rescoring (after jobs/rescore_full.pbs and the full_<borough> GPU plan):
+# results tables, intervals, figures and the paper's verification logs (*_full.log).
+#   qsub jobs/post_full.pbs
+#   qsub -v BUS_ETA_BOROUGH=brooklyn jobs/post_full.pbs
+
+cd "${PBS_O_WORKDIR}"
+source /apps/anaconda3/bin/activate bus_eta
+export PYTHONUNBUFFERED=1 BUS_ETA_EVAL_FRAC=1
+mkdir -p jobs/logs
+B=${BUS_ETA_BOROUGH:-manhattan}
+LOG="jobs/logs/post_full_${B}_${PBS_JOBID%%.*}.log"
+step() { echo "== $* ($(date +%T))"; "$@" || { echo "FAILED: $*"; exit 1; }; }
+s3() { for m in "$@"; do echo "$m ${m}_s1 ${m}_s2"; done; }
+a3() { for m in "$@"; do echo "analysis/$m analysis/${m}_s1 analysis/${m}_s2"; done; }
+verify() { local log="analysis/$1_${B}_full.log"; echo "== verify $1 -> $log"; python "analysis/$1.py" > "$log" 2>&1; echo "exit code $?" >> "$log"; tail -1 "$log"; }
+{
+  echo "node $(hostname), NCPUS=${NCPUS}, borough $B"
+  P=data/processed; [[ $B == brooklyn ]] && P=data/brooklyn/processed
+  F=$P/preds_full/analysis
+  mkdir -p $F
+  # unchanged inputs: validation predictions (interval calibration) and the 0%-hidden robustness
+  # runs, which are the main-table predictions themselves
+  for f in $P/preds/analysis/*_val.parquet; do ln -sf "$(realpath "$f")" "$F/$(basename "$f")"; done
+  if [[ $B == brooklyn ]]; then drop_models="stgnn_mta_qsdrop"; else drop_models="stgnn_mta stgnn_mta_q gwnet_mta stgnn_mta_qsdrop"; fi
+  for m in $drop_models; do ln -sf "$(realpath $P/preds_full/$m.parquet)" "$F/${m}_drop0.parquet"; done
+
+  if [[ $B == brooklyn ]]; then
+    step python -m bus_eta.evaluate --name main --models $(s3 stgnn_mta_q stgnn_mta gwnet_mta stgnn_mta_qsdrop seq_mta) \
+      lgbm_mta lgbm_no_mta hist_avg mta_cal mta rt sched
+    step python -m bus_eta.conformal --models $(s3 stgnn_mta_q stgnn_mta_qsdrop)
+    verify paired_paper
+    verify paired_extra
+  else
+    step python -m bus_eta.evaluate --name final --models $(s3 stgnn_mta_q stgnn_mta gwnet_mta gwnet_mta_q stgnn_mta_qsdrop \
+      dcrnn_mta a3tgcn_mta seq_mta staeformer_mta convlstm_mta_e20 stgnn_no_mta seq_no_mta) tgcn_mta \
+      lgbm_mta lgbm_no_mta hist_avg mta_cal mta rt sched
+    step python -m bus_eta.evaluate --name coldstart_final --routes M102 M7 M14D+ M5 M15+ M42 \
+      --models $(s3 stgnn_mta_q stgnn_mta gwnet_mta stgnn_mta_qsdrop seq_mta) lgbm_mta \
+      $(a3 stgnn_mta_v2ind_ho_abl stgnn_mta_v2indqsd_ho_abl seq_mta_ho_abl seq_mta_v2_ho_abl gwnet_mta_ho_abl stgnn_mta_ho_abl) \
+      analysis/stgnn_mta_v2indlen_ho_abl analysis/stgnn_mta_v2indnone_ho_abl analysis/lgbm_mta_ho mta_cal mta
+    step python -m bus_eta.conformal --models $(s3 stgnn_mta_q stgnn_mta_qsdrop)
+    step python -m bus_eta.uncertainty --name uncertainty_drop_q --models $(for d in 0 25 50 75 90; do echo analysis/stgnn_mta_q_drop$d; done)
+    step python -m bus_eta.uncertainty --name uncertainty_drop --models $(for d in 0 25 50 75 90; do echo analysis/stgnn_mta_qsdrop_drop$d; done)
+    step python -m bus_eta.uncertainty --name uncertainty_final --models $(s3 stgnn_mta_q stgnn_mta_qsdrop)
+    verify paired_paper
+    verify misc_paper
+    verify gain_paper
+    verify paired_extra
+    verify figures_paper          # also redraws docs/figures from the full test period
+  fi
+  echo POST_FULL_DONE
+} > "$LOG" 2>&1
+echo "log: $LOG"

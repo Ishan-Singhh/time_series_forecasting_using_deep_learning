@@ -1,0 +1,47 @@
+#PBS -N bus_eta_rescore
+#PBS -l select=1:ncpus=48:mem=240gb,walltime=24:00:00
+#PBS -q workq
+#PBS -j oe
+#
+# CPU half of the full-test rescoring (BUS_ETA_EVAL_FRAC=1 -> preds_full/, results_full/): ground
+# truth and non-neural baselines, the full test packs for the neural checkpoints, and the saved
+# LightGBM boosters. No model is retrained except the Rashvand et al. MLP, which saves no
+# checkpoint. The GPU half is jobs/plans/full_<borough>.txt. Submit from the repo root:
+#   qsub -v PART=packs jobs/rescore_full.pbs      # truth, baselines, test packs (the GPU plan needs these)
+#   qsub -v PART=models jobs/rescore_full.pbs     # historical average, LightGBM, Rashvand MLP
+#   add BUS_ETA_BOROUGH=brooklyn for Brooklyn
+# The random-split LightGBM is not rescored: it trained on the unscored 75% of the test period.
+
+cd "${PBS_O_WORKDIR}"
+source /apps/anaconda3/bin/activate bus_eta
+export PYTHONUNBUFFERED=1 BUS_ETA_EVAL_FRAC=1
+mkdir -p jobs/logs
+LOG="jobs/logs/rescore_full_${PART}_${BUS_ETA_BOROUGH:-manhattan}_${PBS_JOBID%%.*}.log"
+step() { echo "== $* ($(date +%T))"; "$@" || { echo "FAILED: $*"; exit 1; }; }
+{
+  echo "node $(hostname), NCPUS=${NCPUS}, borough ${BUS_ETA_BOROUGH:-manhattan}"
+  P=data/processed; [[ $BUS_ETA_BOROUGH == brooklyn ]] && P=data/brooklyn/processed
+  if [[ $PART == packs ]]; then
+  step python -m bus_eta.models.baselines
+  step python -m bus_eta.models.stgnn_data --stats-from $P/nn/stats.json --out nn_full
+  [[ $BUS_ETA_BOROUGH != brooklyn ]] &&   # Brooklyn has no nn_v2 (cold-start) models
+    step python -m bus_eta.models.stgnn_data --v2 --stats-from $P/nn_v2/stats.json --out nn_v2_full
+  if [[ $BUS_ETA_BOROUGH == brooklyn ]]; then
+    # zero-shot transfer packs: Brooklyn's full test period with Manhattan's statistics
+    step python -m bus_eta.models.stgnn_data --stats-from data/processed/nn/stats.json --out nn_from_manhattan_full
+    step python -m bus_eta.models.stgnn_data --v2 --stats-from data/processed/nn_v2/stats.json --out nn_v2_from_manhattan_full
+  fi
+  fi
+  if [[ $PART == models ]]; then
+  step python -m bus_eta.models.hist_avg
+  step python -m bus_eta.models.lgbm --name lgbm_mta --predict-only
+  step python -m bus_eta.models.lgbm --name lgbm_no_mta --predict-only
+  if [[ $BUS_ETA_BOROUGH != brooklyn ]]; then
+    step python -m bus_eta.models.lgbm --name lgbm_mta_ho --predict-only
+    step python -m bus_eta.models.rashvand_mlp --name rashvand_mlp
+    step python -m bus_eta.models.rashvand_mlp --name rashvand_mlp_mtalabel --target mta
+  fi
+  fi
+  echo "RESCORE_${PART}_DONE"
+} > "$LOG" 2>&1
+echo "log: $LOG"

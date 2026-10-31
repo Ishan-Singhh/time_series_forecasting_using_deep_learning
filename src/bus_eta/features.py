@@ -7,7 +7,7 @@ the test period starts a new pick.
 """
 import polars as pl
 
-from bus_eta.config import H, INTERIM, PROCESSED, SPLITS, TIMEZONE
+from bus_eta.config import EVAL_FRAC, H, INTERIM, PROCESSED, SPLITS, TIMEZONE
 from bus_eta.parallel import day_range
 
 SAMPLES = PROCESSED / "samples"
@@ -19,8 +19,9 @@ ISSUE_COLS = [
     "delay_dep", "delay_arr_k1", "delay_arr_k2", "delay_arr_k3", "pace_ratio_3", "headway_s",
     "issue_lag", "n_stops", "trip_progress",
 ]
-# Test issues scored (deterministic hash subsample); every model must use the same value.
-EVAL_FRAC = 0.25
+# The random-split pitfall model was trained with the 25% scored test issues held out, so it can
+# only ever be scored on those (its training set contains the other 75% of the test period).
+RANDSPLIT_SCORED_FRAC = 0.25
 RANDOM_VAL_PPM = 7_000  # 0.7% of issues form the validation set of the random-split pitfall
 
 CATEGORICAL = ["route_id", "stop_id"]
@@ -98,8 +99,11 @@ def add_path_attrs(long: pl.LazyFrame) -> pl.LazyFrame:
     )
 
 
-def load(split: str, issue_frac: float = 1.0, seed: int = 0, attrs: bool = False) -> pl.DataFrame:
-    """Long table for a split: one row per (issue, horizon) with an observed target."""
+def load(split: str, issue_frac: float = 1.0, seed: int = 0, attrs: bool = False,
+         columns: list[str] | None = None) -> pl.DataFrame:
+    """Long table for a split: one row per (issue, horizon) with an observed target.
+
+    columns: keep only these (selected before collecting, so a full split fits in memory)."""
     wide = pl.scan_parquet(sample_files(split), include_file_paths="_file")
     # two vehicles occasionally report the same trip_id; such issues are ambiguous, drop them
     wide = wide.filter(pl.len().over("trip_id", "start_date", "k") == 1)
@@ -112,7 +116,7 @@ def load(split: str, issue_frac: float = 1.0, seed: int = 0, attrs: bool = False
         # Aug 31, so the test range must be matched on the file date too.
         start, end = SPLITS["test"]
         file_date = pl.col("_file").str.extract(r"(\d{4}-\d{2}-\d{2})\.parquet$").str.to_date()
-        scored = file_date.is_between(start, end) & ((key.hash(0) % 1_000_000) < int(EVAL_FRAC * 1_000_000))
+        scored = file_date.is_between(start, end) & ((key.hash(0) % 1_000_000) < int(RANDSPLIT_SCORED_FRAC * 1_000_000))
         is_val = (key.hash(12345) % 1_000_000) < RANDOM_VAL_PPM
         wide = wide.filter(~scored & (is_val if split == "random_val" else ~is_val))
         seed += 101  # subsample with a hash independent of the scored-issue hash
@@ -146,6 +150,8 @@ def load(split: str, issue_frac: float = 1.0, seed: int = 0, attrs: bool = False
         )
         .drop("_local", "hour_local")
     )
+    if columns:
+        long = long.select(columns)
     return long.collect(engine="streaming")
 
 

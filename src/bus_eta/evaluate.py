@@ -18,10 +18,10 @@ import numpy as np
 import polars as pl
 from scipy.stats import wilcoxon
 
-from bus_eta.config import PROCESSED
+from bus_eta.config import PROCESSED, SCORE_TAG
 
-PREDS = PROCESSED / "preds"
-RESULTS = PROCESSED / "results"
+PREDS = PROCESSED / f"preds{SCORE_TAG}"      # preds_full / results_full when BUS_ETA_EVAL_FRAC=1
+RESULTS = PROCESSED / f"results{SCORE_TAG}"
 KEY = ["trip_id", "start_date", "k", "h"]
 BANDS = [(1, 1), (2, 5), (6, 10), (11, 15), (16, 20), (1, 20)]
 N_BOOT = 200
@@ -38,14 +38,23 @@ def unique_keys(df: pl.DataFrame) -> pl.DataFrame:
     return df.filter(pl.len().over(KEY) == 1)
 
 
+def _key() -> pl.Expr:
+    # one 64-bit key instead of four columns (a string among them) keeps the joins small enough
+    # for the full test period; load_common checks that it is collision-free on the truth rows
+    return pl.struct(pl.col("trip_id").cast(pl.String), pl.col("start_date").cast(pl.String),
+                     pl.col("k").cast(pl.Int64), pl.col("h").cast(pl.Int64)).hash(seed=0).alias("_key")
+
+
 def load_common(models: list[str], routes: list[str] | None = None) -> pl.DataFrame:
-    df = unique_keys(pl.read_parquet(PREDS / "_truth.parquet"))
+    df = unique_keys(pl.read_parquet(PREDS / "_truth.parquet")).with_columns(_key())
+    assert df["_key"].n_unique() == df.height, "hash key collision"
     if routes:
         df = df.filter(pl.col("route_id").is_in(routes))
     for m in models:
-        p = unique_keys(pl.read_parquet(PREDS / f"{m}.parquet")).select(KEY + [pl.col("pred").alias(m)])
-        df = df.join(p, on=KEY, how="inner")
-    return df.drop_nulls(models)
+        p = (pl.scan_parquet(PREDS / f"{m}.parquet").select(KEY + ["pred"])
+             .filter(pl.len().over(KEY) == 1).select(_key(), pl.col("pred").alias(m)).collect())
+        df = df.join(p, on="_key", how="inner")
+    return df.drop("_key").drop_nulls(models)
 
 
 def score(df: pl.DataFrame, models: list[str], seed: int = 0) -> pl.DataFrame:

@@ -7,7 +7,7 @@ are on daily MAE (seed-averaged). Brooklyn: BUS_ETA_BOROUGH=brooklyn.
 """
 import numpy as np, polars as pl
 from scipy.stats import wilcoxon
-from bus_eta.config import BOROUGH
+from bus_eta.config import BOROUGH, EVAL_FRAC
 from bus_eta.evaluate import load_common
 HO = ["M102", "M7", "M14D+", "M5", "M15+", "M42"]
 BANDS = [("all",1,20),("h1",1,1),("h2-5",2,5),("h6-10",6,10),("h11-15",11,15),("h16-20",16,20)]
@@ -30,8 +30,9 @@ if BOROUGH == "brooklyn":
         run(f"q vs {lab}", M, b)
     run("q vs seq", M, seeds("seq_mta"), bands=True)
     run("lgbm_mta vs lgbm_no_mta", ["lgbm_mta"], ["lgbm_no_mta"])
-    run("randsplit lgbm vs lgbm", ["analysis/lgbm_mta_randsplit"], ["lgbm_mta"])
-    run("randsplit lgbm vs q", ["analysis/lgbm_mta_randsplit"], M)
+    if EVAL_FRAC == 0.25:   # the random-split model trained on the rest of the test period
+        run("randsplit lgbm vs lgbm", ["analysis/lgbm_mta_randsplit"], ["lgbm_mta"])
+        run("randsplit lgbm vs q", ["analysis/lgbm_mta_randsplit"], M)
     XI, XQ, XS = A("xfer_stgnn_mta_v2ind_ho_abl"), A("xfer_stgnn_mta_v2indqsd_ho_abl"), A("xfer_seq_mta_ho_abl")
     run("xfer: ind vs seq", XI, XS)
     run("xfer: indqsd vs ind", XQ, XI)
@@ -63,12 +64,13 @@ run("stgnn_mta vs gwnet", seeds("stgnn_mta"), seeds("gwnet_mta"))
 run("stgnn_mta vs dcrnn", seeds("stgnn_mta"), seeds("dcrnn_mta"))
 run("gwnet vs dcrnn", seeds("gwnet_mta"), seeds("dcrnn_mta"))
 run("staeformer vs seq", seeds("staeformer_mta"), seeds("seq_mta"))
-# pitfall: random split
-run("randsplit lgbm vs lgbm", ["analysis/lgbm_mta_randsplit"], ["lgbm_mta"], bands=True)
-run("randsplit lgbm vs mta_cal", ["analysis/lgbm_mta_randsplit"], ["mta_cal"])
-run("randsplit lgbm vs q", ["analysis/lgbm_mta_randsplit"], M)
-run("randsplit lgbm vs orig", ["analysis/lgbm_mta_randsplit"], seeds("stgnn_mta"))
-run("randsplit lgbm vs qsdrop", ["analysis/lgbm_mta_randsplit"], seeds("stgnn_mta_qsdrop"))
+# pitfall: random split (scored on its own 25% only: it trained on the rest of the test period)
+if EVAL_FRAC == 0.25:
+    run("randsplit lgbm vs lgbm", ["analysis/lgbm_mta_randsplit"], ["lgbm_mta"], bands=True)
+    run("randsplit lgbm vs mta_cal", ["analysis/lgbm_mta_randsplit"], ["mta_cal"])
+    run("randsplit lgbm vs q", ["analysis/lgbm_mta_randsplit"], M)
+    run("randsplit lgbm vs orig", ["analysis/lgbm_mta_randsplit"], seeds("stgnn_mta"))
+    run("randsplit lgbm vs qsdrop", ["analysis/lgbm_mta_randsplit"], seeds("stgnn_mta_qsdrop"))
 # cold start (held-out routes)
 I = A("stgnn_mta_v2ind_ho_abl")
 for lab, b in [("seq_ho", A("seq_mta_ho_abl")), ("lgbm_ho", ["analysis/lgbm_mta_ho"]), ("stgnn_ho", A("stgnn_mta_ho_abl")),

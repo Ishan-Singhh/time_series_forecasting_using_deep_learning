@@ -1,0 +1,28 @@
+# Full-test rescoring, Brooklyn. Needs `qsub -v BUS_ETA_BOROUGH=brooklyn jobs/rescore_full.pbs` first.
+#   qsub -v PLAN=jobs/plans/full_brooklyn.txt,BUS_ETA_BOROUGH=brooklyn,BUS_ETA_EVAL_FRAC=1,BATCH=1024 jobs/stgnn.pbs
+stgnn_mta_q 0 --eval-only stgnn_mta_q --test-pack nn_full --main-table
+stgnn_mta_q_s1 0 --eval-only stgnn_mta_q_s1 --test-pack nn_full --main-table
+stgnn_mta_q_s2 0 --eval-only stgnn_mta_q_s2 --test-pack nn_full --main-table
+seq_mta 0 --eval-only seq_mta --test-pack nn_full --main-table
+seq_mta_s1 0 --eval-only seq_mta_s1 --test-pack nn_full --main-table
+seq_mta_s2 0 --eval-only seq_mta_s2 --test-pack nn_full --main-table
+stgnn_mta 0 --eval-only stgnn_mta --test-pack nn_full --main-table
+stgnn_mta_s1 0 --eval-only stgnn_mta_s1 --test-pack nn_full --main-table
+stgnn_mta_s2 0 --eval-only stgnn_mta_s2 --test-pack nn_full --main-table
+gwnet_mta 0 --eval-only gwnet_mta --test-pack nn_full --main-table
+gwnet_mta_s1 0 --eval-only gwnet_mta_s1 --test-pack nn_full --main-table
+gwnet_mta_s2 0 --eval-only gwnet_mta_s2 --test-pack nn_full --main-table
+stgnn_mta_qsdrop 0 --eval-only stgnn_mta_qsdrop --test-pack nn_full --main-table
+stgnn_mta_qsdrop_s1 0 --eval-only stgnn_mta_qsdrop_s1 --test-pack nn_full --main-table
+stgnn_mta_qsdrop_s2 0 --eval-only stgnn_mta_qsdrop_s2 --test-pack nn_full --main-table
+stgnn_mta_qsdrop_drop90 0 --eval-only stgnn_mta_qsdrop --test-pack nn_full --state-drop 0.90
+# zero-shot transfer from Manhattan
+xfer_stgnn_mta_v2ind_ho_abl 0 --eval-only stgnn_mta_v2ind_ho_abl --transfer-from data --transfer-pack nn_v2_from_manhattan_full
+xfer_stgnn_mta_v2ind_ho_abl_s1 0 --eval-only stgnn_mta_v2ind_ho_abl_s1 --transfer-from data --transfer-pack nn_v2_from_manhattan_full
+xfer_stgnn_mta_v2ind_ho_abl_s2 0 --eval-only stgnn_mta_v2ind_ho_abl_s2 --transfer-from data --transfer-pack nn_v2_from_manhattan_full
+xfer_stgnn_mta_v2indqsd_ho_abl 0 --eval-only stgnn_mta_v2indqsd_ho_abl --transfer-from data --transfer-pack nn_v2_from_manhattan_full
+xfer_stgnn_mta_v2indqsd_ho_abl_s1 0 --eval-only stgnn_mta_v2indqsd_ho_abl_s1 --transfer-from data --transfer-pack nn_v2_from_manhattan_full
+xfer_stgnn_mta_v2indqsd_ho_abl_s2 0 --eval-only stgnn_mta_v2indqsd_ho_abl_s2 --transfer-from data --transfer-pack nn_v2_from_manhattan_full
+xfer_seq_mta_ho_abl 0 --eval-only seq_mta_ho_abl --transfer-from data --transfer-pack nn_from_manhattan_full
+xfer_seq_mta_ho_abl_s1 0 --eval-only seq_mta_ho_abl_s1 --transfer-from data --transfer-pack nn_from_manhattan_full
+xfer_seq_mta_ho_abl_s2 0 --eval-only seq_mta_ho_abl_s2 --transfer-from data --transfer-pack nn_from_manhattan_full

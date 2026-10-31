@@ -26,9 +26,9 @@ def with_keys(df: pl.DataFrame) -> pl.DataFrame:
 
 def main() -> None:
     cols = BASE + ["y", "tod_hour", "dow", "is_holiday"]
-    train = with_keys(load("train").select(cols))
+    train = with_keys(load("train", columns=cols))
     print(f"train rows {train.height:,}", flush=True)
-    test = with_keys(load("test", issue_frac=EVAL_FRAC).select(list(dict.fromkeys(KEY + cols + ["run_sched"]))))
+    test = with_keys(load("test", issue_frac=EVAL_FRAC, columns=list(dict.fromkeys(KEY + cols + ["run_sched"]))))
     pred = pl.lit(None, dtype=pl.Float64)
     for i, keys in enumerate(LEVELS):
         cell = (train.group_by(keys).agg(pl.col("y").mean().alias(f"ha{i}"), pl.len().alias("n"))

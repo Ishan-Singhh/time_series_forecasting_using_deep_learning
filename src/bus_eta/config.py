@@ -79,3 +79,10 @@ SPLITS = {
     "test": (date(2026, 9, 1), date(2026, 10, 11)),
 }
 H = 20  # prediction horizons: next H stops
+
+# Share of test issues scored (deterministic hash subsample); every model must use the same value.
+# 0.25 is the original scoring sample; BUS_ETA_EVAL_FRAC=1 rescores the full test period into
+# separate folders (preds_full/, results_full/), so the 25% outputs stay as they were.
+EVAL_FRAC = float(os.environ.get("BUS_ETA_EVAL_FRAC", "0.25"))
+assert EVAL_FRAC in (0.25, 1.0), "BUS_ETA_EVAL_FRAC must be 0.25 or 1"
+SCORE_TAG = "" if EVAL_FRAC == 0.25 else "_full"
