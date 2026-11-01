@@ -1,0 +1,148 @@
+
+===== coverage: nominal 90% interval (q5, q95) by hour and route type, mean over seeds
+shape: (2, 5)
+┌───────┬──────────┬──────┬──────┬───────┐
+│ type  ┆ n        ┆ raw  ┆ conf ┆ width │
+│ ---   ┆ ---      ┆ ---  ┆ ---  ┆ ---   │
+│ str   ┆ u32      ┆ f64  ┆ f64  ┆ f64   │
+╞═══════╪══════════╪══════╪══════╪═══════╡
+│ SBS   ┆ 10759011 ┆ 89.1 ┆ 89.4 ┆ 339.6 │
+│ local ┆ 94383999 ┆ 88.9 ┆ 89.5 ┆ 389.9 │
+└───────┴──────────┴──────┴──────┴───────┘
+shape: (24, 5)
+┌──────┬─────────┬──────┬──────┬───────┐
+│ hour ┆ n       ┆ raw  ┆ conf ┆ width │
+│ ---  ┆ ---     ┆ ---  ┆ ---  ┆ ---   │
+│ i8   ┆ u32     ┆ f64  ┆ f64  ┆ f64   │
+╞══════╪═════════╪══════╪══════╪═══════╡
+│ 0    ┆ 2741799 ┆ 89.6 ┆ 90.3 ┆ 289.4 │
+│ 1    ┆ 1546586 ┆ 89.2 ┆ 89.9 ┆ 261.5 │
+│ 2    ┆ 767757  ┆ 89.0 ┆ 89.8 ┆ 250.2 │
+│ 3    ┆ 685057  ┆ 88.8 ┆ 89.6 ┆ 244.1 │
+│ 4    ┆ 1028226 ┆ 88.4 ┆ 89.2 ┆ 246.6 │
+│ 5    ┆ 2329349 ┆ 88.5 ┆ 89.3 ┆ 260.8 │
+│ 6    ┆ 4448149 ┆ 89.1 ┆ 89.8 ┆ 285.7 │
+│ 7    ┆ 5676027 ┆ 88.0 ┆ 88.6 ┆ 326.5 │
+│ 8    ┆ 6031313 ┆ 89.0 ┆ 89.6 ┆ 371.7 │
+│ 9    ┆ 5906802 ┆ 88.5 ┆ 89.0 ┆ 383.1 │
+│ 10   ┆ 5610826 ┆ 88.7 ┆ 89.2 ┆ 412.3 │
+│ 11   ┆ 5330943 ┆ 88.9 ┆ 89.4 ┆ 432.6 │
+│ 12   ┆ 5294158 ┆ 89.2 ┆ 89.7 ┆ 447.2 │
+│ 13   ┆ 5535062 ┆ 89.2 ┆ 89.6 ┆ 443.6 │
+│ 14   ┆ 5717025 ┆ 88.8 ┆ 89.2 ┆ 446.7 │
+│ 15   ┆ 6117771 ┆ 89.0 ┆ 89.5 ┆ 457.0 │
+│ 16   ┆ 6268501 ┆ 88.5 ┆ 88.9 ┆ 445.5 │
+│ 17   ┆ 6068830 ┆ 89.0 ┆ 89.4 ┆ 433.2 │
+│ 18   ┆ 5854501 ┆ 89.2 ┆ 89.7 ┆ 400.8 │
+│ 19   ┆ 5420032 ┆ 89.3 ┆ 89.8 ┆ 375.3 │
+│ 20   ┆ 4910961 ┆ 89.1 ┆ 89.6 ┆ 361.7 │
+│ 21   ┆ 4435456 ┆ 89.2 ┆ 89.8 ┆ 351.3 │
+│ 22   ┆ 3973450 ┆ 89.2 ┆ 89.8 ┆ 343.1 │
+│ 23   ┆ 3444429 ┆ 89.3 ┆ 89.9 ┆ 322.9 │
+└──────┴─────────┴──────┴──────┴───────┘
+shape: (6, 3)
+┌───────┬────────┬──────┐
+│ type  ┆ band   ┆ conf │
+│ ---   ┆ ---    ┆ ---  │
+│ str   ┆ str    ┆ f64  │
+╞═══════╪════════╪══════╡
+│ SBS   ┆ h1-5   ┆ 89.5 │
+│ SBS   ┆ h11-20 ┆ 89.2 │
+│ SBS   ┆ h6-10  ┆ 89.4 │
+│ local ┆ h1-5   ┆ 89.8 │
+│ local ┆ h11-20 ┆ 89.2 │
+│ local ┆ h6-10  ┆ 89.5 │
+└───────┴────────┴──────┘
+conformal coverage over hours: min 88.6% max 90.3%
+
+===== segments: graph gain per segment (L1 without minus with graph), day bootstrap
+1971 segments with >= 500 predictions; gain > 0: 97.7%; > 0.5 s: 89.0%; > 1 s: 70.8%; median +1.59 s
+95% day-bootstrap interval above 0: 87.4%; below 0: 0.4%; includes 0: 12.3%
+
+===== labels: scheduled stop visits of reconstructed trips without a GPS arrival, all study days
+52,075,740 scheduled visits of reconstructed trips; without a label 9.29%
+shape: (3, 3)
+┌──────────────┬──────────┬──────────┐
+│ pos          ┆ len      ┆ miss     │
+│ ---          ┆ ---      ┆ ---      │
+│ str          ┆ u32      ┆ f64      │
+╞══════════════╪══════════╪══════════╡
+│ first stop   ┆ 1681930  ┆ 1.0      │
+│ intermediate ┆ 48711880 ┆ 0.053833 │
+│ last stop    ┆ 1681930  ┆ 0.315919 │
+└──────────────┴──────────┴──────────┘
+by route (41): min 5.33% median 10.46% max 22.26%
+shape: (3, 3)
+┌──────────┬─────────┬──────────┐
+│ route_id ┆ len     ┆ miss     │
+│ ---      ┆ ---     ┆ ---      │
+│ str      ┆ u32     ┆ f64      │
+╞══════════╪═════════╪══════════╡
+│ M10      ┆ 1481663 ┆ 0.053339 │
+│ M2       ┆ 2135026 ┆ 0.06064  │
+│ M3       ┆ 2936160 ┆ 0.062162 │
+└──────────┴─────────┴──────────┘
+shape: (3, 3)
+┌──────────┬────────┬──────────┐
+│ route_id ┆ len    ┆ miss     │
+│ ---      ┆ ---    ┆ ---      │
+│ str      ┆ u32    ┆ f64      │
+╞══════════╪════════╪══════════╡
+│ M34+     ┆ 423423 ┆ 0.15975  │
+│ M42      ┆ 836655 ┆ 0.159762 │
+│ M35      ┆ 442765 ┆ 0.222567 │
+└──────────┴────────┴──────────┘
+shape: (24, 3)
+┌──────┬─────────┬──────────┐
+│ hour ┆ len     ┆ miss     │
+│ ---  ┆ ---     ┆ ---      │
+│ i8   ┆ u32     ┆ f64      │
+╞══════╪═════════╪══════════╡
+│ 0    ┆ 1342579 ┆ 0.098429 │
+│ 1    ┆ 730916  ┆ 0.093176 │
+│ 2    ┆ 345878  ┆ 0.07143  │
+│ 3    ┆ 308859  ┆ 0.072221 │
+│ 4    ┆ 473009  ┆ 0.081616 │
+│ 5    ┆ 1105657 ┆ 0.090372 │
+│ 6    ┆ 2045235 ┆ 0.078271 │
+│ 7    ┆ 2711214 ┆ 0.079067 │
+│ 8    ┆ 2964903 ┆ 0.077787 │
+│ 9    ┆ 2872900 ┆ 0.078287 │
+│ 10   ┆ 2723212 ┆ 0.081247 │
+│ 11   ┆ 2623888 ┆ 0.087348 │
+│ 12   ┆ 2645660 ┆ 0.095541 │
+│ 13   ┆ 2778217 ┆ 0.102181 │
+│ 14   ┆ 2920835 ┆ 0.104357 │
+│ 15   ┆ 3119352 ┆ 0.108488 │
+│ 16   ┆ 3262178 ┆ 0.108256 │
+│ 17   ┆ 3198058 ┆ 0.107534 │
+│ 18   ┆ 3049082 ┆ 0.1035   │
+│ 19   ┆ 2739970 ┆ 0.095976 │
+│ 20   ┆ 2430163 ┆ 0.091695 │
+│ 21   ┆ 2165376 ┆ 0.088126 │
+│ 22   ┆ 1900612 ┆ 0.086926 │
+│ 23   ┆ 1617987 ┆ 0.083451 │
+└──────┴─────────┴──────────┘
+trips with no missing label 0.0%; share of missing labels in trips missing > 50%: 30.1%
+
+thread '<unnamed>' (47540) panicked at crates/polars-core/src/chunked_array/ops/chunkops.rs:153:13:
+Polars' maximum length reached. Consider installing 'polars[rt64]'.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Traceback (most recent call last):
+  File "/home/btech10042.23/isre/time_series_forecasting_using_deep_learning/paper/verify/revision_cpu.py", line 303, in <module>
+    hit = (vis.join(al, on="route_id").filter(pl.col("sched_arr").is_between(pl.col("first_seen"), pl.col("last_seen")))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/btech10042.23/.conda/envs/bus_eta/lib/python3.12/site-packages/polars/_utils/expired.py", line 114, in wrapper
+    return function(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/btech10042.23/.conda/envs/bus_eta/lib/python3.12/site-packages/polars/dataframe/frame.py", line 8505, in join
+    ._collect_eager(optimizations=QueryOptFlags._eager())
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/btech10042.23/.conda/envs/bus_eta/lib/python3.12/site-packages/polars/lazyframe/frame.py", line 1947, in _collect_eager
+    return _eager_engine().collect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/btech10042.23/.conda/envs/bus_eta/lib/python3.12/site-packages/polars/lazyframe/engine.py", line 408, in collect
+    return wrap_df(ldf.collect(self.name, callback))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pyo3_runtime.PanicException: Polars' maximum length reached. Consider installing 'polars[rt64]'.
+exit code 1

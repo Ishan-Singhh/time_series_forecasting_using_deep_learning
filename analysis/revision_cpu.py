@@ -294,15 +294,34 @@ if "labels" in SECTIONS:
     print(by_r.head(3)); print(by_r.tail(3))
     with pl.Config(tbl_rows=30):
         print(a.group_by("hour").agg(pl.len(), pl.col("miss").mean()).sort("hour"))
-    trip_miss = a.group_by("trip_id", "start_date").agg(pl.col("miss").mean().alias("m"))
-    print(f"trips with no missing label {np.mean(trip_miss['m'].to_numpy() == 0):.1%}; share of missing labels in trips "
-          f"missing > 50%: {a.join(trip_miss, on=['trip_id', 'start_date']).filter(pl.col('miss'))['m'].gt(0.5).mean():.1%}")
-    inter = a.filter((pl.col("pos") == "intermediate"))
+    # the first stop has no arrival label by construction (the bus starts there)
+    print(f"without the first stop: {a.filter(pl.col('pos') != 'first stop')['miss'].mean():.2%} unlabelled")
+    inter = a.filter(pl.col("pos") == "intermediate")
+    trip_miss = inter.group_by("trip_id", "start_date").agg(pl.col("miss").mean().alias("m"))
+    print(f"trips with every intermediate stop labelled {np.mean(trip_miss['m'].to_numpy() == 0):.1%}; share of unlabelled "
+          f"intermediate visits in trips missing > 50% of them: "
+          f"{inter.join(trip_miss, on=['trip_id', 'start_date']).filter(pl.col('miss'))['m'].gt(0.5).mean():.1%}")
+    # service alert live for the route at the scheduled arrival: union of the route's alert windows,
+    # then an interval lookup per visit
     al = alert_windows(days)
-    vis = inter.select("route_id", "sched_arr").unique().with_columns(pl.col("sched_arr").cast(pl.Int64))
-    hit = (vis.join(al, on="route_id").filter(pl.col("sched_arr").is_between(pl.col("first_seen"), pl.col("last_seen")))
-           .select("route_id", "sched_arr").unique().with_columns(pl.lit(True).alias("alert")))
-    inter = (inter.with_columns(pl.col("sched_arr").cast(pl.Int64))
-             .join(hit, on=["route_id", "sched_arr"], how="left").with_columns(pl.col("alert").fill_null(False)))
+    inter = inter.with_columns(pl.col("sched_arr").cast(pl.Int64), pl.lit(False).alias("alert"))
+    flags = []
+    for (r,), g in inter.group_by("route_id"):
+        w = al.filter(pl.col("route_id") == r).sort("first_seen")
+        s, e, merged = w["first_seen"].to_numpy(), w["last_seen"].to_numpy(), []
+        for x, z in zip(s, e):
+            if merged and x <= merged[-1][1]:
+                merged[-1][1] = max(merged[-1][1], z)
+            else:
+                merged.append([x, z])
+        t = g["sched_arr"].to_numpy()
+        if merged:
+            m = np.array(merged)
+            i = np.searchsorted(m[:, 0], t, side="right") - 1
+            hit = (i >= 0) & (t <= m[np.maximum(i, 0), 1])
+        else:
+            hit = np.zeros(len(t), bool)
+        flags.append(g.with_columns(pl.Series("alert", hit)))
+    inter = pl.concat(flags)
     print("intermediate stops, by service alert live for the route at the scheduled arrival:")
     print(inter.group_by("alert").agg(pl.len(), pl.col("miss").mean()).sort("alert"))
