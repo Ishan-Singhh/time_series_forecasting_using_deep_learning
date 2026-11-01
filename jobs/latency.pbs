@@ -1,0 +1,19 @@
+#PBS -N bus_eta_latency
+#PBS -l select=1:ncpus=4:ngpus=1:mem=28gb,walltime=04:00:00
+#PBS -l place=scatter:shared
+#PBS -q gpu
+#PBS -j oe
+#
+# Deployment cost of the main model (analysis/latency.py -> analysis/latency_manhattan.log).
+#   qsub jobs/latency.pbs
+cd "${PBS_O_WORKDIR}"
+source /apps/anaconda3/bin/activate bus_eta
+export PYTHONUNBUFFERED=1
+freest() {
+  nvidia-smi --query-gpu=index,memory.free,ecc.errors.uncorrected.volatile.total --format=csv,noheader,nounits |
+    awk -F', *' '$3 + 0 == 0 {print $1 "," $2}' | sort -t, -k2 -nr | head -1
+}
+for ((i = 0; i < 36; i++)); do (( $(freest | cut -d, -f2) >= 8192 )) && break; sleep 300; done
+export CUDA_VISIBLE_DEVICES=$(freest | cut -d, -f1)
+LOG=analysis/latency_manhattan.log
+{ nvidia-smi --query-gpu=index,name,memory.used,utilization.gpu --format=csv; python analysis/latency.py; echo "exit code $?"; } > "$LOG" 2>&1
