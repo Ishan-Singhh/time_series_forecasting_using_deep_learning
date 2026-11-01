@@ -228,15 +228,15 @@ if "coverage" in SECTIONS:
             pl.col("y").is_between(pl.col("q5") - pl.col("o"), pl.col("q95") + pl.col("o")).alias("conf"),
             (pl.col("q95") - pl.col("q5") + 2 * pl.col("o")).alias("width")).with_columns(pl.lit(m).alias("model")))
     c = pl.concat(parts)
-    agg = lambda by: (c.group_by(by + ["model"]).agg(pl.len().alias("n"), 100 * pl.col("raw").mean(),  # noqa: E731
-                                                     100 * pl.col("conf").mean(), pl.col("width").mean())
+    agg = lambda by: (c.group_by(by + ["model"]).agg(pl.len().alias("n"), (100 * pl.col("raw").mean()).alias("raw"),  # noqa: E731
+                                                     (100 * pl.col("conf").mean()).alias("conf"), pl.col("width").mean())
                       .group_by(by).agg(pl.col("n").first(), pl.col("raw", "conf", "width").mean()).sort(by))
     with pl.Config(tbl_rows=60, float_precision=1):
         print(agg(["type"]))
         print(agg(["hour"]))
         print(c.with_columns(pl.when(pl.col("h") <= 5).then(pl.lit("h1-5")).when(pl.col("h") <= 10).then(pl.lit("h6-10"))
                              .otherwise(pl.lit("h11-20")).alias("band")).group_by("type", "band", "model")
-              .agg(100 * pl.col("conf").mean()).group_by("type", "band").agg(pl.col("conf").mean()).sort("type", "band"))
+              .agg((100 * pl.col("conf").mean()).alias("conf")).group_by("type", "band").agg(pl.col("conf").mean()).sort("type", "band"))
         cc = agg(["hour"])
         print(f"conformal coverage over hours: min {cc['conf'].min():.1f}% max {cc['conf'].max():.1f}%")
 

@@ -1,0 +1,210 @@
+
+===== timing: MTA's latest prediction published by t + G (G = 30, 60 s)
+mta_age_s (t - publication of the MTA value used): n=108,455,938 p10 5 p50 18 p90 45 p99 68 s; share <= 30 s 82.5%, <= 60 s 98.8%
+mta_next_update_s (per departure): n=7,807,655 p10 4 p50 16 p90 37 p99 52 s; share <= 30 s 84.3%, <= 60 s 99.7%
+q vs mta_g30 [all] n=102413106: daily 96.43 vs 114.52 d=-18.091 | pooled 96.732 vs 114.822 d=-18.090 | better 100.0% of 41d p=9.1e-13
+q vs mta_g30 [h1] n=6956346: daily 28.34 vs 34.29 d=-5.950 | pooled 28.546 vs 34.466 d=-5.920 | better 100.0% of 41d p=9.1e-13
+q vs mta_g30 [h2-5] n=27960565: daily 56.62 vs 64.15 d=-7.536 | pooled 57.002 vs 64.516 d=-7.514 | better 100.0% of 41d p=9.1e-13
+q vs mta_g30 [h6-10] n=28482725: daily 94.89 vs 110.04 d=-15.150 | pooled 95.329 vs 110.483 d=-15.155 | better 100.0% of 41d p=9.1e-13
+q vs mta_g30 [h11-15] n=21962022: daily 126.66 vs 151.94 d=-25.277 | pooled 126.905 vs 152.173 d=-25.268 | better 100.0% of 41d p=9.1e-13
+q vs mta_g30 [h16-20] n=17051448: daily 153.30 vs 189.47 d=-36.163 | pooled 153.178 vs 189.236 d=-36.058 | better 100.0% of 41d p=9.1e-13
+q vs mta_cal_g30 [all] n=102413106: daily 96.43 vs 112.68 d=-16.250 | pooled 96.732 vs 112.936 d=-16.205 | better 100.0% of 41d p=9.1e-13
+q vs mta_cal_g30 [h1] n=6956346: daily 28.34 vs 36.97 d=-8.630 | pooled 28.546 vs 37.219 d=-8.673 | better 100.0% of 41d p=9.1e-13
+q vs mta_cal_g30 [h2-5] n=27960565: daily 56.62 vs 66.32 d=-9.703 | pooled 57.002 vs 66.737 d=-9.735 | better 100.0% of 41d p=9.1e-13
+q vs mta_cal_g30 [h6-10] n=28482725: daily 94.89 vs 109.36 d=-14.466 | pooled 95.329 vs 109.771 d=-14.442 | better 100.0% of 41d p=9.1e-13
+q vs mta_cal_g30 [h11-15] n=21962022: daily 126.66 vs 147.54 d=-20.876 | pooled 126.905 vs 147.668 d=-20.763 | better 100.0% of 41d p=9.1e-13
+q vs mta_cal_g30 [h16-20] n=17051448: daily 153.30 vs 180.52 d=-27.212 | pooled 153.178 vs 180.137 d=-26.959 | better 100.0% of 41d p=9.1e-13
+  rows with an MTA value at t + 30 s: 102,413,106; on them: ours 96.732, mta at t 117.964, mta_cal at t 116.217, mta at t+30 114.822, mta_cal at t+30 112.936
+q vs mta_g60 [all] n=102288267: daily 96.52 vs 111.56 d=-15.043 | pooled 96.821 vs 111.876 d=-15.055 | better 100.0% of 41d p=9.1e-13
+q vs mta_g60 [h1] n=6853495: daily 28.46 vs 33.01 d=-4.547 | pooled 28.669 vs 33.166 d=-4.497 | better 100.0% of 41d p=9.1e-13
+q vs mta_g60 [h2-5] n=27940694: daily 56.64 vs 60.79 d=-4.148 | pooled 57.020 vs 61.163 d=-4.143 | better 100.0% of 41d p=9.1e-13
+q vs mta_g60 [h6-10] n=28481638: daily 94.89 vs 106.84 d=-11.945 | pooled 95.330 vs 107.292 d=-11.962 | better 100.0% of 41d p=9.1e-13
+q vs mta_g60 [h11-15] n=21961403: daily 126.66 vs 148.89 d=-22.233 | pooled 126.905 vs 149.140 d=-22.235 | better 100.0% of 41d p=9.1e-13
+q vs mta_g60 [h16-20] n=17051037: daily 153.30 vs 186.49 d=-33.183 | pooled 153.178 vs 186.274 d=-33.097 | better 100.0% of 41d p=9.1e-13
+q vs mta_cal_g60 [all] n=102288267: daily 96.52 vs 109.96 d=-13.440 | pooled 96.821 vs 110.223 d=-13.402 | better 100.0% of 41d p=9.1e-13
+q vs mta_cal_g60 [h1] n=6853495: daily 28.46 vs 34.98 d=-6.517 | pooled 28.669 vs 35.199 d=-6.530 | better 100.0% of 41d p=9.1e-13
+q vs mta_cal_g60 [h2-5] n=27940694: daily 56.64 vs 63.12 d=-6.485 | pooled 57.020 vs 63.531 d=-6.510 | better 100.0% of 41d p=9.1e-13
+q vs mta_cal_g60 [h6-10] n=28481638: daily 94.89 vs 106.43 d=-11.542 | pooled 95.330 vs 106.857 d=-11.528 | better 100.0% of 41d p=9.1e-13
+q vs mta_cal_g60 [h11-15] n=21961403: daily 126.66 vs 144.90 d=-18.239 | pooled 126.905 vs 145.050 d=-18.144 | better 100.0% of 41d p=9.1e-13
+q vs mta_cal_g60 [h16-20] n=17051037: daily 153.30 vs 178.01 d=-24.703 | pooled 153.178 vs 177.658 d=-24.480 | better 100.0% of 41d p=9.1e-13
+  rows with an MTA value at t + 60 s: 102,288,267; on them: ours 96.821, mta at t 118.056, mta_cal at t 116.295, mta at t+60 111.876, mta_cal at t+60 110.223
+
+===== flag: MTA availability look-ahead, all test days
+accepted MTA inputs (rows with a target) from a snapshot older than 60 s: 1.15% of 102,417,984
+accepted MTA inputs (rows with a target) from a snapshot older than 120 s: 0.37% of 102,417,984
+accepted MTA inputs (rows with a target) from a snapshot older than 300 s: 0.21% of 102,417,984
+per day (> 60 s): min 1.01% median 1.09% max 2.05% over 41 days
+main rows 102,417,984; rows with a causal-flag MTA value 101,238,520
+[causal-flag rows, n=101,238,520] q vs mta: pooled 96.639 vs 117.693 d=-21.054 | better 100.0% of 41d p=9.1e-13
+[causal-flag rows, n=101,238,520] q vs mta_cal: pooled 96.639 vs 115.931 d=-19.292 | better 100.0% of 41d p=9.1e-13
+[causal-flag rows, n=101,238,520] q vs seq: pooled 96.639 vs 98.859 d=-2.220 | better 100.0% of 41d p=9.1e-13
+[causal-flag rows, n=101,238,520] q vs gwnet: pooled 96.639 vs 96.870 d=-0.231 | better 80.5% of 41d p=0.00032
+[causal-flag rows, n=101,238,520] q vs lgbm: pooled 96.639 vs 99.069 d=-2.430 | better 100.0% of 41d p=9.1e-13
+
+===== nomta: graph model without MTA input (L1)
+stgnn_no_mta vs mta [all] n=102417984: daily 96.90 vs 117.69 d=-20.797 | pooled 97.192 vs 117.963 d=-20.770 | better 100.0% of 41d p=9.1e-13
+stgnn_no_mta vs mta_cal [all] n=102417984: daily 96.90 vs 116.01 d=-19.109 | pooled 97.192 vs 116.215 d=-19.023 | better 100.0% of 41d p=9.1e-13
+stgnn_no_mta vs mta_cal [h1] n=6957514: daily 28.59 vs 38.46 d=-9.868 | pooled 28.795 vs 38.678 d=-9.882 | better 100.0% of 41d p=9.1e-13
+stgnn_no_mta vs mta_cal [h2-5] n=27962185: daily 56.99 vs 70.08 d=-13.092 | pooled 57.370 vs 70.433 d=-13.063 | better 100.0% of 41d p=9.1e-13
+stgnn_no_mta vs mta_cal [h6-10] n=28483751: daily 95.39 vs 113.01 d=-17.622 | pooled 95.819 vs 113.369 d=-17.550 | better 100.0% of 41d p=9.1e-13
+stgnn_no_mta vs mta_cal [h11-15] n=21962658: daily 127.17 vs 150.81 d=-23.634 | pooled 127.403 vs 150.887 d=-23.485 | better 100.0% of 41d p=9.1e-13
+stgnn_no_mta vs mta_cal [h16-20] n=17051876: daily 153.95 vs 183.44 d=-29.495 | pooled 153.786 vs 183.023 d=-29.238 | better 100.0% of 41d p=9.1e-13
+stgnn_no_mta vs lgbm_mta [all] n=102417984: daily 96.90 vs 98.99 d=-2.092 | pooled 97.192 vs 99.165 d=-1.972 | better 100.0% of 41d p=9.1e-13
+stgnn_no_mta vs gwnet [all] n=102417984: daily 96.90 vs 96.65 d=+0.253 | pooled 97.192 vs 96.965 d=+0.228 | better 24.4% of 41d p=7.4e-05
+stgnn_no_mta per seed: 97.222, 97.043, 97.312; seed sd 0.137
+  stgnn_no_mta: RMSE 157.7 within60 49.2
+  stgnn_no_mta_s1: RMSE 156.8 within60 49.2
+  stgnn_no_mta_s2: RMSE 157.7 within60 49.1
+reduction vs published MTA: 17.6%; skill vs calibrated 16.4%
+
+===== routes: the six held-out routes one by one
+shape: (6, 15)
+┌───────┬─────────┬────────────────────┬────────────────────────┬───────────┬────────────┬──────────┬───────────────────────┬──────────────┬────────┬────────┬─────────┬─────────────┬─────────────┬─────────┐
+│ route ┆ n       ┆ ours, trained with ┆ no graph, trained with ┆ inductive ┆ ind+q+drop ┆ no graph ┆ no graph, ind. inputs ┆ transductive ┆ gwnet  ┆ lgbm   ┆ mta_cal ┆ ind-nograph ┆ days_better ┆ p       │
+│ ---   ┆ ---     ┆ ---                ┆ ---                    ┆ ---       ┆ ---        ┆ ---      ┆ ---                   ┆ ---          ┆ ---    ┆ ---    ┆ ---     ┆ ---         ┆ ---         ┆ ---     │
+│ str   ┆ i64     ┆ f64                ┆ f64                    ┆ f64       ┆ f64        ┆ f64      ┆ f64                   ┆ f64          ┆ f64    ┆ f64    ┆ f64     ┆ f64         ┆ str         ┆ str     │
+╞═══════╪═════════╪════════════════════╪════════════════════════╪═══════════╪════════════╪══════════╪═══════════════════════╪══════════════╪════════╪════════╪═════════╪═════════════╪═════════════╪═════════╡
+│ M102  ┆ 4916149 ┆ 102.67             ┆ 105.06                 ┆ 106.5     ┆ 106.87     ┆ 109.16   ┆ 108.44                ┆ 107.78       ┆ 106.39 ┆ 109.51 ┆ 121.46  ┆ -2.02       ┆ 93%         ┆ 8e-11   │
+│ M14D+ ┆ 2765111 ┆ 73.42              ┆ 74.49                  ┆ 76.02     ┆ 76.64      ┆ 78.2     ┆ 77.35                 ┆ 82.0         ┆ 80.84  ┆ 80.49  ┆ 84.23   ┆ -1.35       ┆ 95%         ┆ 4.5e-12 │
+│ M15+  ┆ 1753464 ┆ 134.1              ┆ 138.0                  ┆ 145.11    ┆ 146.14     ┆ 148.37   ┆ 148.63                ┆ 163.23       ┆ 173.14 ┆ 151.01 ┆ 173.31  ┆ -3.7        ┆ 63%         ┆ 0.00027 │
+│ M42   ┆ 764238  ┆ 84.27              ┆ 85.58                  ┆ 87.19     ┆ 87.26      ┆ 89.45    ┆ 90.23                 ┆ 105.15       ┆ 102.03 ┆ 95.19  ┆ 99.2    ┆ -3.3        ┆ 98%         ┆ 4.5e-12 │
+│ M5    ┆ 4801184 ┆ 88.83              ┆ 90.73                  ┆ 94.04     ┆ 94.59      ┆ 94.76    ┆ 96.48                 ┆ 119.57       ┆ 109.84 ┆ 97.67  ┆ 105.38  ┆ -2.54       ┆ 95%         ┆ 6.4e-12 │
+│ M7    ┆ 5745801 ┆ 99.68              ┆ 101.73                 ┆ 103.57    ┆ 104.34     ┆ 106.29   ┆ 106.11                ┆ 106.21       ┆ 106.55 ┆ 106.85 ┆ 120.95  ┆ -2.66       ┆ 93%         ┆ 1.5e-08 │
+└───────┴─────────┴────────────────────┴────────────────────────┴───────────┴────────────┴──────────┴───────────────────────┴──────────────┴────────┴────────┴─────────┴─────────────┴─────────────┴─────────┘
+
+===== sign: e = prediction - observed (e > 0: bus arrives earlier than predicted)
+[all] ours: mean -18.21 median -2.91 | early>60 23.02% early>120 10.81% | late>60 27.71% late>120 15.67%
+[all] lgbm: mean -20.22 median -2.75 | early>60 23.32% early>120 11.03% | late>60 27.95% late>120 16.05%
+[all] hist_avg: mean -14.98 median +3.73 | early>60 28.05% early>120 14.94% | late>60 27.91% late>120 17.01%
+[all] mta: mean -32.66 median -3.97 | early>60 24.46% early>120 11.30% | late>60 32.32% late>120 20.80%
+[all] mta_cal: mean -13.05 median +7.45 | early>60 28.71% early>120 14.77% | late>60 28.04% late>120 17.41%
+[h1] ours: mean -6.32 median -0.30 | early>60 2.09% early>120 0.24% | late>60 6.79% late>120 1.86%
+[h1] lgbm: mean -6.45 median -0.19 | early>60 2.16% early>120 0.19% | late>60 6.87% late>120 1.91%
+[h1] hist_avg: mean -2.13 median +4.01 | early>60 4.62% early>120 0.67% | late>60 7.28% late>120 2.20%
+[h1] mta: mean +16.13 median +17.50 | early>60 12.70% early>120 1.38% | late>60 5.21% late>120 1.75%
+[h1] mta_cal: mean -2.16 median +9.05 | early>60 3.11% early>120 0.33% | late>60 9.74% late>120 3.54%
+[h2-5] ours: mean -10.18 median -0.79 | early>60 13.82% early>120 2.93% | late>60 18.43% late>120 6.95%
+[h2-5] lgbm: mean -11.63 median -1.13 | early>60 13.90% early>120 2.86% | late>60 18.87% late>120 7.30%
+[h2-5] hist_avg: mean -7.36 median +3.91 | early>60 19.16% early>120 5.27% | late>60 19.45% late>120 8.29%
+[h2-5] mta: mean +1.81 median +11.65 | early>60 22.19% early>120 5.77% | late>60 17.74% late>120 7.76%
+[h2-5] mta_cal: mean -6.64 median +8.49 | early>60 20.25% early>120 4.25% | late>60 19.90% late>120 9.35%
+[h6-10] ours: mean -16.81 median -3.42 | early>60 25.56% early>120 10.67% | late>60 29.59% late>120 15.68%
+[h6-10] lgbm: mean -19.43 median -3.74 | early>60 25.67% early>120 10.76% | late>60 30.02% late>120 16.27%
+[h6-10] hist_avg: mean -15.05 median +3.76 | early>60 30.62% early>120 15.17% | late>60 30.00% late>120 17.55%
+[h6-10] mta: mean -27.84 median -9.79 | early>60 26.33% early>120 12.15% | late>60 33.95% late>120 20.12%
+[h6-10] mta_cal: mean -13.03 median +6.53 | early>60 31.37% early>120 14.97% | late>60 29.62% late>120 17.59%
+[h11-15] ours: mean -23.68 median -6.96 | early>60 30.54% early>120 16.87% | late>60 35.25% late>120 22.34%
+[h11-15] lgbm: mean -26.29 median -6.29 | early>60 30.98% early>120 17.27% | late>60 35.38% late>120 22.79%
+[h11-15] hist_avg: mean -20.66 median +3.31 | early>60 35.62% early>120 22.37% | late>60 34.95% late>120 23.79%
+[h11-15] mta: mean -57.53 median -34.68 | early>60 26.90% early>120 15.67% | late>60 43.80% late>120 30.74%
+[h11-15] mta_cal: mean -17.89 median +5.37 | early>60 36.26% early>120 22.69% | late>60 34.75% late>120 23.76%
+[h16-20] ours: mean -31.54 median -11.28 | early>60 32.74% early>120 20.48% | late>60 38.65% late>120 26.98%
+[h16-20] lgbm: mean -33.43 median -8.85 | early>60 33.58% early>120 21.24% | late>60 38.39% late>120 27.12%
+[h16-20] hist_avg: mean -25.32 median +2.82 | early>60 38.14% early>120 26.68% | late>60 37.65% late>120 27.73%
+[h16-20] mta: mean -85.12 median -58.98 | early>60 26.72% early>120 17.39% | late>60 49.79% late>120 38.26%
+[h16-20] mta_cal: mean -21.81 median +4.98 | early>60 38.85% early>120 27.37% | late>60 37.55% late>120 27.81%
+train (5% sample used for the fit): y - mta mean +19.81 median -2.11 (y - mta > 0: MTA predicts earlier than the GPS arrival)
+
+===== excluded: rows without MTA's published prediction
+rows with every model 105,143,010; without MTA 2,725,026 (2.59%)
+has_mta=True: n=102,417,984 h mean 8.95; ours 96.73 no graph 98.96 lgbm 99.16 hist_avg 115.43 rt 134.28
+   [h1] n=6,957,514 ours 28.54 no graph 29.04
+   [h2-5] n=27,962,185 ours 57.00 no graph 58.11
+   [h6-10] n=28,483,751 ours 95.33 no graph 97.46
+   [h11-15] n=21,962,658 ours 126.90 no graph 129.97
+   [h16-20] n=17,051,876 ours 153.18 no graph 157.04
+has_mta=False: n=2,725,026 h mean 9.06; ours 92.68 no graph 97.55 lgbm 96.08 hist_avg 103.07 rt 127.70
+   [h1] n=183,508 ours 33.89 no graph 36.51
+   [h2-5] n=728,927 ours 55.67 no graph 58.77
+   [h6-10] n=755,462 ours 89.25 no graph 93.97
+   [h11-15] n=585,973 ours 118.82 no graph 124.39
+   [h16-20] n=471,156 ours 145.82 no graph 153.69
+without MTA, by route type: [(False, 2448439), (True, 276587)]
+without MTA, top routes by share of their rows:
+shape: (8, 3)
+┌──────────┬──────────┬─────────┐
+│ route_id ┆ share    ┆ len     │
+│ ---      ┆ ---      ┆ ---     │
+│ str      ┆ f64      ┆ u32     │
+╞══════════╪══════════╪═════════╡
+│ M60+     ┆ 0.055331 ┆ 1176131 │
+│ M101     ┆ 0.03228  ┆ 7573141 │
+│ M104     ┆ 0.03114  ┆ 4256085 │
+│ M20      ┆ 0.030927 ┆ 1650855 │
+│ M3       ┆ 0.030604 ┆ 7922131 │
+│ M103     ┆ 0.029442 ┆ 4114426 │
+│ M5       ┆ 0.028632 ┆ 4942705 │
+│ M55      ┆ 0.028174 ┆ 1631176 │
+└──────────┴──────────┴─────────┘
+without MTA: ours vs no graph d=-3.276 better 92.7% of 41d p=1.9e-09
+
+===== seeds: close comparisons, seed i vs seed i
+q vs gwnet, seed 0: pooled 96.791 vs 97.006 d=-0.216 | better 73.2% of 41d p=0.00097
+q vs gwnet, seed 1: pooled 96.605 vs 96.899 d=-0.295 | better 78.0% of 41d p=6.5e-05
+q vs gwnet, seed 2: pooled 96.794 vs 96.988 d=-0.194 | better 75.6% of 41d p=0.0033
+q vs gwnet, seed-averaged: d=-0.235 better 80.5% p=0.00027
+q vs gwnet_q, seed 0: pooled 96.791 vs 97.019 d=-0.228 | better 73.2% of 41d p=0.0021
+q vs gwnet_q, seed 1: pooled 96.605 vs 97.409 d=-0.804 | better 87.8% of 41d p=1.9e-09
+q vs gwnet_q, seed 2: pooled 96.794 vs 96.772 d=+0.022 | better 43.9% of 41d p=0.84
+q vs gwnet_q, seed-averaged: d=-0.336 better 78.0% p=2.6e-05
+orig vs gwnet, seed 0: pooled 96.892 vs 97.006 d=-0.114 | better 65.9% of 41d p=0.028
+orig vs gwnet, seed 1: pooled 96.749 vs 96.899 d=-0.150 | better 68.3% of 41d p=0.023
+orig vs gwnet, seed 2: pooled 97.125 vs 96.988 d=+0.137 | better 34.1% of 41d p=0.017
+orig vs gwnet, seed-averaged: d=-0.042 better 58.5% p=0.34
+staeformer vs seq, seed 0: pooled 98.863 vs 99.013 d=-0.150 | better 51.2% of 41d p=0.26
+staeformer vs seq, seed 1: pooled 99.057 vs 99.037 d=+0.019 | better 41.5% of 41d p=0.35
+staeformer vs seq, seed 2: pooled 99.284 vs 98.825 d=+0.459 | better 29.3% of 41d p=0.0014
+staeformer vs seq, seed-averaged: d=+0.109 better 36.6% p=0.1
+q vs orig, seed 0: pooled 96.791 vs 96.892 d=-0.101 | better 61.0% of 41d p=0.01
+q vs orig, seed 1: pooled 96.605 vs 96.749 d=-0.144 | better 80.5% of 41d p=5.6e-05
+q vs orig, seed 2: pooled 96.794 vs 97.125 d=-0.331 | better 87.8% of 41d p=1.5e-08
+q vs orig, seed-averaged: d=-0.192 better 85.4% p=1.5e-08
+orig vs seq, seed 0: pooled 96.892 vs 99.013 d=-2.121 | better 100.0% of 41d p=9.1e-13
+orig vs seq, seed 1: pooled 96.749 vs 99.037 d=-2.288 | better 100.0% of 41d p=9.1e-13
+orig vs seq, seed 2: pooled 97.125 vs 98.825 d=-1.700 | better 100.0% of 41d p=9.1e-13
+orig vs seq, seed-averaged: d=-2.036 better 100.0% p=9.1e-13
+q vs qsdrop, seed 0: pooled 96.791 vs 97.161 d=-0.370 | better 90.2% of 41d p=1.6e-09
+q vs qsdrop, seed 1: pooled 96.605 vs 97.408 d=-0.803 | better 95.1% of 41d p=4.5e-12
+q vs qsdrop, seed 2: pooled 96.794 vs 97.018 d=-0.224 | better 82.9% of 41d p=3.6e-07
+q vs qsdrop, seed-averaged: d=-0.466 better 95.1% p=2.3e-11
+q vs dcrnn, seed 0: pooled 96.791 vs 97.693 d=-0.903 | better 100.0% of 41d p=9.1e-13
+q vs dcrnn, seed 1: pooled 96.605 vs 97.569 d=-0.965 | better 100.0% of 41d p=9.1e-13
+q vs dcrnn, seed 2: pooled 96.794 vs 97.875 d=-1.081 | better 100.0% of 41d p=9.1e-13
+q vs dcrnn, seed-averaged: d=-0.983 better 100.0% p=9.1e-13
+
+===== holm: every paired test in the verification logs (Manhattan and Brooklyn, full test)
+110 tests; raw p < 0.05: 104; Holm-adjusted p < 0.05: 102
+  paired_paper_manhattan | hist_avg vs mta [all]: p=3e-06 Holm 4.2e-05
+  paired_paper_brooklyn | xfer: ind vs seq [all]: p=7.3e-06 Holm 9.5e-05
+  paired_paper_manhattan | q vs gwnet_q [all]: p=2.6e-05 Holm 0.00031
+  paired_paper_brooklyn | q vs qsdrop [all]: p=0.00019 Holm 0.0021
+  paired_paper_manhattan | q vs gwnet [all]: p=0.00027 Holm 0.0027
+  paired_paper_manhattan | q vs lgbm [h1]: p=0.0025 Holm 0.022
+  paired_paper_manhattan | cold: ind vs indnone [all]: p=0.014 Holm 0.11 <- no longer < 0.05
+  paired_paper_manhattan | hist_avg vs mta_cal [all]: p=0.024 Holm 0.17 <- no longer < 0.05
+  paired_paper_manhattan | staeformer vs seq [all]: p=0.1 Holm 0.6
+
+===== quantile: crossing of the predicted quantiles (main model)
+stgnn_mta_q: 111,413,620 rows; any adjacent pair crossed 0.000%; per pair q5>q10 0.000% q10>q25 0.000% q25>q50 0.000% q50>q75 0.000% q75>q90 0.000% q90>q95 0.000%; median size of a crossing 1.50 s; q5 > q95 0.0000%
+stgnn_mta_q_s1: 111,413,620 rows; any adjacent pair crossed 0.001%; per pair q5>q10 0.000% q10>q25 0.001% q25>q50 0.000% q50>q75 0.000% q75>q90 0.000% q90>q95 0.000%; median size of a crossing 0.50 s; q5 > q95 0.0000%
+stgnn_mta_q_s2: 111,413,620 rows; any adjacent pair crossed 0.002%; per pair q5>q10 0.000% q10>q25 0.001% q25>q50 0.000% q50>q75 0.000% q75>q90 0.000% q90>q95 0.000%; median size of a crossing 0.50 s; q5 > q95 0.0000%
+
+===== coverage: nominal 90% interval (q5, q95) by hour and route type, mean over seeds
+Traceback (most recent call last):
+  File "/home/btech10042.23/isre/time_series_forecasting_using_deep_learning/paper/verify/revision_cpu.py", line 235, in <module>
+    print(agg(["type"]))
+          ^^^^^^^^^^^^^
+  File "/home/btech10042.23/isre/time_series_forecasting_using_deep_learning/paper/verify/revision_cpu.py", line 231, in <lambda>
+    agg = lambda by: (c.group_by(by + ["model"]).agg(pl.len().alias("n"), 100 * pl.col("raw").mean(),  # noqa: E731
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/btech10042.23/.conda/envs/bus_eta/lib/python3.12/site-packages/polars/dataframe/group_by.py", line 375, in agg
+    ._collect_eager(optimizations=QueryOptFlags._eager())
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/btech10042.23/.conda/envs/bus_eta/lib/python3.12/site-packages/polars/lazyframe/frame.py", line 1947, in _collect_eager
+    return _eager_engine().collect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/btech10042.23/.conda/envs/bus_eta/lib/python3.12/site-packages/polars/lazyframe/engine.py", line 408, in collect
+    return wrap_df(ldf.collect(self.name, callback))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+polars.exceptions.DuplicateError: column with name 'literal' has more than one occurrence
+exit code 1
