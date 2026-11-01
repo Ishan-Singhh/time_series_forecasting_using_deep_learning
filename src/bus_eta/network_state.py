@@ -10,7 +10,10 @@ segment's upstream stop (s). Missing = NaN (no bus revealed anything in that bin
 Outputs data/processed/network_state/{state.npy (float16), meta.json}
 
     python -m bus_eta.network_state
+    python -m bus_eta.network_state --per-route   # graph_route -> network_state_route: a route's
+                                                  # segments are measured by its own buses only
 """
+import argparse
 import json
 
 import numpy as np
@@ -27,9 +30,14 @@ FEATURES = ["speed_mps", "n_obs", "dwell_s"]
 
 
 def main() -> None:
-    nodes = pl.read_parquet(GRAPH / "nodes.parquet", columns=["node", "from_stop", "to_stop", "length_m"])
+    p = argparse.ArgumentParser()
+    p.add_argument("--per-route", action="store_true", help="state of graph_route (graph.py --per-route)")
+    args = p.parse_args()
+    graph, out = (GRAPH.with_name("graph_route"), OUT.with_name("network_state_route")) if args.per_route else (GRAPH, OUT)
+    route = ["route_id"] if args.per_route else []
+    nodes = pl.read_parquet(graph / "nodes.parquet", columns=["node", *route, "from_stop", "to_stop", "length_m"])
     ev = pl.scan_parquet(str(ARRIVALS / "*.parquet")).select(
-        "trip_id", "start_date", "stop_idx", "stop_id", "t_arr", "arr_gap_s", "arr_seen", "t_dep", "dep_gap_s"
+        "trip_id", "start_date", *route, "stop_idx", "stop_id", "t_arr", "arr_gap_s", "arr_seen", "t_dep", "dep_gap_s"
     ).collect(engine="streaming").sort("trip_id", "start_date", "stop_idx")
 
     nxt = [pl.col(c).shift(-1).over("trip_id", "start_date") for c in ("stop_id", "stop_idx", "t_arr", "arr_gap_s", "arr_seen")]
@@ -38,7 +46,7 @@ def main() -> None:
                         nxt[3].alias("to_gap"), nxt[4].alias("to_seen"))
         .filter((pl.col("to_idx") == pl.col("stop_idx") + 1) & (pl.col("dep_gap_s") <= MAX_GAP_S)
                 & (pl.col("to_gap") <= MAX_GAP_S) & (pl.col("arr_gap_s") <= MAX_GAP_S))
-        .join(nodes, left_on=["stop_id", "to_stop"], right_on=["from_stop", "to_stop"])
+        .join(nodes, left_on=[*route, "stop_id", "to_stop"], right_on=[*route, "from_stop", "to_stop"])
         .with_columns((pl.col("length_m") / (pl.col("to_arr") - pl.col("t_dep")).clip(lower_bound=1.0)).alias("speed_mps"),
                       (pl.col("t_dep") - pl.col("t_arr")).alias("dwell_s"),
                       (pl.col("to_seen") // BIN_S).cast(pl.Int64).alias("bin"))
@@ -57,9 +65,9 @@ def main() -> None:
     for i, f in enumerate(FEATURES):
         state[b, n, i] = agg[f].to_numpy()
 
-    OUT.mkdir(parents=True, exist_ok=True)
-    np.save(OUT / "state.npy", state)
-    (OUT / "meta.json").write_text(json.dumps({"first_bin": first, "bin_s": BIN_S, "features": FEATURES,
+    out.mkdir(parents=True, exist_ok=True)
+    np.save(out / "state.npy", state)
+    (out / "meta.json").write_text(json.dumps({"first_bin": first, "bin_s": BIN_S, "features": FEATURES,
                                                "n_bins": n_bins, "n_nodes": n_nodes}))
     observed = ~np.isnan(state[..., 0])
     print(f"state {state.shape}; {seg.height:,} traversals; node-bins observed {observed.mean():.1%}; "

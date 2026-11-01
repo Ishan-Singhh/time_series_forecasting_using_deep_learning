@@ -9,6 +9,7 @@ uses the validation month only.
     python -m bus_eta.models.lgbm --name lgbm_no_mta_no_stop --drop stop_id     # ablation
     python -m bus_eta.models.lgbm --name lgbm_mta_randsplit --use-mta --split random  # leakage pitfall
     python -m bus_eta.models.lgbm --name lgbm_mta_randsplit --predict-only --drop-boundary  # rescore saved model
+    python -m bus_eta.models.lgbm --name lgbm_mta_blocked --use-mta --split blocked --match-targets 76.4e6
 """
 import argparse
 import json
@@ -19,7 +20,7 @@ import polars as pl
 
 from bus_eta.config import PROCESSED, SPLITS, n_cpus
 from bus_eta.evaluate import KEY, PREDS
-from bus_eta.features import CATEGORICAL, EVAL_FRAC, RANDSPLIT_SCORED_FRAC, feature_columns, load
+from bus_eta.features import CATEGORICAL, EVAL_FRAC, RANDSPLIT_SCORED_FRAC, feature_columns, frac_for_targets, load
 
 MODELS = PROCESSED / "models"
 
@@ -47,15 +48,18 @@ def main() -> None:
     p.add_argument("--school", action="store_true", help="add the NYC public-school day flag")
     p.add_argument("--attrs", action="store_true", help="add path signals / bus-lane attributes")
     p.add_argument("--holdout-routes", nargs="*", default=[], help="routes removed from train/val (cold start)")
-    p.add_argument("--split", choices=["chrono", "random"], default="chrono",
-                   help="random = issues of all months shuffled into train/val (pitfall experiment)")
+    p.add_argument("--split", choices=["chrono", "random", "blocked"], default="chrono",
+                   help="random = issues of all months shuffled into train/val (pitfall experiment); "
+                        "blocked = whole days, scored on every other test day (features.BLOCKED_TEST_DAYS)")
+    p.add_argument("--match-targets", type=float, default=0.0,
+                   help="choose the training share so that the model trains on about this many targets")
     p.add_argument("--predict-only", action="store_true", help="score the saved booster of --name, no training")
     p.add_argument("--drop-boundary", action="store_true",
                    help="leave test issues whose service_date is before the test range (late trips of Aug 31 "
                         "in the Sep 1 file) out of scoring; random-split models trained before that fix saw them")
     args = p.parse_args()
     # the random-split model trains on the unscored 75% of the test period (features.load)
-    assert args.split == "chrono" or EVAL_FRAC == RANDSPLIT_SCORED_FRAC, "random split is scored on its 25% only"
+    assert args.split == "chrono" or EVAL_FRAC == RANDSPLIT_SCORED_FRAC, "random/blocked split: 25% scoring sample only"
     if args.predict_only:
         meta = json.loads((MODELS / f"{args.name}.json").read_text())
         saved = meta["args"]
@@ -70,9 +74,11 @@ def main() -> None:
 
     cols = [c for c in feature_columns(args.use_mta, args.school, args.attrs) if c not in args.drop]
     cats = [c for c in CATEGORICAL if c in cols]
-    tr, va = ("train", "val") if args.split == "chrono" else ("random_train", "random_val")
+    tr, va = ("train", "val") if args.split == "chrono" else (f"{args.split}_train", f"{args.split}_val")
+    if args.match_targets:
+        args.train_frac = frac_for_targets(tr, args.match_targets)
     train = load(tr, issue_frac=args.train_frac, seed=args.seed, attrs=args.attrs)
-    val = load(va, issue_frac=args.val_frac if args.split == "chrono" else 1.0, seed=args.seed, attrs=args.attrs)
+    val = load(va, issue_frac=1.0 if args.split == "random" else args.val_frac, seed=args.seed, attrs=args.attrs)
     if args.holdout_routes:  # unseen route_id / stop_id become missing at test (replace_strict default)
         train = train.filter(~pl.col("route_id").is_in(args.holdout_routes))
         val = val.filter(~pl.col("route_id").is_in(args.holdout_routes))
@@ -101,7 +107,7 @@ def main() -> None:
     (MODELS / f"{args.name}.json").write_text(json.dumps({"features": cols, "cat_maps": cat_maps,
                                                           "args": vars(args)}))
 
-    test = load("test", issue_frac=EVAL_FRAC, attrs=args.attrs)
+    test = load("blocked_test" if args.split == "blocked" else "test", issue_frac=EVAL_FRAC, attrs=args.attrs)
     overlap = test.select(issue).unique().join(train_issues, on=issue).height
     assert overlap == 0, f"{overlap} scored test issues were also trained on"
     predict(booster, test, cols, cat_maps, vars(args))

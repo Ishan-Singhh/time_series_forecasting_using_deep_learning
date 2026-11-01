@@ -10,7 +10,14 @@ Edges = "flow":     segment (a->b) to (b->c) consecutive in some pattern (direct
 Outputs data/interim/graph/{nodes,edges}.parquet
 
     python -m bus_eta.graph
+    python -m bus_eta.graph --per-route   # -> data/interim/graph_route
+
+--per-route is the control for the shared graph: every route gets its own copy of each segment
+(node = route + stop pair), flow edges join only segments of the same route, and there are no
+corridor edges, so no information passes between routes.
 """
+import argparse
+
 import numpy as np
 import polars as pl
 from scipy.spatial import cKDTree
@@ -24,6 +31,10 @@ CORRIDOR_MAX_ANGLE_DEG = 30.0
 
 
 def main() -> None:
+    p = argparse.ArgumentParser()
+    p.add_argument("--per-route", action="store_true", help="a copy of each segment per route, no cross-route edges")
+    args = p.parse_args()
+    seg_key = ["route_id", "from_stop", "to_stop"] if args.per_route else ["from_stop", "to_stop"]
     st = pl.read_parquet(STATIC / "stop_times.parquet", columns=["pick", "trip_id", "stop_idx", "stop_id", "dist_m"])
     trips = pl.read_parquet(STATIC / "trips.parquet", columns=["pick", "trip_id", "route_id", "pattern_id"])
     stops = pl.read_parquet(STATIC / "stops.parquet", columns=["stop_id", "x", "y"]).unique("stop_id")
@@ -37,20 +48,20 @@ def main() -> None:
            .rename({"stop_id": "from_stop"}))
 
     nodes = (
-        seq.group_by("from_stop", "to_stop").agg(
+        seq.group_by(seg_key).agg(
             (pl.col("to_dist") - pl.col("dist_m")).median().alias("length_m"),
             pl.col("route_id").unique().sort().alias("routes"))
-        .sort("from_stop", "to_stop").with_row_index("node")
+        .sort(seg_key).with_row_index("node")
         .join(stops.rename({"stop_id": "from_stop", "x": "x0", "y": "y0"}), on="from_stop")
         .join(stops.rename({"stop_id": "to_stop", "x": "x1", "y": "y1"}), on="to_stop")
         .with_columns(((pl.col("x0") + pl.col("x1")) / 2).alias("mx"), ((pl.col("y0") + pl.col("y1")) / 2).alias("my"),
                       pl.arctan2(pl.col("y1") - pl.col("y0"), pl.col("x1") - pl.col("x0")).alias("heading"),
                       pl.col("routes").list.len().alias("n_routes"))
     )
-    node_of = nodes.select("from_stop", "to_stop", "node")
+    node_of = nodes.select(*seg_key, "node")
 
     flow = (
-        seq.join(node_of, on=["from_stop", "to_stop"])
+        seq.join(node_of, on=seg_key)
         .with_columns(pl.col("node").shift(-1).over("pattern_id").alias("dst"))
         .drop_nulls("dst").select(pl.col("node").alias("src"), "dst").unique()
         .with_columns(pl.lit("flow").alias("edge_type"))
@@ -67,11 +78,14 @@ def main() -> None:
         .join(flow.select("src", "dst"), on=["src", "dst"], how="anti")
         .with_columns(pl.lit("corridor").alias("edge_type"))
     )
+    if args.per_route:
+        corridor = corridor.head(0)
     edges = pl.concat([flow.with_columns(pl.col("src").cast(pl.UInt32), pl.col("dst").cast(pl.UInt32)), corridor])
 
-    OUT.mkdir(parents=True, exist_ok=True)
-    nodes.drop("routes").write_parquet(OUT / "nodes.parquet")
-    edges.write_parquet(OUT / "edges.parquet")
+    out = OUT.with_name("graph_route") if args.per_route else OUT
+    out.mkdir(parents=True, exist_ok=True)
+    nodes.drop("routes").write_parquet(out / "nodes.parquet")
+    edges.write_parquet(out / "edges.parquet")
     print(f"nodes {nodes.height:,} (shared by >1 route: {(nodes['n_routes'] > 1).sum():,}); "
           f"edges {edges.group_by('edge_type').len().sort('edge_type').rows()}")
 

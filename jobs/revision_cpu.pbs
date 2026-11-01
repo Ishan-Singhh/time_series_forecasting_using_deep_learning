@@ -1,0 +1,41 @@
+#PBS -N bus_eta_rev
+#PBS -l select=1:ncpus=48:mem=240gb,walltime=24:00:00
+#PBS -q workq
+#PBS -j oe
+#
+# CPU half of the first revision (Manhattan). Submit from the repo root, one PART per job:
+#   qsub -v PART=route jobs/revision_cpu.pbs   # per-route graph control: state + packs (GPU: rev_route*.txt)
+#   qsub -v PART=rand jobs/revision_cpu.pbs    # random-split pack for the graph model (GPU: rev_rand.txt)
+#   qsub -v PART=lgbm jobs/revision_cpu.pbs    # LightGBM: blocked-by-days split, size-matched random split
+#   qsub -v PART=mta jobs/revision_cpu.pbs     # MTA grace windows and causal availability (full test)
+# Training sizes are matched to the chronological models' 76,352,131 training targets.
+
+cd "${PBS_O_WORKDIR}"
+source /apps/anaconda3/bin/activate bus_eta
+export PYTHONUNBUFFERED=1
+mkdir -p jobs/logs
+LOG="jobs/logs/revision_${PART}_${PBS_JOBID%%.*}.log"
+step() { echo "== $* ($(date +%T))"; "$@" || { echo "FAILED: $*"; exit 1; }; }
+N_CHRONO=76352131
+{
+  echo "node $(hostname), NCPUS=${NCPUS}"
+  if [[ $PART == route ]]; then
+    [[ -f data/interim/graph_route/nodes.parquet ]] || step python -m bus_eta.graph --per-route
+    step python -m bus_eta.network_state --per-route
+    step python -m bus_eta.models.stgnn_data --graph route --out nn_route
+    BUS_ETA_EVAL_FRAC=1 step python -m bus_eta.models.stgnn_data --graph route \
+      --stats-from data/processed/nn_route/stats.json --out nn_route_full
+  fi
+  if [[ $PART == rand ]]; then
+    step python -m bus_eta.models.stgnn_data --split random --match-targets $N_CHRONO --out nn_rand
+  fi
+  if [[ $PART == lgbm ]]; then
+    step python -m bus_eta.models.lgbm --name lgbm_mta_blocked --use-mta --split blocked --match-targets $N_CHRONO
+    step python -m bus_eta.models.lgbm --name lgbm_mta_randsplit_m --use-mta --split random --match-targets $N_CHRONO
+  fi
+  if [[ $PART == mta ]]; then
+    BUS_ETA_EVAL_FRAC=1 step python -m bus_eta.mta_grace
+  fi
+  echo "REVISION_${PART}_DONE"
+} > "$LOG" 2>&1
+echo "log: $LOG"

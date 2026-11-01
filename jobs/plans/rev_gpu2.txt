@@ -1,0 +1,13 @@
+# Revision, GPU part 2 (needs jobs/revision_cpu.pbs PART=route and PART=rand).
+# Referee comment 2(i): L1 model on the per-route graph (no shared nodes, no cross-route edges,
+# adaptive adjacency only within a route); compare with stgnn_mta (shared) and seq_mta (no graph).
+stgnn_mta_routegraph 0 --graph route --data nn_route --side
+stgnn_mta_routegraph_s1 1 --graph route --data nn_route --side
+stgnn_mta_routegraph_s2 2 --graph route --data nn_route --side
+# Referee comment 3: L1 graph model under the random split, size-matched (scored on its 25% sample).
+stgnn_mta_randsplit 0 --data nn_rand --side
+stgnn_mta_randsplit_s1 1 --data nn_rand --side
+stgnn_mta_randsplit_s2 2 --data nn_rand --side
+# Referee comment 9: T-GCN seeds 1 and 2 (seed 0 = tgcn_mta).
+tgcn_mta_s1 1 --encoder tgcn
+tgcn_mta_s2 2 --encoder tgcn

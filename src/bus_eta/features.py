@@ -23,6 +23,11 @@ ISSUE_COLS = [
 # only ever be scored on those (its training set contains the other 75% of the test period).
 RANDSPLIT_SCORED_FRAC = 0.25
 RANDOM_VAL_PPM = 7_000  # 0.7% of issues form the validation set of the random-split pitfall
+# Blocked split (revision): whole days instead of departures. Every other test day (Sep 2, 4, ...,
+# Oct 10) is scored; training and validation draw whole days from the rest of the study period
+# (the other test days included), so nothing from a scored day is ever trained on.
+BLOCKED_TEST_DAYS = [d for d in day_range(*SPLITS["test"]) if (d - SPLITS["test"][0]).days % 2 == 1]
+BLOCKED_VAL_EVERY = 10  # every 10th remaining day is a validation day
 
 CATEGORICAL = ["route_id", "stop_id"]
 NUMERIC_BASE = [
@@ -40,11 +45,55 @@ NUMERIC_ATTRS = ["path_signals", "path_signals_per_km", "path_lane_share", "path
 GRAPH = INTERIM / "graph"
 
 
+def split_days(split: str) -> list:
+    if split.startswith("random"):  # random_train / random_val (the "random split" pitfall): every day
+        return day_range(SPLITS["train"][0], SPLITS["test"][1])
+    if split == "blocked_test":
+        return BLOCKED_TEST_DAYS
+    if split.startswith("blocked"):
+        pool = [d for d in day_range(SPLITS["train"][0], SPLITS["test"][1]) if d not in BLOCKED_TEST_DAYS]
+        val = pool[BLOCKED_VAL_EVERY // 2::BLOCKED_VAL_EVERY]
+        return val if split == "blocked_val" else [d for d in pool if d not in val]
+    return day_range(*SPLITS[split])
+
+
 def sample_files(split: str) -> list[str]:
-    # random_train / random_val (the "random split" pitfall) draw from every day, train..test
-    start, end = (SPLITS["train"][0], SPLITS["test"][1]) if split.startswith("random") else SPLITS[split]
-    return [str(SAMPLES / f"{d.isoformat()}.parquet") for d in day_range(start, end)
+    return [str(SAMPLES / f"{d.isoformat()}.parquet") for d in split_days(split)
             if (SAMPLES / f"{d.isoformat()}.parquet").exists()]
+
+
+def issue_key() -> pl.Expr:
+    return pl.concat_str([pl.col("trip_id"), pl.col("start_date"), pl.col("k").cast(pl.Utf8)])
+
+
+def split_wide(split: str) -> tuple[pl.LazyFrame, int]:
+    """Wide samples of a split with its departure filter, and the seed offset for subsampling.
+    Ambiguous issues (two vehicles reporting the same trip_id) are dropped."""
+    wide = pl.scan_parquet(sample_files(split), include_file_paths="_file")
+    wide = wide.filter(pl.len().over("trip_id", "start_date", "k") == 1)
+    if not split.startswith("random"):
+        return wide.drop("_file"), 0
+    # Pitfall experiment: issues from all months shuffled into train/val, minus the scored test
+    # issues (same EVAL_FRAC hash as load("test")). Neighbouring issues of the same trip share
+    # most of their target stops, so this split leaks; it is here only to measure how much.
+    # load("test") selects by daily file, not service_date: the Sep 1 file holds late trips of
+    # Aug 31, so the test range must be matched on the file date too.
+    start, end = SPLITS["test"]
+    key = issue_key()
+    file_date = pl.col("_file").str.extract(r"(\d{4}-\d{2}-\d{2})\.parquet$").str.to_date()
+    scored = file_date.is_between(start, end) & ((key.hash(0) % 1_000_000) < int(RANDSPLIT_SCORED_FRAC * 1_000_000))
+    is_val = (key.hash(12345) % 1_000_000) < RANDOM_VAL_PPM
+    wide = wide.filter(~scored & (is_val if split == "random_val" else ~is_val))
+    return wide.drop("_file"), 101  # subsample with a hash independent of the scored-issue hash
+
+
+def frac_for_targets(split: str, n_targets: float) -> float:
+    """Issue share of a split that yields about n_targets observed targets (size matching)."""
+    wide, _ = split_wide(split)
+    total = wide.select(pl.sum_horizontal(pl.col(f"y_h{h}").is_not_null() for h in range(1, H + 1)).sum()) \
+        .collect(engine="streaming").item()
+    print(f"{split}: {total:,} targets in the pool; share {n_targets / total:.4f} for {n_targets:,.0f}", flush=True)
+    return min(1.0, n_targets / total)
 
 
 def to_long(wide: pl.LazyFrame) -> pl.LazyFrame:
@@ -104,24 +153,10 @@ def load(split: str, issue_frac: float = 1.0, seed: int = 0, attrs: bool = False
     """Long table for a split: one row per (issue, horizon) with an observed target.
 
     columns: keep only these (selected before collecting, so a full split fits in memory)."""
-    wide = pl.scan_parquet(sample_files(split), include_file_paths="_file")
-    # two vehicles occasionally report the same trip_id; such issues are ambiguous, drop them
-    wide = wide.filter(pl.len().over("trip_id", "start_date", "k") == 1)
-    key = pl.concat_str([pl.col("trip_id"), pl.col("start_date"), pl.col("k").cast(pl.Utf8)])
-    if split.startswith("random"):
-        # Pitfall experiment: issues from all months shuffled into train/val, minus the scored test
-        # issues (same EVAL_FRAC hash as load("test")). Neighbouring issues of the same trip share
-        # most of their target stops, so this split leaks; it is here only to measure how much.
-        # load("test") selects by daily file, not service_date: the Sep 1 file holds late trips of
-        # Aug 31, so the test range must be matched on the file date too.
-        start, end = SPLITS["test"]
-        file_date = pl.col("_file").str.extract(r"(\d{4}-\d{2}-\d{2})\.parquet$").str.to_date()
-        scored = file_date.is_between(start, end) & ((key.hash(0) % 1_000_000) < int(RANDSPLIT_SCORED_FRAC * 1_000_000))
-        is_val = (key.hash(12345) % 1_000_000) < RANDOM_VAL_PPM
-        wide = wide.filter(~scored & (is_val if split == "random_val" else ~is_val))
-        seed += 101  # subsample with a hash independent of the scored-issue hash
+    wide, offset = split_wide(split)
+    seed += offset
     if issue_frac < 1.0:
-        wide = wide.filter((key.hash(seed) % 1_000_000) < int(issue_frac * 1_000_000))
+        wide = wide.filter((issue_key().hash(seed) % 1_000_000) < int(issue_frac * 1_000_000))
     long = to_long(wide)
     if attrs:  # needs every horizon, observed or not, for the cumulative sums
         long = add_path_attrs(long)

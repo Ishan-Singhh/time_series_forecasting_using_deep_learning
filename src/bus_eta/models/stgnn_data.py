@@ -28,6 +28,12 @@ inputs on the scale it was trained on:
 
     BUS_ETA_BOROUGH=brooklyn python -m bus_eta.models.stgnn_data --v2 \
         --stats-from data/processed/nn_v2/stats.json --out nn_v2_from_manhattan
+
+Revision controls:
+    python -m bus_eta.models.stgnn_data --graph route --out nn_route     # per-route graph (graph.py --per-route)
+    python -m bus_eta.models.stgnn_data --split random --match-targets 76352131 --out nn_rand
+--split random packs the random-split pitfall (features.split_wide): train and validation drawn from
+the departures of every month except the scored 25% of test departures; test is that 25% sample.
 """
 import argparse
 import json
@@ -37,7 +43,7 @@ import numpy as np
 import polars as pl
 
 from bus_eta.config import H, INTERIM, PROCESSED, TIMEZONE
-from bus_eta.features import CONTEXT, EVAL_FRAC, sample_files
+from bus_eta.features import CONTEXT, EVAL_FRAC, frac_for_targets, issue_key, split_wide
 
 OUT = PROCESSED / "nn"
 GRAPH = INTERIM / "graph"
@@ -52,12 +58,9 @@ TOK_ATTRS = ["seg_len_m", "n_signals", "lane_frac", "lane_active"]
 
 
 def load_wide(split: str, frac: float, seed: int) -> pl.DataFrame:
-    wide = pl.scan_parquet(sample_files(split))
-    # two vehicles occasionally report the same trip_id; such issues are ambiguous, drop them
-    wide = wide.filter(pl.len().over("trip_id", "start_date", "k") == 1)
+    wide, offset = split_wide(split)
     if frac < 1.0:
-        key = pl.concat_str([pl.col("trip_id"), pl.col("start_date"), pl.col("k").cast(pl.Utf8)])
-        wide = wide.filter((key.hash(seed) % 1_000_000) < int(frac * 1_000_000))
+        wide = wide.filter((issue_key().hash(seed + offset) % 1_000_000) < int(frac * 1_000_000))
     weather = pl.read_parquet(CONTEXT / "weather_hourly.parquet").lazy()
     calendar = pl.read_parquet(CONTEXT / "calendar.parquet").lazy().select(
         "service_date", "is_holiday", "n_major_events", pl.col("is_school_day").cast(pl.Float32))
@@ -79,10 +82,15 @@ def load_wide(split: str, frac: float, seed: int) -> pl.DataFrame:
 def downstream_nodes(wide: pl.DataFrame) -> np.ndarray:
     """Segment node crossed to reach stop k+h, for h = 1..H (-1 if past trip end / unknown)."""
     st = pl.read_parquet(INTERIM / "static" / "stop_times.parquet", columns=["trip_id", "stop_idx", "stop_id"])
-    nodes = pl.read_parquet(GRAPH / "nodes.parquet", columns=["node", "from_stop", "to_stop"])
+    nodes = pl.read_parquet(GRAPH / "nodes.parquet")
+    route = ["route_id"] if "route_id" in nodes.columns else []    # per-route graph: node = route + stop pair
+    if route:
+        st = st.join(pl.read_parquet(INTERIM / "static" / "trips.parquet", columns=["trip_id", "route_id"]).unique(),
+                     on="trip_id")
+    nodes = nodes.select("node", *route, "from_stop", "to_stop")
     seg = (st.sort("trip_id", "stop_idx")
            .with_columns(pl.col("stop_id").shift(1).over("trip_id").alias("from_stop"))
-           .join(nodes, left_on=["from_stop", "stop_id"], right_on=["from_stop", "to_stop"], how="left")
+           .join(nodes, left_on=[*route, "from_stop", "stop_id"], right_on=[*route, "from_stop", "to_stop"], how="left")
            .select("trip_id", "stop_idx", pl.col("node").cast(pl.Int32).fill_null(-1)))
     base = wide.select("trip_id", "k").with_row_index("_r")
     out = np.full((wide.height, H), -1, dtype=np.int32)
@@ -156,20 +164,32 @@ def main() -> None:
     p.add_argument("--v2", action="store_true", help="add school day + segment attributes")
     p.add_argument("--stats-from", help="stats.json of another pack: pack only test, with its "
                                         "statistics and route list (zero-shot transfer)")
+    p.add_argument("--graph", choices=["shared", "route"], default="shared",
+                   help="route = node ids of the per-route graph (interim/graph_route)")
+    p.add_argument("--split", choices=["chrono", "random"], default="chrono", help="random = the pitfall split")
+    p.add_argument("--match-targets", type=float, default=0.0,
+                   help="training share chosen to give about this many targets (overrides --train-frac)")
     args = p.parse_args()
-    global OUT
+    global OUT, GRAPH
     OUT = PROCESSED / args.out
+    if args.graph == "route":
+        GRAPH = INTERIM / "graph_route"
+        assert not args.v2, "segment attributes exist for the shared graph only"
     OUT.mkdir(parents=True, exist_ok=True)
     meta = json.loads(STATE_META.read_text())
 
     if args.stats_from:
         src = json.loads(Path(args.stats_from).read_text())
+        assert src.get("graph", "shared") == args.graph, "--graph differs from the source pack"
         assert src["tok_num"] == TOK_NUM + ["has_mta"] + (TOK_ATTRS if args.v2 else []), "pack version differs from --v2"
         (OUT / "stats.json").write_text(json.dumps(src | {"stats_from": args.stats_from}))
         pack("test", load_wide("test", EVAL_FRAC, 0), src["stats"], src["route_map"], meta["first_bin"], meta["bin_s"], args.v2)
         return
 
-    train = load_wide("train", args.train_frac, args.seed)
+    tr, va = ("train", "val") if args.split == "chrono" else ("random_train", "random_val")
+    if args.match_targets:
+        args.train_frac = frac_for_targets(tr, args.match_targets)
+    train = load_wide(tr, args.train_frac, args.seed)
     stats = {}
     for c in ISSUE_NUM + (ISSUE_V2 if args.v2 else []):
         s = train[c].cast(pl.Float64)
@@ -185,11 +205,14 @@ def main() -> None:
     route_map = {r: i + 1 for i, r in enumerate(train["route_id"].unique().sort().to_list())}
     (OUT / "stats.json").write_text(json.dumps({"stats": stats, "route_map": route_map,
                                                 "issue_num": ISSUE_NUM + (ISSUE_V2 if args.v2 else []),
-                                                "tok_num": TOK_NUM + ["has_mta"] + (TOK_ATTRS if args.v2 else [])}))
+                                                "tok_num": TOK_NUM + ["has_mta"] + (TOK_ATTRS if args.v2 else []),
+                                                "graph": args.graph, "split": args.split,
+                                                "train_frac": args.train_frac}))
 
     pack("train", train, stats, route_map, meta["first_bin"], meta["bin_s"], args.v2)
     del train
-    pack("val", load_wide("val", args.val_frac, args.seed), stats, route_map, meta["first_bin"], meta["bin_s"], args.v2)
+    # the random split's validation set is already small (features.RANDOM_VAL_PPM): use all of it
+    pack("val", load_wide(va, args.val_frac if args.split == "chrono" else 1.0, args.seed), stats, route_map, meta["first_bin"], meta["bin_s"], args.v2)
     pack("test", load_wide("test", EVAL_FRAC, 0), stats, route_map, meta["first_bin"], meta["bin_s"], args.v2)
 
 

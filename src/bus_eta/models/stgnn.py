@@ -56,6 +56,9 @@ from bus_eta.evaluate import PREDS
 NN = PROCESSED / "nn"
 STATE = PROCESSED / "network_state"
 GRAPH = INTERIM / "graph"
+# --graph route: every route has its own copy of each segment (graph.py --per-route), no corridor
+# edges, and the adaptive adjacency only links segments of the same route
+GRAPH_VARIANTS = {"shared": ("graph", "network_state"), "route": ("graph_route", "network_state_route")}
 MODELS = PROCESSED / "models"
 WINDOW = 12          # 1 hour of 5-min bins
 RESIDUAL_SCALE = 60.0
@@ -207,6 +210,21 @@ def load_supports(device):
             sparse_support(cor["src"].to_numpy().astype(np.int64), cor["dst"].to_numpy().astype(np.int64), n, device)]
 
 
+def use_graph_variant(name: str) -> None:
+    global GRAPH, STATE
+    g, s = GRAPH_VARIANTS[name]
+    GRAPH, STATE = INTERIM / g, PROCESSED / s
+
+
+def load_adp_mask(device):
+    """Same-route mask for the adaptive adjacency of a per-route graph; None for the shared graph."""
+    nodes = pl.read_parquet(GRAPH / "nodes.parquet")
+    if "route_id" not in nodes.columns:
+        return None
+    r = torch.from_numpy(nodes["route_id"].cast(pl.Categorical).to_physical().to_numpy().astype(np.int64))
+    return (r[:, None] == r[None, :]).to(device)
+
+
 def gcn_support(device):
     """T-GCN's single graph: all edges made undirected, D^-1/2 (A + I) D^-1/2 (Kipf & Welling)."""
     e = pl.read_parquet(GRAPH / "edges.parquet")
@@ -237,11 +255,33 @@ class GraphLayer(nn.Module):
         return self.norm(h + self.drop(F.gelu(out)))
 
 
+class UnknownNodes(nn.Module):
+    """Cold start for transductive encoders: one learned "unknown segment" row per per-segment
+    parameter. Segments flagged unseen (never on a training route) always use it, and while
+    training a share p of the other segments does too, so the unknown rows are trained the way
+    input ablation trains the decoder's unknown route and segment."""
+
+    def __init__(self, n_nodes, widths: dict, p: float):
+        super().__init__()
+        self.p = p
+        self.rows = nn.ParameterDict({k: nn.Parameter(torch.zeros(w)) for k, w in widths.items()})
+        self.register_buffer("unseen", torch.zeros(n_nodes, dtype=torch.bool))
+
+    def forward(self, v: dict, training: bool) -> dict:               # v[k]: (N, width)
+        m = self.unseen
+        if training:
+            m = m | (torch.rand(m.shape, device=m.device) < self.p)
+        return {k: torch.where(m[:, None], self.rows[k][None], x) for k, x in v.items()}
+
+
 class GraphEncoder(nn.Module):
-    def __init__(self, n_nodes, d, n_layers, dropout, supports, node_feats=None):
+    def __init__(self, n_nodes, d, n_layers, dropout, supports, node_feats=None, node_unknown=0.0, adp_mask=None):
         """node_feats (N, F) given = inductive variant: segments are described by their
         physical attributes instead of learned per-segment vectors, and there is no learned
-        adaptive adjacency, so the encoder transfers to segments never seen in training."""
+        adaptive adjacency, so the encoder transfers to segments never seen in training.
+        node_unknown > 0 (transductive only): learned "unknown segment" vectors replace the
+        per-segment vectors of unseen segments, and of this share of segments per training batch.
+        adp_mask (N, N) bool: the adaptive adjacency may only link these pairs."""
         super().__init__()
         self.supports = supports
         self.inp = nn.Linear(4, d)
@@ -254,6 +294,10 @@ class GraphEncoder(nn.Module):
             self.node_emb = nn.Parameter(torch.randn(n_nodes, d) * 0.02)
             self.adp_src = nn.Parameter(torch.randn(n_nodes, 16) * 0.1)
             self.adp_dst = nn.Parameter(torch.randn(n_nodes, 16) * 0.1)
+            self.unknown = UnknownNodes(n_nodes, {"node_emb": d, "adp_src": 16, "adp_dst": 16}, node_unknown) \
+                if node_unknown > 0 else None
+            if adp_mask is not None:
+                self.register_buffer("adp_mask", adp_mask)
         self.layers = nn.ModuleList([GraphLayer(d, len(supports) + 1, dropout) for _ in range(n_layers)])
 
     @torch.autocast("cuda", enabled=False)  # sparse mm / GRU in fp32; this block is small
@@ -266,8 +310,14 @@ class GraphEncoder(nn.Module):
             h = hn[-1].view(nb, n, -1) + self.feat_proj(self.node_feats)
             adaptive = None
         else:
-            h = hn[-1].view(nb, n, -1) + self.node_emb
-            adaptive = torch.softmax(F.relu(self.adp_src @ self.adp_dst.T), dim=1)
+            v = {"node_emb": self.node_emb, "adp_src": self.adp_src, "adp_dst": self.adp_dst}
+            if self.unknown is not None:
+                v = self.unknown(v, self.training)
+            h = hn[-1].view(nb, n, -1) + v["node_emb"]
+            logits = F.relu(v["adp_src"] @ v["adp_dst"].T)
+            if hasattr(self, "adp_mask"):
+                logits = logits.masked_fill(~self.adp_mask, float("-inf"))
+            adaptive = torch.softmax(logits, dim=1)
         for layer in self.layers:
             h = layer(h, self.supports, adaptive)
         return h                                                      # (nb, N, d)
@@ -442,7 +492,8 @@ class GWNetEncoder(nn.Module):
     (dilations 1,2 x4, receptive field 13) interleaved with diffusion GCNs over the fixed
     supports and a self-adaptive adjacency; skip connections summed, last step returned."""
 
-    def __init__(self, n_nodes, d, dropout, supports, c_res=32, c_skip=128, k=2, dilations=(1, 2) * 4):
+    def __init__(self, n_nodes, d, dropout, supports, c_res=32, c_skip=128, k=2, dilations=(1, 2) * 4,
+                 node_unknown=0.0):
         super().__init__()
         self.supports, self.k, self.drop = supports, k, dropout
         self.rf = 1 + sum(dilations)
@@ -457,12 +508,17 @@ class GWNetEncoder(nn.Module):
         self.bn = nn.ModuleList([nn.BatchNorm2d(c_res) for _ in dilations])
         self.end = nn.Sequential(nn.ReLU(), nn.Conv2d(c_skip, c_skip, 1), nn.ReLU(), nn.Conv2d(c_skip, d, 1))
         self.node_emb = nn.Parameter(torch.randn(n_nodes, d) * 0.02)
+        self.unknown = UnknownNodes(n_nodes, {"node_emb": d, "nodevec1": 10, "nodevec2": 10}, node_unknown) \
+            if node_unknown > 0 else None
 
     @torch.autocast("cuda", enabled=False)
     def forward(self, x):                                             # (nb, W, N, 4)
         x = x.float().permute(0, 3, 2, 1)                             # (nb, 4, N, W)
         x = F.pad(x, (self.rf - x.shape[-1], 0)) if x.shape[-1] < self.rf else x
-        adaptive = torch.softmax(F.relu(self.nodevec1 @ self.nodevec2), dim=1)
+        v = {"node_emb": self.node_emb, "nodevec1": self.nodevec1, "nodevec2": self.nodevec2.T}
+        if self.unknown is not None:
+            v = self.unknown(v, self.training)
+        adaptive = torch.softmax(F.relu(v["nodevec1"] @ v["nodevec2"].T), dim=1)
         supports = list(self.supports) + [adaptive]
         h = self.start(x)
         skip = 0
@@ -475,7 +531,7 @@ class GWNetEncoder(nn.Module):
             h = F.dropout(h, self.drop, self.training)
             h = bn(h + res[..., -h.shape[-1]:])
         out = self.end(skip)[..., -1]                                 # (nb, d, N)
-        return out.transpose(1, 2) + self.node_emb                    # (nb, N, d)
+        return out.transpose(1, 2) + v["node_emb"]                    # (nb, N, d)
 
 
 ENCODERS = ("ours", "dcrnn", "gwnet", "tgcn", "a3tgcn", "staeformer")
@@ -499,21 +555,23 @@ def load_node_feats(device, which="all", ref_graph=None) -> torch.Tensor:
     return torch.tensor(x, dtype=torch.float32, device=device)
 
 
-def make_encoder(kind, n_nodes, d, dropout, supports, node_feats=None):
+def make_encoder(kind, n_nodes, d, dropout, supports, node_feats=None, node_unknown=0.0, adp_mask=None):
+    assert not node_unknown or kind in ("ours", "gwnet"), "--node-unknown: our or Graph WaveNet encoder only"
+    assert adp_mask is None or kind == "ours", "per-route graph: our encoder only"
     if kind == "dcrnn":
         return DCRNNEncoder(n_nodes, d, 2, dropout, supports)
     if kind == "gwnet":
-        return GWNetEncoder(n_nodes, d, dropout, supports)
+        return GWNetEncoder(n_nodes, d, dropout, supports, node_unknown=node_unknown)
     if kind == "staeformer":
         return STAEformerEncoder(n_nodes, d, dropout)
     if kind in ("tgcn", "a3tgcn"):
         return A3TGCNEncoder(n_nodes, d, dropout, gcn_support(supports[0].device), attention=kind == "a3tgcn")
-    return GraphEncoder(n_nodes, d, 2, dropout, supports, node_feats)
+    return GraphEncoder(n_nodes, d, 2, dropout, supports, node_feats, node_unknown, adp_mask)
 
 
 class STETA(nn.Module):
     def __init__(self, n_nodes, n_routes, f_issue, f_tok, supports, use_graph, d=128, d_g=64, dropout=0.1,
-                 encoder="ours", node_feats=None, quantiles=None):
+                 encoder="ours", node_feats=None, quantiles=None, node_unknown=0.0, adp_mask=None):
         super().__init__()
         self.n_nodes, self.use_graph = n_nodes, use_graph
         self.quantiles = list(quantiles) if quantiles else None
@@ -525,7 +583,7 @@ class STETA(nn.Module):
         self.hpos = nn.Embedding(H, d)
         self.node_static = nn.Embedding(n_nodes + 1, d)               # last row = unknown segment
         if use_graph:
-            self.graph = make_encoder(encoder, n_nodes, d_g, dropout, supports, node_feats)
+            self.graph = make_encoder(encoder, n_nodes, d_g, dropout, supports, node_feats, node_unknown, adp_mask)
             self.gproj = nn.Linear(d_g, d)
         layer = nn.TransformerEncoderLayer(d, 4, 4 * d, dropout, batch_first=True, norm_first=True)
         self.enc = nn.TransformerEncoder(layer, 3)
@@ -712,6 +770,7 @@ def eval_only(args) -> None:
     xfer = Path(args.transfer_from) if args.transfer_from else None   # source borough's data root
     models = xfer / "processed" / "models" if xfer else MODELS
     src = json.loads((models / f"{args.eval_only}.json").read_text())["args"]
+    use_graph_variant(src.get("graph", "shared"))
     global NN
     NN = PROCESSED / (args.transfer_pack if xfer else args.test_pack or src.get("data", "nn"))
     if args.test_pack:
@@ -743,7 +802,8 @@ def eval_only(args) -> None:
                   use_graph=not src["no_graph"], encoder=src.get("encoder", "ours"),
                   node_feats=load_node_feats(device, src.get("inductive_feats", "all"),
                                              xfer / "interim" / "graph" if xfer else None) if src.get("inductive") else None,
-                  quantiles=src.get("quantiles") or None).to(device)
+                  quantiles=src.get("quantiles") or None, node_unknown=src.get("node_unknown", 0.0),
+                  adp_mask=None if src["no_graph"] else load_adp_mask(device)).to(device)
     sd = torch.load(models / f"{args.eval_only}.pt", map_location=device)
     if xfer:
         # Segment-sized tensors belong to the source graph: keep this borough's attributes, and
@@ -807,6 +867,13 @@ def main() -> None:
                    help="attributes the inductive encoder sees (len/none are controls)")
     p.add_argument("--holdout-routes", nargs="*", default=[], help="routes removed from train/val (cold start)")
     p.add_argument("--ablate-p", type=float, default=0.0, help="spatial input ablation probability (BusTr)")
+    p.add_argument("--node-unknown", type=float, default=0.0,
+                   help="transductive encoders: unknown-segment vectors for unseen segments, and for this "
+                        "share of segments per training batch")
+    p.add_argument("--graph", choices=list(GRAPH_VARIANTS), default="shared",
+                   help="route = per-route copies of each segment, no cross-route edges (needs a pack made "
+                        "with stgnn_data --graph route)")
+    p.add_argument("--side", action="store_true", help="write test predictions to preds/analysis/")
     p.add_argument("--arch", choices=["steta", "convlstm"], default="steta",
                    help="steta = our model family; convlstm = Petersen et al. (2019) baseline")
     p.add_argument("--quantiles", type=float, nargs="*", default=[],
@@ -830,6 +897,7 @@ def main() -> None:
         return eval_only(args)
     global NN
     NN = PROCESSED / args.data
+    use_graph_variant(args.graph)
 
     torch.manual_seed(args.seed)
     torch.set_num_threads(n_cpus())
@@ -837,6 +905,7 @@ def main() -> None:
     if args.batch_size <= 0:
         args.batch_size = auto_batch_size(device)
     meta = json.loads((NN / "stats.json").read_text())
+    assert meta.get("graph", "shared") == args.graph, f"{NN} was packed for the {meta.get('graph', 'shared')} graph"
     tok_names = meta["tok_num"]
     train, val, test = (Split(s, args.no_mta, tok_names, args.no_attrs) for s in ("train", "val", "test"))
     if args.holdout_routes:
@@ -860,7 +929,13 @@ def main() -> None:
         if convlstm else STETA(n_nodes, len(meta["route_map"]), train.issue_x.shape[1], train.tok_x.shape[2],
                   supports, use_graph=not args.no_graph, encoder=args.encoder,
                   node_feats=load_node_feats(device, args.inductive_feats) if args.inductive else None,
-                  quantiles=args.quantiles or None).to(device)
+                  quantiles=args.quantiles or None, node_unknown=args.node_unknown,
+                  adp_mask=None if args.no_graph else load_adp_mask(device)).to(device)
+    if args.node_unknown:
+        assert seen is not None, "--node-unknown is a cold-start option: needs --holdout-routes"
+        model.graph.unknown.unseen[torch.from_numpy(~np.isin(np.arange(n_nodes), seen))] = True
+        print(f"unknown-segment vectors for {int(model.graph.unknown.unseen.sum())} segments unseen in training",
+              flush=True)
     print(f"{args.name}: {sum(p.numel() for p in model.parameters()):,} params on {device}; "
           f"train {len(train.bin):,} issues, val {len(val.bin):,}", flush=True)
 
@@ -906,7 +981,7 @@ def main() -> None:
                 break
 
     model.load_state_dict(torch.load(ckpt, map_location=device))
-    out = PREDS / "analysis" if args.holdout_routes else PREDS   # cold-start runs stay out of the main table
+    out = PREDS / "analysis" if args.holdout_routes or args.side else PREDS   # cold start etc. stay out of the main table
     out.mkdir(parents=True, exist_ok=True)
     predict(model, test, state, device, 4 * args.batch_size, out / f"{args.name}.parquet")
     (MODELS / f"{args.name}.json").write_text(json.dumps({"args": vars(args), "best_val_mae": best,

@@ -53,8 +53,19 @@ LOG="jobs/logs/stgnn_${PBS_JOBID%%.*}.log"
       P="data${BUS_ETA_BOROUGH:+/$BUS_ETA_BOROUGH}/processed/preds"   # Manhattan: data/processed
       [[ ${BUS_ETA_EVAL_FRAC:-0.25} != 0.25 ]] && P="${P}_full"           # full-test rescoring
       [[ -f $P/$name.parquet || -f $P/analysis/$name.parquet ]] && { echo "skip $name: done"; continue; }
-      python -m bus_eta.models.stgnn --name "$name" --seed "$seed" --epochs "${EPOCHS:-10}" --patience 3 \
-        --max-bins "${MAX_BINS:-16}" --batch-size "${BATCH:-2048}" $extra || exit 1
+      # RETRIES=n: a failed run (e.g. CUDA out of memory when another user's job grows) waits for
+      # free memory again and is retried, up to n attempts in all
+      for ((try = 1; ; try++)); do
+        python -m bus_eta.models.stgnn --name "$name" --seed "$seed" --epochs "${EPOCHS:-10}" --patience 3 \
+          --max-bins "${MAX_BINS:-16}" --batch-size "${BATCH:-2048}" $extra < /dev/null && break
+        (( try >= ${RETRIES:-1} )) && exit 1
+        echo "run $name failed (attempt $try); waiting for ${MIN_FREE_GB:-10} GB free"
+        for ((i = 0; i < ${WAIT_H:-6} * 12; i++)); do
+          (( $(free_mb) >= ${MIN_FREE_GB:-10} * 1024 )) && break
+          sleep 300
+        done
+        [[ -z "$GPU" ]] && export CUDA_VISIBLE_DEVICES=$(freest | cut -d, -f1)
+      done
     done < "$PLAN"
     VARIANTS=" "   # nothing else to run
   fi

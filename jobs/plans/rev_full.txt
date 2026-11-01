@@ -1,0 +1,13 @@
+# Full-test rescoring of the revision runs (BUS_ETA_EVAL_FRAC=1): rev_coldstart.txt and rev_gpu2.txt.
+# The random-split model stays on its 25% sample.
+stgnn_mta_routegraph 0 --eval-only stgnn_mta_routegraph --test-pack nn_route_full
+stgnn_mta_routegraph_s1 0 --eval-only stgnn_mta_routegraph_s1 --test-pack nn_route_full
+stgnn_mta_routegraph_s2 0 --eval-only stgnn_mta_routegraph_s2 --test-pack nn_route_full
+tgcn_mta_s1 0 --eval-only tgcn_mta_s1 --test-pack nn_full --main-table
+tgcn_mta_s2 0 --eval-only tgcn_mta_s2 --test-pack nn_full --main-table
+stgnn_mta_ho_ablunk 0 --eval-only stgnn_mta_ho_ablunk --test-pack nn_full
+stgnn_mta_ho_ablunk_s1 0 --eval-only stgnn_mta_ho_ablunk_s1 --test-pack nn_full
+stgnn_mta_ho_ablunk_s2 0 --eval-only stgnn_mta_ho_ablunk_s2 --test-pack nn_full
+gwnet_mta_ho_ablunk 0 --eval-only gwnet_mta_ho_ablunk --test-pack nn_full
+gwnet_mta_ho_ablunk_s1 0 --eval-only gwnet_mta_ho_ablunk_s1 --test-pack nn_full
+gwnet_mta_ho_ablunk_s2 0 --eval-only gwnet_mta_ho_ablunk_s2 --test-pack nn_full
