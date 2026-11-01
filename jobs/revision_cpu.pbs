@@ -7,6 +7,7 @@
 #   qsub -v PART=route jobs/revision_cpu.pbs   # per-route graph control: state + packs (GPU: rev_route*.txt)
 #   qsub -v PART=rand jobs/revision_cpu.pbs    # random-split pack for the graph model (GPU: rev_rand.txt)
 #   qsub -v PART=lgbm jobs/revision_cpu.pbs    # LightGBM: blocked-by-days split, size-matched random split
+#   qsub -v PART=lgbm_rand jobs/revision_cpu.pbs   # only the size-matched random split (own node)
 #   qsub -v PART=mta jobs/revision_cpu.pbs     # MTA grace windows and causal availability (full test)
 # Training sizes are matched to the chronological models' 76,352,131 training targets.
 
@@ -31,6 +32,9 @@ N_CHRONO=76352131
   fi
   if [[ $PART == lgbm ]]; then
     step python -m bus_eta.models.lgbm --name lgbm_mta_blocked --use-mta --split blocked --match-targets $N_CHRONO
+    step python -m bus_eta.models.lgbm --name lgbm_mta_randsplit_m --use-mta --split random --match-targets $N_CHRONO
+  fi
+  if [[ $PART == lgbm_rand ]]; then
     step python -m bus_eta.models.lgbm --name lgbm_mta_randsplit_m --use-mta --split random --match-targets $N_CHRONO
   fi
   if [[ $PART == mta ]]; then
