@@ -36,9 +36,13 @@ case "$1" in
     [[ -f $P/analysis/lgbm_mta_randsplit_m.parquet ]] || { say "lgbm_mta_randsplit_m missing, stopping"; exit 1; }
     submit -v SCRIPT=revision_split,ARGS=lgbm,LOGTAG=lgbm analysis/verify.pbs ;;
   gpu)   # GPU work one job at a time, then the result scripts that need it
-    wait_job ${2:-28235}
-    run_plan jobs/plans/rev_coldstart.txt $P
-    run_plan jobs/plans/rev_gpu2.txt $P
+    # two lanes in parallel (one per GPU): cold start after job $2, and part 2 right away
+    ( wait_job ${2:-28235}; run_plan jobs/plans/rev_coldstart.txt $P ) &
+    ( run_plan jobs/plans/rev_gpu2.txt $P ) &
+    wait
+    for p in rev_coldstart rev_gpu2; do
+      plan_done jobs/plans/$p.txt $P || { say "$p incomplete, stopping"; exit 1; }
+    done
     run_plan jobs/plans/rev_full.txt ${P}_full BUS_ETA_EVAL_FRAC=1
     submit jobs/latency.pbs
     submit -v SCRIPT=revision_gpu,BUS_ETA_EVAL_FRAC=1 analysis/verify.pbs
