@@ -27,6 +27,10 @@ P=data/processed/preds
 case "$1" in
   cpu)   # LightGBM split comparison, after the random-split LightGBM job (28231)
     wait_job 28231
+    for try in 1 2 3; do   # the booster is saved: if the job ran out of time while predicting, only rescore it
+      [[ -f $P/analysis/lgbm_mta_randsplit_m.parquet ]] && break
+      submit -v PART=lgbm_rand_pred jobs/revision_cpu.pbs
+    done
     [[ -f $P/analysis/lgbm_mta_randsplit_m.parquet ]] || { say "lgbm_mta_randsplit_m missing, stopping"; exit 1; }
     submit -v SCRIPT=revision_split,ARGS=lgbm,LOGTAG=lgbm analysis/verify.pbs ;;
   gpu)   # GPU work one job at a time, then the result scripts that need it
