@@ -42,7 +42,7 @@ if BOROUGH == "brooklyn":
     raise SystemExit
 # vs the operator, published and calibrated
 for lab, m in [("q", M), ("orig", seeds("stgnn_mta")), ("qsdrop", seeds("stgnn_mta_qsdrop")), ("gwnet", seeds("gwnet_mta")),
-               ("gwnet_q", seeds("gwnet_mta_q")), ("dcrnn", seeds("dcrnn_mta")), ("a3tgcn", seeds("a3tgcn_mta")), ("tgcn", ["tgcn_mta"]),
+               ("gwnet_q", seeds("gwnet_mta_q")), ("dcrnn", seeds("dcrnn_mta")), ("a3tgcn", seeds("a3tgcn_mta")), ("tgcn", seeds("tgcn_mta")),
                ("seq", seeds("seq_mta")), ("staeformer", seeds("staeformer_mta")), ("convlstm", seeds("convlstm_mta_e20")),
                ("lgbm", ["lgbm_mta"]), ("hist_avg", ["hist_avg"]), ("mta_cal", ["mta_cal"])]:
     run(f"{lab} vs mta", m, ["mta"])
@@ -56,7 +56,7 @@ run("stgnn_mta vs stgnn_no_mta", seeds("stgnn_mta"), seeds("stgnn_no_mta"))
 run("seq_mta vs seq_no_mta", seeds("seq_mta"), seeds("seq_no_mta"))
 run("lgbm_mta vs lgbm_no_mta", ["lgbm_mta"], ["lgbm_no_mta"])
 for lab, b in [("gwnet", seeds("gwnet_mta")), ("gwnet_q", seeds("gwnet_mta_q")), ("dcrnn", seeds("dcrnn_mta")), ("a3tgcn", seeds("a3tgcn_mta")),
-               ("tgcn", ["tgcn_mta"]), ("staeformer", seeds("staeformer_mta")), ("convlstm", seeds("convlstm_mta_e20")), ("lgbm", ["lgbm_mta"]),
+               ("tgcn", seeds("tgcn_mta")), ("staeformer", seeds("staeformer_mta")), ("convlstm", seeds("convlstm_mta_e20")), ("lgbm", ["lgbm_mta"]),
                ("orig", seeds("stgnn_mta")), ("qsdrop", seeds("stgnn_mta_qsdrop"))]:
     run(f"q vs {lab}", M, b)
 run("q vs lgbm", M, ["lgbm_mta"], bands=True)
