@@ -1,0 +1,29 @@
+
+===== grace_excl: grace window G = 30 / 60 s, targets arriving within t + G excluded
+G=30: rows with an MTA value at t+G 102,413,106; arriving within t+G 1,998,274 (1.95%); of the main rows 102,417,984
+q vs mta_g30 excl [all] n=100414832 (dropped 1,998,274): pooled 98.198 vs 116.464 d=-18.266 | better 100.0% of 41d p=9.1e-13
+q vs mta_cal_g30 excl [all] n=100414832 (dropped 1,998,274): pooled 98.198 vs 114.291 d=-16.093 | better 100.0% of 41d p=9.1e-13
+q vs mta_g30 excl [h1] n=5283894 (dropped 1,672,452): pooled 30.960 vs 35.437 d=-4.477 | better 100.0% of 41d p=9.1e-13
+q vs mta_cal_g30 excl [h1] n=5283894 (dropped 1,672,452): pooled 30.960 vs 36.112 d=-5.152 | better 100.0% of 41d p=9.1e-13
+q vs mta_g30 excl [h2-5] n=27634927 (dropped 325,638): pooled 57.275 vs 64.840 d=-7.565 | better 100.0% of 41d p=9.1e-13
+q vs mta_cal_g30 excl [h2-5] n=27634927 (dropped 325,638): pooled 57.275 vs 66.744 d=-9.469 | better 100.0% of 41d p=9.1e-13
+q vs mta_g30 excl [h6-10] n=28482545 (dropped 180): pooled 95.329 vs 110.484 d=-15.155 | better 100.0% of 41d p=9.1e-13
+q vs mta_cal_g30 excl [h6-10] n=28482545 (dropped 180): pooled 95.329 vs 109.771 d=-14.442 | better 100.0% of 41d p=9.1e-13
+q vs mta_g30 excl [h11-15] n=21962018 (dropped 4): pooled 126.905 vs 152.173 d=-25.268 | better 100.0% of 41d p=9.1e-13
+q vs mta_cal_g30 excl [h11-15] n=21962018 (dropped 4): pooled 126.905 vs 147.668 d=-20.763 | better 100.0% of 41d p=9.1e-13
+q vs mta_g30 excl [h16-20] n=17051448 (dropped 0): pooled 153.178 vs 189.236 d=-36.058 | better 100.0% of 41d p=9.1e-13
+q vs mta_cal_g30 excl [h16-20] n=17051448 (dropped 0): pooled 153.178 vs 180.137 d=-26.959 | better 100.0% of 41d p=9.1e-13
+G=60: rows with an MTA value at t+G 102,288,267; arriving within t+G 4,305,686 (4.21%); of the main rows 102,417,984
+q vs mta_g60 excl [all] n=97982581 (dropped 4,305,686): pooled 100.062 vs 115.563 d=-15.501 | better 100.0% of 41d p=9.1e-13
+q vs mta_cal_g60 excl [all] n=97982581 (dropped 4,305,686): pooled 100.062 vs 113.478 d=-13.416 | better 100.0% of 41d p=9.1e-13
+q vs mta_g60 excl [h1] n=3593430 (dropped 3,260,065): pooled 37.382 vs 38.509 d=-1.127 | better 82.9% of 41d p=1.5e-05
+q vs mta_cal_g60 excl [h1] n=3593430 (dropped 3,260,065): pooled 37.382 vs 39.956 d=-2.574 | better 80.5% of 41d p=1.4e-05
+q vs mta_g60 excl [h2-5] n=26896569 (dropped 1,044,125): pooled 57.856 vs 62.370 d=-4.514 | better 100.0% of 41d p=9.1e-13
+q vs mta_cal_g60 excl [h2-5] n=26896569 (dropped 1,044,125): pooled 57.856 vs 63.844 d=-5.987 | better 100.0% of 41d p=9.1e-13
+q vs mta_g60 excl [h6-10] n=28480147 (dropped 1,491): pooled 95.330 vs 107.295 d=-11.965 | better 100.0% of 41d p=9.1e-13
+q vs mta_cal_g60 excl [h6-10] n=28480147 (dropped 1,491): pooled 95.330 vs 106.859 d=-11.529 | better 100.0% of 41d p=9.1e-13
+q vs mta_g60 excl [h11-15] n=21961398 (dropped 5): pooled 126.905 vs 149.140 d=-22.235 | better 100.0% of 41d p=9.1e-13
+q vs mta_cal_g60 excl [h11-15] n=21961398 (dropped 5): pooled 126.905 vs 145.050 d=-18.144 | better 100.0% of 41d p=9.1e-13
+q vs mta_g60 excl [h16-20] n=17051037 (dropped 0): pooled 153.178 vs 186.274 d=-33.097 | better 100.0% of 41d p=9.1e-13
+q vs mta_cal_g60 excl [h16-20] n=17051037 (dropped 0): pooled 153.178 vs 177.658 d=-24.480 | better 100.0% of 41d p=9.1e-13
+exit code 0

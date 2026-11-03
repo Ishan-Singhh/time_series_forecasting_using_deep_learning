@@ -50,8 +50,12 @@ def scan_borough(kind: str, d: date, cols: list[str]) -> pl.DataFrame:
 
 def fetch_vehicle_positions(d: date) -> pl.DataFrame:
     vp = scan_borough("vehicle_positions", d, VP_COLS)
-    # The same GPS ping is repeated across feed snapshots until the bus reports again.
-    return vp.unique(subset=["vehicle_id", "timestamp"], keep="first").sort(["vehicle_id", "timestamp"])
+    # The same GPS ping is repeated across feed snapshots until the bus reports again: keep its first
+    # snapshot, so feed_timestamp is when the ping was first published (data fetched before 2026-11-03
+    # kept an arbitrary snapshot; positions and vehicle timestamps are unaffected, and no model input
+    # uses feed_timestamp)
+    return (vp.sort("feed_timestamp").unique(subset=["vehicle_id", "timestamp"], keep="first")
+            .sort(["vehicle_id", "timestamp"]))
 
 
 def fetch_trip_updates(d: date) -> pl.DataFrame:

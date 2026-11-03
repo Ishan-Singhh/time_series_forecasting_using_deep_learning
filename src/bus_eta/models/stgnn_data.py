@@ -37,6 +37,7 @@ the departures of every month except the scored 25% of test departures; test is 
 """
 import argparse
 import json
+from datetime import date
 from pathlib import Path
 
 import numpy as np
@@ -57,10 +58,14 @@ ISSUE_V2 = ["is_school_day"]
 TOK_ATTRS = ["seg_len_m", "n_signals", "lane_frac", "lane_active"]
 
 
-def load_wide(split: str, frac: float, seed: int) -> pl.DataFrame:
+def load_wide(split: str, frac: float, seed: int, cal: tuple | None = None) -> pl.DataFrame:
+    """cal = (lo, hi, first_date): keep the hash slice [lo, hi) of issues from first_date on instead."""
     wide, offset = split_wide(split)
-    if frac < 1.0:
-        wide = wide.filter((issue_key().hash(seed + offset) % 1_000_000) < int(frac * 1_000_000))
+    hsh = issue_key().hash(seed + offset) % 1_000_000
+    if cal:
+        wide = wide.filter((hsh >= cal[0]) & (hsh < cal[1]) & (pl.col("service_date") >= cal[2]))
+    elif frac < 1.0:
+        wide = wide.filter(hsh < int(frac * 1_000_000))
     weather = pl.read_parquet(CONTEXT / "weather_hourly.parquet").lazy()
     calendar = pl.read_parquet(CONTEXT / "calendar.parquet").lazy().select(
         "service_date", "is_holiday", "n_major_events", pl.col("is_school_day").cast(pl.Float32))
@@ -167,6 +172,11 @@ def main() -> None:
     p.add_argument("--graph", choices=["shared", "route"], default="shared",
                    help="route = node ids of the per-route graph (interim/graph_route)")
     p.add_argument("--split", choices=["chrono", "random"], default="chrono", help="random = the pitfall split")
+    p.add_argument("--cal", action="store_true",
+                   help="pack only a conformal calibration split (cal.npz) into an existing pack: August issues "
+                        "outside its validation sample, from --cal-from on, a --cal-frac hash slice; uses the pack's stats")
+    p.add_argument("--cal-from", default="2026-08-16")
+    p.add_argument("--cal-frac", type=float, default=0.2)
     p.add_argument("--match-targets", type=float, default=0.0,
                    help="training share chosen to give about this many targets (overrides --train-frac)")
     args = p.parse_args()
@@ -177,6 +187,17 @@ def main() -> None:
         assert not args.v2, "segment attributes exist for the shared graph only"
     OUT.mkdir(parents=True, exist_ok=True)
     meta = json.loads(STATE_META.read_text())
+
+    if args.cal:
+        # disjoint from the validation sample used for early stopping (hash slice [0, val_frac)), so the
+        # calibration scores are not reused: hash slice [val_frac, val_frac + cal_frac) of later August
+        src = json.loads((OUT / "stats.json").read_text())
+        assert src.get("split", "chrono") == "chrono"
+        cal = (int(args.val_frac * 1_000_000), int((args.val_frac + args.cal_frac) * 1_000_000),
+               date.fromisoformat(args.cal_from))
+        pack("cal", load_wide("val", 1.0, args.seed, cal), src["stats"], src["route_map"], meta["first_bin"],
+             meta["bin_s"], args.v2)
+        return
 
     if args.stats_from:
         src = json.loads(Path(args.stats_from).read_text())

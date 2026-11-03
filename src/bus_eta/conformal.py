@@ -31,8 +31,8 @@ def offsets(val: pl.DataFrame, lo: str, hi: str, alpha: float) -> dict[int, floa
     return out
 
 
-def score(name: str) -> pl.DataFrame:
-    val = unique_keys(pl.read_parquet(PREDS / "analysis" / f"{name}_val.parquet")).drop_nulls().filter(pl.col("y").is_not_nan())
+def score(name: str, calib: str = "val") -> pl.DataFrame:
+    val = unique_keys(pl.read_parquet(PREDS / "analysis" / f"{name}_{calib}.parquet")).drop_nulls().filter(pl.col("y").is_not_nan())
     truth = unique_keys(pl.read_parquet(PREDS / "_truth.parquet", columns=KEY + ["y"]))
     cols = sorted({c for p in PAIRS for c in p})
     test = unique_keys(pl.read_parquet(PREDS / f"{name}.parquet", columns=KEY + cols)).join(truth, on=KEY).drop_nulls()
@@ -63,8 +63,10 @@ def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--models", nargs="+", required=True)
     p.add_argument("--name", default="conformal")
+    p.add_argument("--calib", default="val", help="calibration predictions <model>_<calib>.parquet (val, or cal: a "
+                   "sample disjoint from the early-stopping one, stgnn_data --cal)")
     args = p.parse_args()
-    res = pl.concat([score(m) for m in args.models])
+    res = pl.concat([score(m, args.calib) for m in args.models])
     RESULTS.mkdir(parents=True, exist_ok=True)
     res.write_csv(RESULTS / f"{args.name}.csv")
     with pl.Config(tbl_rows=200, tbl_cols=20, tbl_width_chars=250, float_precision=2):

@@ -791,7 +791,7 @@ def eval_only(args) -> None:
     meta = json.loads((NN / "stats.json").read_text())
     issue_names, tok_names = meta["issue_num"], meta["tok_num"]
     test = Split(args.split, src["no_mta"], tok_names, src.get("no_attrs", False))
-    if args.split == "val" and src.get("holdout_routes"):
+    if args.split in ("val", "cal") and src.get("holdout_routes"):
         test.drop_routes([meta["route_map"][r] for r in src["holdout_routes"]])   # as in training
     convlstm = src.get("arch") == "convlstm"
     state = None if src["no_graph"] and not convlstm else NetworkState(device)
@@ -844,7 +844,7 @@ def eval_only(args) -> None:
     # rescoring a main-table checkpoint on another test pack under its own name
     out = PREDS if args.main_table else PREDS / "analysis"
     out.mkdir(parents=True, exist_ok=True)
-    predict(model, test, state, device, 4 * bs, out / f"{args.name}.parquet", with_y=args.split == "val")
+    predict(model, test, state, device, 4 * bs, out / f"{args.name}.parquet", with_y=args.split in ("val", "cal"))
 
 
 def main() -> None:
@@ -883,7 +883,8 @@ def main() -> None:
     p.add_argument("--eval-only", metavar="MODEL", help="score this trained checkpoint on test instead of training")
     p.add_argument("--state-drop", type=float, default=0.0, help="eval-only: share of network observations hidden")
     p.add_argument("--permute", choices=PERMUTE_GROUPS, help="eval-only: input group shuffled across issues")
-    p.add_argument("--split", choices=["test", "val"], default="test", help="eval-only: split to predict")
+    p.add_argument("--split", choices=["test", "val", "cal"], default="test",
+                   help="eval-only: split to predict (cal: conformal calibration pack, stgnn_data --cal)")
     p.add_argument("--transfer-from", help="eval-only: data root of the borough the checkpoint was trained on")
     p.add_argument("--transfer-pack", help="eval-only transfer: pack of this borough made with the source stats")
     p.add_argument("--test-pack", help="eval-only: test-only pack of this borough made with the model's stats "

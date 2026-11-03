@@ -1,0 +1,9 @@
+# Conformal calibration on a sample disjoint from the early-stopping one (second-round review):
+# predict the cal pack (stgnn_data --cal: August 16-31, hash slice [0.1, 0.3), not in val.npz).
+# Run with BUS_ETA_EVAL_FRAC=1 so the predictions sit next to the <model>_val ones in preds_full/analysis.
+stgnn_mta_q_cal 0 --eval-only stgnn_mta_q --split cal
+stgnn_mta_q_s1_cal 1 --eval-only stgnn_mta_q_s1 --split cal
+stgnn_mta_q_s2_cal 2 --eval-only stgnn_mta_q_s2 --split cal
+stgnn_mta_qsdrop_cal 0 --eval-only stgnn_mta_qsdrop --split cal
+stgnn_mta_qsdrop_s1_cal 1 --eval-only stgnn_mta_qsdrop_s1 --split cal
+stgnn_mta_qsdrop_s2_cal 2 --eval-only stgnn_mta_qsdrop_s2 --split cal

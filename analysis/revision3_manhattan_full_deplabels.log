@@ -1,0 +1,44 @@
+
+===== dependence: paired daily MAE differences (a - b < 0: a better), dependence-robust inference
+rows 102,417,984
+q vs mta: mean d -21.270 s | better 100.0% of 41d | Wilcoxon p=9.1e-13 | acf1 +0.48 acf7 -0.10 | CBB95 (L=7) [-23.472, -19.417] | L=3 [-23.415, -19.388] L=5 [-23.512, -19.363] L=10 [-23.336, -19.573] | DM-fs t=-18.86 p=1.4e-06 | weeks better 6/6 sign p=0.031
+q vs mta_cal: mean d -19.582 s | better 100.0% of 41d | Wilcoxon p=9.1e-13 | acf1 +0.46 acf7 -0.04 | CBB95 (L=7) [-21.385, -18.184] | L=3 [-21.433, -18.110] L=5 [-21.432, -18.171] L=10 [-21.320, -18.294] | DM-fs t=-21.18 p=7.2e-07 | weeks better 6/6 sign p=0.031
+q vs no graph: mean d -2.282 s | better 100.0% of 41d | Wilcoxon p=9.1e-13 | acf1 +0.31 acf7 -0.14 | CBB95 (L=7) [-2.939, -1.777] | L=3 [-2.868, -1.804] L=5 [-2.925, -1.776] L=10 [-2.907, -1.778] | DM-fs t=-7.20 p=0.00036 | weeks better 6/6 sign p=0.031
+L1 graph vs no graph (graph gain): mean d -2.090 s | better 100.0% of 41d | Wilcoxon p=9.1e-13 | acf1 +0.37 acf7 -0.15 | CBB95 (L=7) [-2.778, -1.581] | L=3 [-2.692, -1.622] L=5 [-2.755, -1.583] L=10 [-2.775, -1.576] | DM-fs t=-6.17 p=0.00083 | weeks better 6/6 sign p=0.031
+q vs gwnet: mean d -0.220 s | better 80.5% of 41d | Wilcoxon p=0.00027 | acf1 +0.41 acf7 -0.22 | CBB95 (L=7) [-0.380, -0.045] | L=3 [-0.368, -0.038] L=5 [-0.376, -0.039] L=10 [-0.373, -0.071] | DM-fs t=-2.22 p=0.069 | weeks better 4/6 sign p=0.69
+q vs gwnet_q: mean d -0.313 s | better 78.0% of 41d | Wilcoxon p=2.6e-05 | acf1 +0.42 acf7 -0.22 | CBB95 (L=7) [-0.482, -0.130] | L=3 [-0.474, -0.121] L=5 [-0.480, -0.127] L=10 [-0.469, -0.152] | DM-fs t=-3.07 p=0.022 | weeks better 4/6 sign p=0.69
+q vs L1 (quantile head): mean d -0.192 s | better 85.4% of 41d | Wilcoxon p=1.5e-08 | acf1 +0.22 acf7 -0.10 | CBB95 (L=7) [-0.254, -0.125] | L=3 [-0.254, -0.130] L=5 [-0.252, -0.128] L=10 [-0.248, -0.131] | DM-fs t=-4.88 p=0.0028 | weeks better 6/6 sign p=0.031
+q vs dcrnn: mean d -0.992 s | better 100.0% of 41d | Wilcoxon p=9.1e-13 | acf1 +0.09 acf7 -0.00 | CBB95 (L=7) [-1.220, -0.775] | L=3 [-1.236, -0.788] L=5 [-1.228, -0.778] L=10 [-1.213, -0.786] | DM-fs t=-7.83 p=0.00023 | weeks better 6/6 sign p=0.031
+q vs lgbm: mean d -2.565 s | better 100.0% of 41d | Wilcoxon p=9.1e-13 | acf1 +0.34 acf7 -0.03 | CBB95 (L=7) [-3.427, -1.974] | L=3 [-3.375, -1.926] L=5 [-3.432, -1.938] L=10 [-3.394, -1.960] | DM-fs t=-5.85 p=0.0011 | weeks better 6/6 sign p=0.031
+q vs lgbm [h1]: mean d +0.148 s | better 24.4% of 41d | Wilcoxon p=0.0025 | acf1 +0.30 acf7 +0.26 | CBB95 (L=7) [+0.062, +0.232] | L=3 [+0.048, +0.246] L=5 [+0.060, +0.241] L=10 [+0.060, +0.237] | DM-fs t=+2.90 p=0.027 | weeks better 1/6 sign p=0.22
+hist_avg vs mta_cal: mean d -0.960 s | better 70.7% of 41d | Wilcoxon p=0.024 | acf1 +0.12 acf7 +0.21 | CBB95 (L=7) [-1.863, +0.190] | L=3 [-1.820, +0.010] L=5 [-1.846, +0.138] L=10 [-1.875, +0.283] | DM-fs t=-1.60 p=0.16 | weeks better 5/6 sign p=0.22
+shared vs per-route graph (L1): mean d -0.495 s | better 87.8% of 41d | Wilcoxon p=2.2e-09 | acf1 +0.14 acf7 -0.08 | CBB95 (L=7) [-0.717, -0.337] | L=3 [-0.714, -0.310] L=5 [-0.714, -0.314] L=10 [-0.696, -0.355] | DM-fs t=-4.67 p=0.0034 | weeks better 6/6 sign p=0.031
+cold: inductive vs no graph (held-out routes): mean d -2.248 s | better 92.7% of 41d | Wilcoxon p=2.3e-11 | acf1 +0.50 acf7 +0.06 | CBB95 (L=7) [-3.091, -1.433] | L=3 [-3.021, -1.533] L=5 [-3.071, -1.471] L=10 [-3.101, -1.434] | DM-fs t=-4.77 p=0.0031 | weeks better 6/6 sign p=0.031
+
+===== labels: main comparisons on targets whose arrival was interpolated over a ping gap <= G
+rows 102,417,984; without a gap value 0; gap quantiles p50 30 p90 60 p99 61 s
+gap <= 30 s: 68,203,059 targets (66.6%); MAE ours 96.68 no graph 98.87 L1 graph 96.86 gwnet 96.90 lgbm 99.09 mta 117.90 mta_cal 116.25
+  [gap <= 30] ours vs mta: pooled d -21.221 | daily d -21.255 better 100.0% p=9.1e-13
+  [gap <= 30] ours vs mta_cal: pooled d -19.576 | daily d -19.673 better 100.0% p=9.1e-13
+  [gap <= 30] graph gain (L1 vs no graph): pooled d -2.017 | daily d -2.068 better 100.0% p=9.1e-13
+  [gap <= 30] ours vs gwnet: pooled d -0.222 | daily d -0.208 better 78.0% p=0.00043
+  [gap <= 30] ours vs lgbm: pooled d -2.413 | daily d -2.540 better 100.0% p=9.1e-13
+gap <= 45 s: 69,870,976 targets (68.2%); MAE ours 96.70 no graph 98.90 L1 graph 96.89 gwnet 96.92 lgbm 99.12 mta 117.95 mta_cal 116.30
+  [gap <= 45] ours vs mta: pooled d -21.248 | daily d -21.284 better 100.0% p=9.1e-13
+  [gap <= 45] ours vs mta_cal: pooled d -19.592 | daily d -19.691 better 100.0% p=9.1e-13
+  [gap <= 45] graph gain (L1 vs no graph): pooled d -2.017 | daily d -2.068 better 100.0% p=9.1e-13
+  [gap <= 45] ours vs gwnet: pooled d -0.218 | daily d -0.203 better 78.0% p=0.00054
+  [gap <= 45] ours vs lgbm: pooled d -2.414 | daily d -2.541 better 100.0% p=9.1e-13
+gap <= 60 s: 101,355,049 targets (99.0%); MAE ours 96.68 no graph 98.91 L1 graph 96.87 gwnet 96.92 lgbm 99.11 mta 117.90 mta_cal 116.16
+  [gap <= 60] ours vs mta: pooled d -21.218 | daily d -21.252 better 100.0% p=9.1e-13
+  [gap <= 60] ours vs mta_cal: pooled d -19.479 | daily d -19.573 better 100.0% p=9.1e-13
+  [gap <= 60] graph gain (L1 vs no graph): pooled d -2.035 | daily d -2.088 better 100.0% p=9.1e-13
+  [gap <= 60] ours vs gwnet: pooled d -0.234 | daily d -0.220 better 80.5% p=0.00026
+  [gap <= 60] ours vs lgbm: pooled d -2.432 | daily d -2.562 better 100.0% p=9.1e-13
+gap <= 90 s: 102,417,984 targets (100.0%); MAE ours 96.73 no graph 98.96 L1 graph 96.92 gwnet 96.96 lgbm 99.16 mta 117.96 mta_cal 116.22
+  [gap <= 90] ours vs mta: pooled d -21.233 | daily d -21.270 better 100.0% p=9.1e-13
+  [gap <= 90] ours vs mta_cal: pooled d -19.485 | daily d -19.582 better 100.0% p=9.1e-13
+  [gap <= 90] graph gain (L1 vs no graph): pooled d -2.036 | daily d -2.090 better 100.0% p=9.1e-13
+  [gap <= 90] ours vs gwnet: pooled d -0.235 | daily d -0.220 better 80.5% p=0.00027
+  [gap <= 90] ours vs lgbm: pooled d -2.435 | daily d -2.565 better 100.0% p=9.1e-13
+exit code 0

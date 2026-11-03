@@ -1,6 +1,7 @@
 """Revision analyses from saved predictions (Manhattan, full test; no training).
 
   timing    MTA with a grace window of 30 / 60 s after the issue time (bus_eta.mta_grace)
+  grace_excl  the same, without targets that arrive within the grace window
   flag      MTA availability look-ahead on all test days; comparisons on the causal-flag rows
   nomta     the graph model without MTA input, against the operator
   routes    held-out routes one by one (cold start)
@@ -69,6 +70,25 @@ if "timing" in SECTIONS:
         print(f"  rows with an MTA value at t + {g} s: {df.height:,}; on them: ours {pooled(df, M):.3f}, mta at t "
               f"{pooled(df, ['mta']):.3f}, mta_cal at t {pooled(df, ['mta_cal']):.3f}, mta at t+{g} "
               f"{pooled(df, [f'analysis/mta_g{g}']):.3f}, mta_cal at t+{g} {pooled(df, [f'analysis/mta_cal_g{g}']):.3f}")
+
+if "grace_excl" in SECTIONS:
+    # a target that arrives within the grace window would let MTA "predict" an arrival at or before
+    # its own publication: drop targets with y <= G (y = arrival - t) and rescore
+    head("grace_excl: grace window G = 30 / 60 s, targets arriving within t + G excluded")
+    for g in (30, 60):
+        ref = load_common(M + ["mta", "mta_cal"])
+        df = load_common(M + ["mta", "mta_cal", f"analysis/mta_g{g}", f"analysis/mta_cal_g{g}"])
+        keep = df.filter(pl.col("y") > g)
+        print(f"G={g}: rows with an MTA value at t+G {df.height:,}; arriving within t+G {df.height - keep.height:,} "
+              f"({1 - keep.height / df.height:.2%}); of the main rows {ref.height:,}")
+        for bn, lo, hi in BANDS:
+            sub = keep.filter(pl.col("h").is_between(lo, hi))
+            nb = df.filter(pl.col("h").is_between(lo, hi)).height
+            for lab, b in (("mta", [f"analysis/mta_g{g}"]), ("mta_cal", [f"analysis/mta_cal_g{g}"])):
+                m, better, p, n = daily(sub, M, b)
+                print(f"q vs {lab}_g{g} excl [{bn}] n={sub.height} (dropped {nb - sub.height:,}): pooled "
+                      f"{pooled(sub, M):.3f} vs {pooled(sub, b):.3f} d={pooled(sub, M) - pooled(sub, b):+.3f} | "
+                      f"better {better:.1%} of {n}d p={p:.2g}")
 
 if "flag" in SECTIONS:
     head("flag: MTA availability look-ahead, all test days")
@@ -180,12 +200,18 @@ if "seeds" in SECTIONS:
         print(f"{la} vs {lb}, seed-averaged: d={pooled(df, seeds(a)) - pooled(df, seeds(b)):+.3f} better {better:.1%} p={p:.2g}")
 
 if "holm" in SECTIONS:
-    head("holm: every paired test in the verification logs (Manhattan and Brooklyn, full test)")
+    # family: every paired test in the full-test verification logs (paired_*, revision_*), plus the
+    # random-split tests, which are scored on the 25% sample (revision_split_*)
+    head("holm: every paired test in the verification logs (full test, both boroughs; split tests on the 25% sample)")
     tests = []
-    for f in sorted(VERIFY.glob("paired_*_full.log")):
+    logs = sorted(VERIFY.glob("*_full.log")) + sorted(VERIFY.glob("*_full_*.log")) + sorted(VERIFY.glob("revision_split_*.log"))
+    logs = [f for f in logs if not f.stem.endswith("_holm")]
+    for f in logs:
         for line in f.read_text().splitlines():
             m = re.search(r"p=([0-9.e+-]+)\s*$", line)
-            if m and "[" in line:
+            if "DM-fs" in line:      # revision3 "dependence": robustness re-tests of tests already in the family
+                continue
+            if m and ("[" in line or re.search(r", seed \d+:", line)):   # band tests and seed-pair tests
                 tests.append((f.stem.replace("_full", ""), line.split(" n=")[0], float(m.group(1))))
     p = np.array([t[2] for t in tests])
     order = np.argsort(p)

@@ -1,0 +1,51 @@
+
+===== holm: every paired test in the verification logs (full test, both boroughs; split tests on the 25% sample)
+280 tests; raw p < 0.05: 267; Holm-adjusted p < 0.05: 256
+  revision_split_manhattan_lgbm | lgbm blocked vs lgbm chrono [h2-5]: p=1.9e-06 Holm 0.00011
+  revision_split_manhattan_lgbm | lgbm blocked vs lgbm chrono [all]: p=1.9e-06 Holm 0.00011
+  revision_split_manhattan_lgbm | lgbm random vs lgbm blocked [h1]: p=1.9e-06 Holm 0.00011
+  revision_split_manhattan_lgbm | lgbm random vs lgbm blocked [h2-5]: p=1.9e-06 Holm 0.00011
+  revision_split_manhattan_lgbm | lgbm blocked vs lgbm chrono [h11-15]: p=1.9e-06 Holm 0.00011
+  revision_split_manhattan_lgbm | lgbm random vs lgbm blocked [h6-10]: p=1.9e-06 Holm 0.00011
+  revision_split_manhattan_lgbm | lgbm random vs lgbm blocked [h11-15]: p=1.9e-06 Holm 0.00011
+  revision_split_manhattan_lgbm | lgbm random vs lgbm blocked [h16-20]: p=1.9e-06 Holm 0.00011
+  revision_split_manhattan_lgbm | lgbm blocked vs lgbm chrono [h1]: p=1.9e-06 Holm 0.00011
+  revision_split_manhattan_graph | [blocked days] graph L1 random vs lgbm blocked [all]: p=1.9e-06 Holm 0.00011
+  revision_split_manhattan_lgbm | lgbm blocked vs lgbm chrono [h6-10]: p=1.9e-06 Holm 0.00011
+  revision_split_manhattan_lgbm | lgbm random vs lgbm blocked [all]: p=1.9e-06 Holm 0.00011
+  revision_split_manhattan_lgbm | lgbm blocked vs lgbm chrono [h16-20]: p=1.9e-06 Holm 0.00011
+  paired_paper_manhattan | hist_avg vs mta [all]: p=3e-06 Holm 0.00014
+  revision_split_manhattan_lgbm | [blocked days] lgbm blocked vs q chrono [all]: p=3.8e-06 Holm 0.00017
+  paired_paper_brooklyn | xfer: ind vs seq [all]: p=7.3e-06 Holm 0.00033
+  revision_split_manhattan_lgbm | [blocked days] lgbm blocked vs graph L1 chrono [all]: p=1.3e-05 Holm 0.00057
+  revision_cpu_manhattan_grace | q vs mta_cal_g60 excl [h1]: p=1.4e-05 Holm 0.0006
+  revision_cpu_manhattan_grace | q vs mta_g60 excl [h1]: p=1.5e-05 Holm 0.00063
+  revision_gpu_manhattan | tgcn vs a3tgcn [all]: p=1.8e-05 Holm 0.00074
+  paired_paper_manhattan | q vs gwnet_q [all]: p=2.6e-05 Holm 0.001
+  revision_cpu_manhattan | q vs orig, seed 1: pooled 96.605 vs 96.749 d=-0.144 | better 80.5% of 41d p=5.6e-05: p=5.6e-05 Holm 0.0022
+  revision_cpu_manhattan | q vs gwnet, seed 1: pooled 96.605 vs 96.899 d=-0.295 | better 78.0% of 41d p=6.5e-05: p=6.5e-05 Holm 0.0025
+  revision_cpu_manhattan | stgnn_no_mta vs gwnet [all]: p=7.4e-05 Holm 0.0027
+  revision_gpu_manhattan | shared graph vs per-route graph [h16-20]: p=0.00013 Holm 0.0047
+  paired_paper_brooklyn | q vs qsdrop [all]: p=0.00019 Holm 0.0067
+  revision_split_manhattan_lgbm | [mixed, as in the paper] lgbm random(matched) vs qsdrop chrono [all]: p=0.0002 Holm 0.0068
+  revision3_manhattan_deplabels |   [gap <= 60] ours vs gwnet: pooled d -0.234 | daily d -0.220 better 80.5% p=0.00026: p=0.00026 Holm 0.0086
+  revision3_manhattan_deplabels |   [gap <= 90] ours vs gwnet: pooled d -0.235 | daily d -0.220 better 80.5% p=0.00027: p=0.00027 Holm 0.0086
+  paired_paper_manhattan | q vs gwnet [all]: p=0.00027 Holm 0.0086
+  revision_cpu_manhattan | [causal-flag rows,: p=0.00032 Holm 0.0096
+  revision3_manhattan_deplabels |   [gap <= 30] ours vs gwnet: pooled d -0.222 | daily d -0.208 better 78.0% p=0.00043: p=0.00043 Holm 0.012
+  revision3_manhattan_deplabels |   [gap <= 45] ours vs gwnet: pooled d -0.218 | daily d -0.203 better 78.0% p=0.00054: p=0.00054 Holm 0.015
+  revision_split_manhattan_lgbm | lgbm random(matched) vs lgbm chrono [h1]: p=0.00071 Holm 0.019
+  revision_cpu_manhattan | q vs gwnet, seed 0: pooled 96.791 vs 97.006 d=-0.216 | better 73.2% of 41d p=0.00097: p=0.00097 Holm 0.025
+  revision_cpu_manhattan | staeformer vs seq, seed 2: pooled 99.284 vs 98.825 d=+0.459 | better 29.3% of 41d p=0.0014: p=0.0014 Holm 0.035
+  revision_cpu_manhattan | q vs gwnet_q, seed 0: pooled 96.791 vs 97.019 d=-0.228 | better 73.2% of 41d p=0.0021: p=0.0021 Holm 0.05 <- no longer < 0.05
+  paired_paper_manhattan | q vs lgbm [h1]: p=0.0025 Holm 0.058 <- no longer < 0.05
+  revision_cpu_manhattan | q vs gwnet, seed 2: pooled 96.794 vs 96.988 d=-0.194 | better 75.6% of 41d p=0.0033: p=0.0033 Holm 0.073 <- no longer < 0.05
+  revision_cpu_manhattan | q vs orig, seed 0: pooled 96.791 vs 96.892 d=-0.101 | better 61.0% of 41d p=0.01: p=0.01 Holm 0.21 <- no longer < 0.05
+  paired_paper_manhattan | cold: ind vs indnone [all]: p=0.014 Holm 0.28 <- no longer < 0.05
+  revision_cpu_manhattan | orig vs gwnet, seed 2: pooled 97.125 vs 96.988 d=+0.137 | better 34.1% of 41d p=0.017: p=0.017 Holm 0.32 <- no longer < 0.05
+  revision_cpu_manhattan | orig vs gwnet, seed 1: pooled 96.749 vs 96.899 d=-0.150 | better 68.3% of 41d p=0.023: p=0.023 Holm 0.41 <- no longer < 0.05
+  paired_paper_manhattan | hist_avg vs mta_cal [all]: p=0.024 Holm 0.41 <- no longer < 0.05
+  revision_cpu_manhattan | orig vs gwnet, seed 0: pooled 96.892 vs 97.006 d=-0.114 | better 65.9% of 41d p=0.028: p=0.028 Holm 0.45 <- no longer < 0.05
+  revision_gpu_manhattan | ours transductive + unknown vs no graph, inductive inputs [all]: p=0.031 Holm 0.46 <- no longer < 0.05
+  revision_split_manhattan_lgbm | [mixed, as in the paper] lgbm random(matched) vs graph L1 chrono [all]: p=0.044 Holm 0.62 <- no longer < 0.05
+  paired_paper_manhattan | staeformer vs seq [all]: p=0.1 Holm 1
