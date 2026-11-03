@@ -1,0 +1,49 @@
+== routegraph
+shared graph vs per-route graph [all] n=102417984: daily 96.62 vs 97.11 d=-0.495 | pooled 96.922 vs 97.417 d=-0.494 | better 87.8% of 41d p=2.2e-09
+shared graph vs per-route graph [h1] n=6957514: daily 28.36 vs 28.50 d=-0.143 | pooled 28.562 vs 28.707 d=-0.145 | better 100.0% of 41d p=9.1e-13
+shared graph vs per-route graph [h2-5] n=27962185: daily 56.72 vs 57.04 d=-0.321 | pooled 57.107 vs 57.434 d=-0.328 | better 97.6% of 41d p=1.8e-12
+shared graph vs per-route graph [h6-10] n=28483751: daily 95.07 vs 95.59 d=-0.521 | pooled 95.507 vs 96.033 d=-0.526 | better 90.2% of 41d p=4.1e-10
+shared graph vs per-route graph [h11-15] n=21962658: daily 126.89 vs 127.54 d=-0.646 | pooled 127.138 vs 127.773 d=-0.635 | better 85.4% of 41d p=2.9e-07
+shared graph vs per-route graph [h16-20] n=17051876: daily 153.68 vs 154.39 d=-0.709 | pooled 153.552 vs 154.228 d=-0.676 | better 73.2% of 41d p=0.00013
+per-route graph vs no graph [all] n=102417984: daily 97.11 vs 98.71 d=-1.595 | pooled 97.417 vs 98.959 d=-1.542 | better 100.0% of 41d p=9.1e-13
+per-route graph vs no graph [h1] n=6957514: daily 28.50 vs 28.84 d=-0.333 | pooled 28.707 vs 29.037 d=-0.330 | better 100.0% of 41d p=9.1e-13
+per-route graph vs no graph [h2-5] n=27962185: daily 57.04 vs 57.73 d=-0.682 | pooled 57.434 vs 58.107 d=-0.673 | better 100.0% of 41d p=9.1e-13
+per-route graph vs no graph [h6-10] n=28483751: daily 95.59 vs 97.06 d=-1.472 | pooled 96.033 vs 97.463 d=-1.430 | better 100.0% of 41d p=9.1e-13
+per-route graph vs no graph [h11-15] n=21962658: daily 127.54 vs 129.82 d=-2.280 | pooled 127.773 vs 129.966 d=-2.193 | better 100.0% of 41d p=9.1e-13
+per-route graph vs no graph [h16-20] n=17051876: daily 154.39 vs 157.34 d=-2.945 | pooled 154.228 vs 157.039 d=-2.811 | better 100.0% of 41d p=9.1e-13
+shared graph vs no graph [all] n=102417984: daily 96.62 vs 98.71 d=-2.090 | pooled 96.922 vs 98.959 d=-2.036 | better 100.0% of 41d p=9.1e-13
+  analysis/stgnn_mta_routegraph: 97.540
+  analysis/stgnn_mta_routegraph_s1: 97.380
+  analysis/stgnn_mta_routegraph_s2: 97.331
+no graph 98.959, per-route graph 97.417, shared graph 96.922: graph gain 2.036 s, of which within-route 1.542 s and sharing across routes 0.494 s (24%)
+  target reached through a one-route segment (n=53,852,999): no graph 97.12, per-route 95.41, shared 95.20; gain per-route +1.71, shared +1.92
+  target reached through a shared segment (n=48,564,985): no graph 101.00, per-route 99.64, shared 98.83; gain per-route +1.36, shared +2.16
+
+== coldstart (held-out routes)
+ours transductive + unknown vs no graph [all] n=20745947: daily 103.25 vs 103.65 d=-0.402 | pooled 103.157 vs 103.493 d=-0.336 | better 51.2% of 41d p=0.54
+ours transductive + unknown vs no graph, inductive inputs [all] n=20745947: daily 103.25 vs 103.77 d=-0.519 | pooled 103.157 vs 103.611 d=-0.454 | better 63.4% of 41d p=0.031
+ours transductive + unknown vs inductive [all] n=20745947: daily 103.25 vs 101.40 d=+1.846 | pooled 103.157 vs 101.296 d=+1.861 | better 4.9% of 41d p=6.4e-12
+gwnet + unknown vs no graph [all] n=20745947: daily 103.19 vs 103.65 d=-0.462 | pooled 103.115 vs 103.493 d=-0.379 | better 46.3% of 41d p=0.49
+gwnet + unknown vs no graph, inductive inputs [all] n=20745947: daily 103.19 vs 103.77 d=-0.580 | pooled 103.115 vs 103.611 d=-0.497 | better 53.7% of 41d p=0.37
+gwnet + unknown vs inductive [all] n=20745947: daily 103.19 vs 101.40 d=+1.785 | pooled 103.115 vs 101.296 d=+1.819 | better 0.0% of 41d p=9.1e-13
+ours transductive + unknown vs without [all] n=20745947: daily 103.25 vs 111.33 d=-8.084 | pooled 103.157 vs 111.228 d=-8.072 | better 100.0% of 41d p=9.1e-13
+gwnet + unknown vs without [all] n=20745947: daily 103.19 vs 109.32 d=-6.132 | pooled 103.115 vs 109.309 d=-6.195 | better 100.0% of 41d p=9.1e-13
+  ours + unknown: MAE 103.16 +- 0.01 RMSE 166.5 skill 11.2% (n=20,745,947)
+  gwnet + unknown: MAE 103.11 +- 0.42 RMSE 166.0 skill 11.3% (n=20,745,947)
+  ours, no unknown: MAE 111.23 +- 1.24 RMSE 177.3 skill 4.3% (n=20,745,947)
+  gwnet, no unknown: MAE 109.31 +- 1.17 RMSE 175.9 skill 5.9% (n=20,745,947)
+  no graph: MAE 103.49 +- 0.21 RMSE 170.4 skill 10.9% (n=20,745,947)
+  mta_cal: MAE 116.20 +- 0.00 RMSE 194.8 skill 0.0% (n=20,745,947)
+  M5: ours+unk 100.17 gwnet+unk 99.17 no graph 94.76
+  M7: ours+unk 103.86 gwnet+unk 103.86 no graph 106.29
+  M102: ours+unk 106.74 gwnet+unk 106.12 no graph 109.16
+  M14D+: ours+unk 76.58 gwnet+unk 77.65 no graph 78.20
+  M15+: ours+unk 146.88 gwnet+unk 147.77 no graph 148.37
+  M42: ours+unk 89.40 gwnet+unk 92.62 no graph 89.45
+
+== tgcn, 3 seeds
+tgcn vs mta [all] n=102417984: daily 97.59 vs 117.69 d=-20.100 | pooled 97.882 vs 117.963 d=-20.080 | better 100.0% of 41d p=9.1e-13
+q vs tgcn [all] n=102417984: daily 96.42 vs 97.59 d=-1.170 | pooled 96.730 vs 97.882 d=-1.152 | better 100.0% of 41d p=9.1e-13
+tgcn vs a3tgcn [all] n=102417984: daily 97.59 vs 97.71 d=-0.116 | pooled 97.882 vs 97.993 d=-0.111 | better 78.0% of 41d p=1.8e-05
+  tgcn per seed 98.018, 97.807, 97.822; mean 97.88 +- 0.12; RMSE 159.4; within60 49.0; skill 15.8%
+exit code 0

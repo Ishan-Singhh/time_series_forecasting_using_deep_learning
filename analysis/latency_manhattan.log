@@ -1,0 +1,12 @@
+index, name, memory.used [MiB], utilization.gpu [%]
+0, NVIDIA L40, 24132 MiB, 95 %
+1, NVIDIA L40, 1521 MiB, 13 %
+stgnn_27258.log: 1,189,735 parameters; 10 epochs, 0.67 h in all (median epoch 250 s); GPU peak nan GiB
+NVIDIA L40
+/home/btech10042.23/.conda/envs/bus_eta/lib/python3.12/site-packages/torch/nn/modules/transformer.py:385: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+cuda (4 threads): departures per bin median 211; per bin: encoder 1.5 ms, encoder + decoder 4.4 ms (p90 6.3); decoder per departure 0.014 ms
+/home/btech10042.23/.conda/envs/bus_eta/lib/python3.12/site-packages/torch/nn/modules/transformer.py:385: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+cpu (4 threads): departures per bin median 216; per bin: encoder 18.4 ms, encoder + decoder 40.7 ms (p90 46.2); decoder per departure 0.102 ms
+exit code 0

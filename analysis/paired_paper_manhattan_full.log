@@ -5,7 +5,7 @@ gwnet vs mta [all] n=102417984: daily 96.65 vs 117.69 d=-21.050 | pooled 96.965 
 gwnet_q vs mta [all] n=102417984: daily 96.74 vs 117.69 d=-20.958 | pooled 97.066 vs 117.963 d=-20.897 | better 100.0% of 41d p=9.1e-13
 dcrnn vs mta [all] n=102417984: daily 97.42 vs 117.69 d=-20.278 | pooled 97.713 vs 117.963 d=-20.250 | better 100.0% of 41d p=9.1e-13
 a3tgcn vs mta [all] n=102417984: daily 97.71 vs 117.69 d=-19.984 | pooled 97.993 vs 117.963 d=-19.969 | better 100.0% of 41d p=9.1e-13
-tgcn vs mta [all] n=102417984: daily 97.73 vs 117.69 d=-19.963 | pooled 98.018 vs 117.963 d=-19.945 | better 100.0% of 41d p=9.1e-13
+tgcn vs mta [all] n=102417984: daily 97.59 vs 117.69 d=-20.100 | pooled 97.882 vs 117.963 d=-20.080 | better 100.0% of 41d p=9.1e-13
 seq vs mta [all] n=102417984: daily 98.71 vs 117.69 d=-18.988 | pooled 98.959 vs 117.963 d=-19.004 | better 100.0% of 41d p=9.1e-13
 staeformer vs mta [all] n=102417984: daily 98.80 vs 117.69 d=-18.890 | pooled 99.068 vs 117.963 d=-18.895 | better 100.0% of 41d p=9.1e-13
 convlstm vs mta [all] n=102417984: daily 99.24 vs 117.69 d=-18.455 | pooled 99.515 vs 117.963 d=-18.448 | better 100.0% of 41d p=9.1e-13
@@ -39,7 +39,7 @@ q vs gwnet [all] n=102417984: daily 96.42 vs 96.65 d=-0.220 | pooled 96.730 vs 9
 q vs gwnet_q [all] n=102417984: daily 96.42 vs 96.74 d=-0.313 | pooled 96.730 vs 97.066 d=-0.336 | better 78.0% of 41d p=2.6e-05
 q vs dcrnn [all] n=102417984: daily 96.42 vs 97.42 d=-0.992 | pooled 96.730 vs 97.713 d=-0.983 | better 100.0% of 41d p=9.1e-13
 q vs a3tgcn [all] n=102417984: daily 96.42 vs 97.71 d=-1.287 | pooled 96.730 vs 97.993 d=-1.264 | better 100.0% of 41d p=9.1e-13
-q vs tgcn [all] n=102417984: daily 96.42 vs 97.73 d=-1.307 | pooled 96.730 vs 98.018 d=-1.288 | better 100.0% of 41d p=9.1e-13
+q vs tgcn [all] n=102417984: daily 96.42 vs 97.59 d=-1.170 | pooled 96.730 vs 97.882 d=-1.152 | better 100.0% of 41d p=9.1e-13
 q vs staeformer [all] n=102417984: daily 96.42 vs 98.80 d=-2.380 | pooled 96.730 vs 99.068 d=-2.338 | better 100.0% of 41d p=9.1e-13
 q vs convlstm [all] n=102417984: daily 96.42 vs 99.24 d=-2.815 | pooled 96.730 vs 99.515 d=-2.785 | better 100.0% of 41d p=9.1e-13
 q vs lgbm [all] n=102417984: daily 96.42 vs 98.99 d=-2.565 | pooled 96.730 vs 99.165 d=-2.435 | better 100.0% of 41d p=9.1e-13

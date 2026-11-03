@@ -1,0 +1,37 @@
+== LightGBM: random split (size-matched) and blocked by whole days
+blocked: 20 scored days (2026-09-02 .. 2026-10-10, every other test day); pairs with the blocked model are on those days only
+lgbm random(matched) vs lgbm chrono [all] n=25608377: daily 96.28 vs 98.90 d=-2.624 | pooled 96.507 vs 99.060 d=-2.553 | better 100.0% of 41d p=9.1e-13
+lgbm random(matched) vs lgbm chrono [h1] n=1739645: daily 28.24 vs 28.18 d=+0.064 | pooled 28.419 vs 28.358 d=+0.061 | better 24.4% of 41d p=0.00071
+lgbm random(matched) vs lgbm chrono [h2-5] n=6991088: daily 56.80 vs 57.47 d=-0.674 | pooled 57.146 vs 57.814 d=-0.667 | better 100.0% of 41d p=9.1e-13
+lgbm random(matched) vs lgbm chrono [h6-10] n=7122000: daily 95.18 vs 97.31 d=-2.131 | pooled 95.547 vs 97.632 d=-2.085 | better 100.0% of 41d p=9.1e-13
+lgbm random(matched) vs lgbm chrono [h11-15] n=5491657: daily 126.29 vs 130.37 d=-4.077 | pooled 126.430 vs 130.382 d=-3.952 | better 100.0% of 41d p=9.1e-13
+lgbm random(matched) vs lgbm chrono [h16-20] n=4263987: daily 152.18 vs 158.07 d=-5.891 | pooled 151.886 vs 157.579 d=-5.694 | better 100.0% of 41d p=9.1e-13
+lgbm random(old, 80.5M) vs lgbm random(matched) [all] n=25608377: daily 96.15 vs 96.28 d=-0.127 | pooled 96.382 vs 96.507 d=-0.125 | better 95.1% of 41d p=3e-11
+[mixed, as in the paper] lgbm random(matched) vs graph L1 chrono [all] n=25608377: daily 96.28 vs 96.51 d=-0.232 | pooled 96.507 vs 96.799 d=-0.292 | better 61.0% of 41d p=0.044
+[mixed, as in the paper] lgbm random(matched) vs q chrono [all] n=25608377: daily 96.28 vs 96.32 d=-0.041 | pooled 96.507 vs 96.609 d=-0.102 | better 53.7% of 41d p=0.69
+[mixed, as in the paper] lgbm random(matched) vs qsdrop chrono [all] n=25608377: daily 96.28 vs 96.77 d=-0.492 | pooled 96.507 vs 97.064 d=-0.556 | better 70.7% of 41d p=0.0002
+  lgbm chrono: pooled MAE 99.060 on 25,608,377 rows of 41 days
+  lgbm random: pooled MAE 96.507 on 25,608,377 rows of 41 days
+  graph L1 chrono: pooled MAE 96.799 on 25,608,377 rows of 41 days
+  q chrono: pooled MAE 96.609 on 25,608,377 rows of 41 days
+lgbm blocked vs lgbm chrono [all] n=12617014: daily 99.70 vs 100.42 d=-0.712 | pooled 99.218 vs 99.901 d=-0.683 | better 100.0% of 20d p=1.9e-06
+lgbm blocked vs lgbm chrono [h1] n=858182: daily 28.15 vs 28.33 d=-0.179 | pooled 28.206 vs 28.380 d=-0.174 | better 100.0% of 20d p=1.9e-06
+lgbm blocked vs lgbm chrono [h2-5] n=3446227: daily 57.72 vs 58.02 d=-0.301 | pooled 57.736 vs 58.027 d=-0.291 | better 100.0% of 20d p=1.9e-06
+lgbm blocked vs lgbm chrono [h6-10] n=3508720: daily 97.94 vs 98.58 d=-0.640 | pooled 97.619 vs 98.230 d=-0.611 | better 100.0% of 20d p=1.9e-06
+lgbm blocked vs lgbm chrono [h11-15] n=2703750: daily 131.64 vs 132.72 d=-1.072 | pooled 130.694 vs 131.720 d=-1.026 | better 100.0% of 20d p=1.9e-06
+lgbm blocked vs lgbm chrono [h16-20] n=2100135: daily 160.30 vs 161.57 d=-1.265 | pooled 158.457 vs 159.667 d=-1.211 | better 100.0% of 20d p=1.9e-06
+lgbm random vs lgbm blocked [all] n=12617014: daily 97.58 vs 99.70 d=-2.120 | pooled 97.214 vs 99.218 d=-2.005 | better 100.0% of 20d p=1.9e-06
+lgbm random vs lgbm blocked [h1] n=858182: daily 28.36 vs 28.15 d=+0.209 | pooled 28.413 vs 28.206 d=+0.207 | better 0.0% of 20d p=1.9e-06
+lgbm random vs lgbm blocked [h2-5] n=3446227: daily 57.30 vs 57.72 d=-0.420 | pooled 57.331 vs 57.736 d=-0.405 | better 100.0% of 20d p=1.9e-06
+lgbm random vs lgbm blocked [h6-10] n=3508720: daily 96.30 vs 97.94 d=-1.637 | pooled 96.058 vs 97.619 d=-1.561 | better 100.0% of 20d p=1.9e-06
+lgbm random vs lgbm blocked [h11-15] n=2703750: daily 128.33 vs 131.64 d=-3.315 | pooled 127.572 vs 130.694 d=-3.121 | better 100.0% of 20d p=1.9e-06
+lgbm random vs lgbm blocked [h16-20] n=2100135: daily 155.11 vs 160.30 d=-5.192 | pooled 153.618 vs 158.457 d=-4.838 | better 100.0% of 20d p=1.9e-06
+[blocked days] lgbm blocked vs graph L1 chrono [all] n=12617014: daily 99.70 vs 97.69 d=+2.017 | pooled 99.218 vs 97.385 d=+1.833 | better 10.0% of 20d p=1.3e-05
+[blocked days] lgbm blocked vs q chrono [all] n=12617014: daily 99.70 vs 97.48 d=+2.223 | pooled 99.218 vs 97.174 d=+2.044 | better 5.0% of 20d p=3.8e-06
+[blocked days] lgbm chrono vs graph L1 chrono [all] n=25608377: daily 98.90 vs 96.51 d=+2.393 | pooled 99.060 vs 96.799 d=+2.262 | better 0.0% of 41d p=9.1e-13
+  lgbm chrono: pooled MAE 99.901 on 12,617,014 rows of 20 days
+  lgbm blocked: pooled MAE 99.218 on 12,617,014 rows of 20 days
+  lgbm random: pooled MAE 97.214 on 12,617,014 rows of 20 days
+  graph L1 chrono: pooled MAE 97.385 on 12,617,014 rows of 20 days
+  q chrono: pooled MAE 97.174 on 12,617,014 rows of 20 days
+exit code 0
