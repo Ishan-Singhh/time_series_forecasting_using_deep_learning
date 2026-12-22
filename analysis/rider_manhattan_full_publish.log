@@ -1,0 +1,44 @@
+variant 'publish', rows 102,440,093; all horizons, bus >60 s earlier than predicted: ours 22.93%, lgbm 23.09%, mta 22.25%, mta_cal 28.08%
+rows with h <= 5: 34,925,094; stop unknown 0; no observed departure at the target stop (waits leave these out) 902,375
+h=1 ours     mae 28.18 within60 91.48 missed0 50.59 missed30 12.65 missed60 2.02 late60 6.50 gone 36.73 wait0 353.67 cap0 0.70 wait60 111.06 cap60 0.23 wait120 112.47 cap120 0.22
+h=2 ours     mae 41.16 within60 80.81 missed0 49.72 missed30 22.13 missed60 6.96 late60 12.23 gone 40.26 wait0 394.42 cap0 0.81 wait60 111.96 cap60 0.11 wait120 116.01 cap120 0.07
+h=3 ours     mae 52.66 within60 70.68 missed0 49.29 missed30 27.44 missed60 12.14 late60 17.18 gone 41.94 wait0 416.29 cap0 0.84 wait60 148.12 cap60 0.12 wait120 131.13 cap120 0.03
+h=4 ours     mae 62.90 within60 62.63 missed0 48.95 missed30 30.66 missed60 16.32 late60 21.05 gone 42.84 wait0 429.84 cap0 0.85 wait60 186.51 cap60 0.17 wait120 146.09 cap120 0.03
+h=5 ours     mae 72.25 within60 56.34 missed0 48.74 missed30 32.83 missed60 19.56 late60 24.11 gone 43.46 wait0 441.71 cap0 0.86 wait60 220.60 cap60 0.23 wait120 162.46 cap120 0.05
+h=1-5 ours     mae 51.03 within60 72.70 missed0 49.47 missed30 25.01 missed60 11.24 late60 16.06 gone 41.01 wait0 406.60 cap0 0.81 wait60 154.21 cap60 0.17 wait120 133.02 cap120 0.08
+h=1 lgbm     mae 27.96 within60 91.35 missed0 49.38 missed30 12.09 missed60 2.00 late60 6.65 gone 35.32 wait0 343.96 cap0 0.68 wait60 111.05 cap60 0.23 wait120 112.34 cap120 0.22
+h=2 lgbm     mae 41.43 within60 80.38 missed0 49.16 missed30 21.65 missed60 7.02 late60 12.60 gone 39.65 wait0 389.21 cap0 0.79 wait60 113.84 cap60 0.12 wait120 115.78 cap120 0.07
+h=3 lgbm     mae 53.27 within60 70.25 missed0 48.95 missed30 27.07 missed60 12.18 late60 17.57 gone 41.60 wait0 414.02 cap0 0.84 wait60 150.78 cap60 0.13 wait120 131.10 cap120 0.03
+h=4 lgbm     mae 63.85 within60 62.20 missed0 48.72 missed30 30.41 missed60 16.32 late60 21.48 gone 42.64 wait0 430.14 cap0 0.85 wait60 189.37 cap60 0.18 wait120 146.35 cap120 0.03
+h=5 lgbm     mae 73.50 within60 55.91 missed0 48.60 missed30 32.70 missed60 19.59 late60 24.50 gone 43.35 wait0 443.19 cap0 0.87 wait60 223.55 cap60 0.24 wait120 163.16 cap120 0.05
+h=1-5 lgbm     mae 51.59 within60 72.33 missed0 48.97 missed30 24.65 missed60 11.26 late60 16.41 gone 40.47 wait0 403.44 cap0 0.81 wait60 156.26 cap60 0.18 wait120 133.12 cap120 0.08
+h=1 mta      mae 36.98 within60 86.62 missed0 68.27 missed30 30.07 missed60 8.53 late60 4.85 gone 56.23 wait0 511.24 cap0 1.00 wait60 138.50 cap60 0.28 wait120 114.92 cap120 0.23
+h=2 mta      mae 49.66 within60 75.23 missed0 60.61 missed30 33.86 missed60 14.42 late60 10.35 gone 52.47 wait0 500.57 cap0 1.07 wait60 156.20 cap60 0.21 wait120 116.31 cap120 0.08
+h=3 mta      mae 61.61 within60 65.65 missed0 55.74 missed30 35.10 missed60 18.26 late60 16.09 gone 49.43 wait0 484.64 cap0 1.04 wait60 193.50 cap60 0.23 wait120 135.78 cap120 0.05
+h=4 mta      mae 72.87 within60 57.99 missed0 52.34 missed30 35.37 missed60 20.78 late60 21.24 gone 47.13 wait0 473.40 cap0 1.00 wait60 226.66 cap60 0.28 wait120 156.72 cap120 0.06
+h=5 mta      mae 83.58 within60 51.96 missed0 49.80 missed30 35.23 missed60 22.39 late60 25.65 gone 45.33 wait0 466.37 cap0 0.97 wait60 253.37 cap60 0.33 wait120 177.33 cap120 0.08
+h=1-5 mta      mae 60.50 within60 67.79 missed0 57.49 missed30 33.91 missed60 16.77 late60 15.44 gone 50.21 wait0 487.68 cap0 1.02 wait60 192.37 cap60 0.27 wait120 139.40 cap120 0.10
+h=1 mta_cal  mae 37.36 within60 88.73 missed0 58.98 missed30 26.16 missed60 2.05 late60 9.22 gone 48.04 wait0 473.82 cap0 1.05 wait60 115.47 cap60 0.23 wait120 117.44 cap120 0.23
+h=2 mta_cal  mae 51.83 within60 74.19 missed0 57.22 missed30 32.68 missed60 11.54 late60 14.27 gone 49.60 wait0 510.82 cap0 1.23 wait60 150.97 cap60 0.27 wait120 121.68 cap120 0.07
+h=3 mta_cal  mae 63.23 within60 64.53 missed0 55.43 missed30 35.58 missed60 17.51 late60 17.96 gone 49.29 wait0 511.61 cap0 1.22 wait60 205.29 cap60 0.38 wait120 133.16 cap120 0.04
+h=4 mta_cal  mae 74.40 within60 56.66 missed0 54.44 missed30 37.82 missed60 22.09 late60 21.24 gone 49.34 wait0 515.39 cap0 1.20 wait60 252.94 cap60 0.47 wait120 153.26 cap120 0.07
+h=5 mta_cal  mae 84.71 within60 50.77 missed0 53.59 missed30 39.19 missed60 25.29 late60 23.94 gone 49.21 wait0 516.23 cap0 1.18 wait60 287.56 cap60 0.53 wait120 177.93 cap120 0.11
+h=1-5 mta_cal  mae 61.88 within60 67.27 missed0 55.98 missed30 34.21 missed60 15.52 late60 17.20 gone 49.10 wait0 505.52 cap0 1.18 wait60 200.67 cap60 0.37 wait120 139.94 cap120 0.10
+
+paired daily differences, ours minus other (mean, share of days lower, Wilcoxon p)
+h=1 vs lgbm: mae +0.19 (20%, 6.9e-05); within60 +0.15 (27%, 5.8e-06); missed0 +1.20 (0%, 9.1e-13); missed30 +0.48 (20%, 0.00032); missed60 -0.00 (46%, 0.78); gone +1.37 (2%, 1.8e-12); wait0 +9.47 (5%, 5e-11); wait60 -0.10 (46%, 1); wait120 +0.13 (10%, 3.2e-08)
+h=2 vs lgbm: mae -0.30 (88%, 1.9e-09); within60 +0.47 (0%, 9.1e-13); missed0 +0.51 (27%, 0.00087); missed30 +0.41 (24%, 0.0049); missed60 -0.10 (51%, 0.51); gone +0.55 (27%, 0.00051); wait0 +4.79 (20%, 4.3e-05); wait60 -2.19 (73%, 1.3e-05); wait120 +0.24 (22%, 0.00032)
+h=3 vs lgbm: mae -0.65 (100%, 9.1e-13); within60 +0.47 (0%, 9.1e-13); missed0 +0.29 (37%, 0.1); missed30 +0.30 (32%, 0.053); missed60 -0.09 (49%, 0.96); gone +0.28 (39%, 0.087); wait0 +1.86 (29%, 0.056); wait60 -3.08 (71%, 0.0002); wait120 +0.03 (49%, 0.86)
+h=4 vs lgbm: mae -1.00 (100%, 9.1e-13); within60 +0.48 (5%, 1.3e-11); missed0 +0.17 (39%, 0.29); missed30 +0.17 (39%, 0.23); missed60 -0.06 (44%, 0.81); gone +0.13 (39%, 0.4); wait0 -0.87 (41%, 0.82); wait60 -3.38 (68%, 0.0034); wait120 -0.32 (61%, 0.08)
+h=5 vs lgbm: mae -1.31 (100%, 9.1e-13); within60 +0.48 (7%, 1e-10); missed0 +0.07 (41%, 0.59); missed30 +0.05 (41%, 0.51); missed60 -0.11 (44%, 0.96); gone +0.04 (41%, 0.58); wait0 -2.08 (51%, 0.61); wait60 -3.58 (61%, 0.024); wait120 -0.81 (66%, 0.0067)
+h=1 vs mta: mae -8.85 (100%, 9.1e-13); within60 +4.83 (0%, 9.1e-13); missed0 -17.68 (100%, 9.1e-13); missed30 -17.42 (100%, 9.1e-13); missed60 -6.46 (100%, 9.1e-13); gone -19.52 (100%, 9.1e-13); wait0 -160.26 (100%, 9.1e-13); wait60 -27.78 (100%, 9.1e-13); wait120 -2.54 (100%, 9.1e-13)
+h=2 vs mta: mae -8.55 (100%, 9.1e-13); within60 +5.58 (0%, 9.1e-13); missed0 -10.95 (100%, 9.1e-13); missed30 -11.79 (100%, 9.1e-13); missed60 -7.46 (100%, 9.1e-13); gone -12.26 (100%, 9.1e-13); wait0 -108.31 (100%, 9.1e-13); wait60 -45.05 (100%, 9.1e-13); wait120 -0.40 (49%, 0.45)
+h=3 vs mta: mae -9.01 (100%, 9.1e-13); within60 +5.05 (0%, 9.1e-13); missed0 -6.52 (100%, 9.1e-13); missed30 -7.74 (100%, 9.1e-13); missed60 -6.16 (100%, 9.1e-13); gone -7.56 (100%, 9.1e-13); wait0 -70.04 (100%, 9.1e-13); wait60 -46.39 (100%, 9.1e-13); wait120 -4.71 (100%, 9.1e-13)
+h=4 vs mta: mae -10.01 (100%, 9.1e-13); within60 +4.68 (0%, 9.1e-13); missed0 -3.48 (100%, 9.1e-13); missed30 -4.83 (100%, 9.1e-13); missed60 -4.54 (100%, 9.1e-13); gone -4.38 (100%, 9.1e-13); wait0 -45.05 (100%, 9.1e-13); wait60 -41.35 (100%, 9.1e-13); wait120 -10.77 (100%, 9.1e-13)
+h=5 vs mta: mae -11.36 (100%, 9.1e-13); within60 +4.41 (0%, 9.1e-13); missed0 -1.15 (68%, 0.0034); missed30 -2.52 (88%, 2.5e-09); missed60 -2.93 (98%, 2.7e-12); gone -1.97 (78%, 6.5e-07); wait0 -25.87 (100%, 9.1e-13); wait60 -33.92 (100%, 9.1e-13); wait120 -15.08 (100%, 9.1e-13)
+h=1 vs mta_cal: mae -9.17 (100%, 9.1e-13); within60 +2.69 (0%, 9.1e-13); missed0 -8.77 (100%, 9.1e-13); missed30 -13.97 (100%, 9.1e-13); missed60 -0.10 (44%, 0.42); gone -11.70 (100%, 9.1e-13); wait0 -124.97 (100%, 9.1e-13); wait60 -4.46 (100%, 9.1e-13); wait120 -4.91 (100%, 9.1e-13)
+h=2 vs mta_cal: mae -10.68 (100%, 9.1e-13); within60 +6.72 (0%, 9.1e-13); missed0 -7.92 (100%, 9.1e-13); missed30 -11.00 (100%, 9.1e-13); missed60 -4.85 (100%, 9.1e-13); gone -9.74 (100%, 9.1e-13); wait0 -121.23 (100%, 9.1e-13); wait60 -40.91 (100%, 9.1e-13); wait120 -5.56 (100%, 9.1e-13)
+h=3 vs mta_cal: mae -10.60 (100%, 9.1e-13); within60 +6.26 (0%, 9.1e-13); missed0 -6.48 (100%, 9.1e-13); missed30 -8.51 (100%, 9.1e-13); missed60 -5.65 (100%, 9.1e-13); gone -7.70 (100%, 9.1e-13); wait0 -99.38 (100%, 9.1e-13); wait60 -59.67 (100%, 9.1e-13); wait120 -1.95 (88%, 9.2e-08)
+h=4 vs mta_cal: mae -11.53 (100%, 9.1e-13); within60 +6.07 (0%, 9.1e-13); missed0 -5.81 (100%, 9.1e-13); missed30 -7.52 (100%, 9.1e-13); missed60 -6.06 (100%, 9.1e-13); gone -6.84 (100%, 9.1e-13); wait0 -89.28 (100%, 9.1e-13); wait60 -69.24 (100%, 9.1e-13); wait120 -7.34 (100%, 9.1e-13)
+h=5 vs mta_cal: mae -12.50 (100%, 9.1e-13); within60 +5.65 (0%, 9.1e-13); missed0 -5.12 (100%, 9.1e-13); missed30 -6.67 (100%, 9.1e-13); missed60 -6.00 (100%, 9.1e-13); gone -6.03 (100%, 9.1e-13); wait0 -77.71 (100%, 9.1e-13); wait60 -69.76 (100%, 9.1e-13); wait120 -15.91 (100%, 9.1e-13)
+exit code 0
