@@ -1,0 +1,163 @@
+earlier family: 280 tests
+arrival_point_manhattan_full: 72 tests
+delay_manhattan_full: 180 tests
+rider_manhattan_full: 135 tests
+rider_manhattan_full_publish: 135 tests
+802 tests; raw p < 0.05: 730; Holm-adjusted p < 0.05: 696
+  revision_split_manhattan_graph | [blocked days] graph L1 random vs lgbm blocked [all]: p=1.9e-06 Holm 0.0003
+  revision_split_manhattan_lgbm | lgbm blocked vs lgbm chrono [all]: p=1.9e-06 Holm 0.0003
+  revision_split_manhattan_lgbm | lgbm blocked vs lgbm chrono [h1]: p=1.9e-06 Holm 0.0003
+  revision_split_manhattan_lgbm | lgbm blocked vs lgbm chrono [h2-5]: p=1.9e-06 Holm 0.0003
+  revision_split_manhattan_lgbm | lgbm blocked vs lgbm chrono [h6-10]: p=1.9e-06 Holm 0.0003
+  revision_split_manhattan_lgbm | lgbm blocked vs lgbm chrono [h11-15]: p=1.9e-06 Holm 0.0003
+  revision_split_manhattan_lgbm | lgbm blocked vs lgbm chrono [h16-20]: p=1.9e-06 Holm 0.0003
+  revision_split_manhattan_lgbm | lgbm random vs lgbm blocked [all]: p=1.9e-06 Holm 0.0003
+  revision_split_manhattan_lgbm | lgbm random vs lgbm blocked [h1]: p=1.9e-06 Holm 0.0003
+  revision_split_manhattan_lgbm | lgbm random vs lgbm blocked [h2-5]: p=1.9e-06 Holm 0.0003
+  revision_split_manhattan_lgbm | lgbm random vs lgbm blocked [h6-10]: p=1.9e-06 Holm 0.0003
+  revision_split_manhattan_lgbm | lgbm random vs lgbm blocked [h11-15]: p=1.9e-06 Holm 0.0003
+  revision_split_manhattan_lgbm | lgbm random vs lgbm blocked [h16-20]: p=1.9e-06 Holm 0.0003
+  paired_paper_manhattan_full | hist_avg vs mta [all]: p=3e-06 Holm 0.00043
+  revision_split_manhattan_lgbm | [blocked days] lgbm blocked vs q chrono [all]: p=3.8e-06 Holm 0.00054
+  rider_manhattan_full | h=5 vs lgbm wait120: p=4.2e-06 Holm 0.0006
+  rider_manhattan_full | h=1 vs lgbm within60: p=4.3e-06 Holm 0.00061
+  delay_manhattan_full | all common rows [h6-10] without ours-gwn -0.34 better 87.8% of 41d: p=4.5e-06 Holm 0.00063
+  delay_manhattan_full | bus not yet arrived in either setting [h6-10] without ours-gwn -0.34 better 87.8% of 41d: p=4.5e-06 Holm 0.00063
+  rider_manhattan_full_publish | h=1 vs lgbm within60: p=5.8e-06 Holm 0.0008
+  paired_paper_brooklyn_full | xfer: ind vs seq [all]: p=7.3e-06 Holm 0.001
+  revision_split_manhattan_lgbm | [blocked days] lgbm blocked vs graph L1 chrono [all]: p=1.3e-05 Holm 0.0018
+  rider_manhattan_full_publish | h=2 vs lgbm wait60: p=1.3e-05 Holm 0.0018
+  revision_cpu_manhattan_full_grace | q vs mta_cal_g60 excl [h1]: p=1.4e-05 Holm 0.0019
+  revision_cpu_manhattan_full_grace | q vs mta_g60 excl [h1]: p=1.5e-05 Holm 0.002
+  revision_gpu_manhattan_full | tgcn vs a3tgcn [all]: p=1.8e-05 Holm 0.0024
+  delay_manhattan_full | all common rows [h1] with ours-gwn -0.03 better 87.8% of 41d: p=2e-05 Holm 0.0026
+  paired_paper_manhattan_full | q vs gwnet_q [all]: p=2.6e-05 Holm 0.0034
+  rider_manhattan_full | h=4 vs lgbm wait120: p=3.5e-05 Holm 0.0045
+  rider_manhattan_full_publish | h=2 vs lgbm wait0: p=4.3e-05 Holm 0.0055
+  revision_cpu_manhattan_full | q vs orig, seed 1: pooled 96.605 vs 96.749 d=-0.144 | better 80.5% of 41d p=5.6e-05: p=5.6e-05 Holm 0.0071
+  rider_manhattan_full | h=3 vs lgbm wait60: p=6e-05 Holm 0.0076
+  revision_cpu_manhattan_full | q vs gwnet, seed 1: pooled 96.605 vs 96.899 d=-0.295 | better 78.0% of 41d p=6.5e-05: p=6.5e-05 Holm 0.0081
+  delay_manhattan_full | all common rows [h6-10] with ours-gwn -0.21 better 80.5% of 41d: p=6.5e-05 Holm 0.0081
+  delay_manhattan_full | bus not yet arrived in either setting [h6-10] with ours-gwn -0.21 better 80.5% of 41d: p=6.5e-05 Holm 0.0081
+  delay_manhattan_full | all common rows [h1] with ours-lgbm +0.22 better 19.5% of 41d: p=6.9e-05 Holm 0.0084
+  rider_manhattan_full_publish | h=1 vs lgbm mae: p=6.9e-05 Holm 0.0084
+  revision_cpu_manhattan_full | stgnn_no_mta vs gwnet [all]: p=7.4e-05 Holm 0.0089
+  revision_gpu_manhattan_full | shared graph vs per-route graph [h16-20]: p=0.00013 Holm 0.015
+  paired_paper_brooklyn_full | q vs qsdrop [all]: p=0.00019 Holm 0.022
+  revision_split_manhattan_lgbm | [mixed, as in the paper] lgbm random(matched) vs qsdrop chrono [all]: p=0.0002 Holm 0.023
+  rider_manhattan_full_publish | h=3 vs lgbm wait60: p=0.0002 Holm 0.023
+  delay_manhattan_full | bus not yet arrived in either setting [all] without ours-gwn -0.24 better 80.5% of 41d: p=0.00023 Holm 0.026
+  revision3_manhattan_full_deplabels |   [gap <= 60] ours vs gwnet: pooled d -0.234 | daily d -0.220 better 80.5% p=0.00026: p=0.00026 Holm 0.03
+  paired_paper_manhattan_full | q vs gwnet [all]: p=0.00027 Holm 0.031
+  revision3_manhattan_full_deplabels |   [gap <= 90] ours vs gwnet: pooled d -0.235 | daily d -0.220 better 80.5% p=0.00027: p=0.00027 Holm 0.031
+  delay_manhattan_full | all common rows [all] without ours-gwn -0.23 better 80.5% of 41d: p=0.00027 Holm 0.031
+  revision_cpu_manhattan_full | [causal-flag rows,: p=0.00032 Holm 0.035
+  rider_manhattan_full_publish | h=1 vs lgbm missed30: p=0.00032 Holm 0.035
+  rider_manhattan_full_publish | h=2 vs lgbm wait120: p=0.00032 Holm 0.035
+  revision3_manhattan_full_deplabels |   [gap <= 30] ours vs gwnet: pooled d -0.222 | daily d -0.208 better 78.0% p=0.00043: p=0.00043 Holm 0.046
+  rider_manhattan_full_publish | h=2 vs lgbm gone: p=0.00051 Holm 0.054 <- no longer < 0.05
+  revision3_manhattan_full_deplabels |   [gap <= 45] ours vs gwnet: pooled d -0.218 | daily d -0.203 better 78.0% p=0.00054: p=0.00054 Holm 0.057 <- no longer < 0.05
+  delay_manhattan_full | bus not yet arrived in either setting [h1] with ours-gwn -0.03 better 82.9% of 41d: p=0.00054 Holm 0.057 <- no longer < 0.05
+  revision_split_manhattan_lgbm | lgbm random(matched) vs lgbm chrono [h1]: p=0.00071 Holm 0.073 <- no longer < 0.05
+  rider_manhattan_full_publish | h=2 vs lgbm missed0: p=0.00087 Holm 0.089 <- no longer < 0.05
+  revision_cpu_manhattan_full | q vs gwnet, seed 0: pooled 96.791 vs 97.006 d=-0.216 | better 73.2% of 41d p=0.00097: p=0.00097 Holm 0.098 <- no longer < 0.05
+  revision_cpu_manhattan_full | staeformer vs seq, seed 2: pooled 99.284 vs 98.825 d=+0.459 | better 29.3% of 41d p=0.0014: p=0.0014 Holm 0.14 <- no longer < 0.05
+  rider_manhattan_full | h=4 vs lgbm wait60: p=0.0015 Holm 0.15 <- no longer < 0.05
+  revision_cpu_manhattan_full | q vs gwnet_q, seed 0: pooled 96.791 vs 97.019 d=-0.228 | better 73.2% of 41d p=0.0021: p=0.0021 Holm 0.21 <- no longer < 0.05
+  paired_paper_manhattan_full | q vs lgbm [h1]: p=0.0025 Holm 0.24 <- no longer < 0.05
+  delay_manhattan_full | all common rows [h1] without ours-lgbm +0.18 better 24.4% of 41d: p=0.0025 Holm 0.24 <- no longer < 0.05
+  rider_manhattan_full | h=1 vs lgbm mae: p=0.0025 Holm 0.24 <- no longer < 0.05
+  revision_cpu_manhattan_full | q vs gwnet, seed 2: pooled 96.794 vs 96.988 d=-0.194 | better 75.6% of 41d p=0.0033: p=0.0033 Holm 0.31 <- no longer < 0.05
+  rider_manhattan_full_publish | h=4 vs lgbm wait60: p=0.0034 Holm 0.32 <- no longer < 0.05
+  rider_manhattan_full_publish | h=5 vs mta missed0: p=0.0034 Holm 0.32 <- no longer < 0.05
+  delay_manhattan_full | all common rows [h11-15] without ours-gwn -0.22 better 73.2% of 41d: p=0.0047 Holm 0.43 <- no longer < 0.05
+  delay_manhattan_full | bus not yet arrived in either setting [h11-15] without ours-gwn -0.22 better 73.2% of 41d: p=0.0047 Holm 0.43 <- no longer < 0.05
+  rider_manhattan_full_publish | h=2 vs lgbm missed30: p=0.0049 Holm 0.44 <- no longer < 0.05
+  rider_manhattan_full_publish | h=5 vs lgbm wait120: p=0.0067 Holm 0.59 <- no longer < 0.05
+  revision_cpu_manhattan_full | q vs orig, seed 0: pooled 96.791 vs 96.892 d=-0.101 | better 61.0% of 41d p=0.01: p=0.01 Holm 0.87 <- no longer < 0.05
+  paired_paper_manhattan_full | cold: ind vs indnone [all]: p=0.014 Holm 1 <- no longer < 0.05
+  revision_cpu_manhattan_full | orig vs gwnet, seed 2: pooled 97.125 vs 96.988 d=+0.137 | better 34.1% of 41d p=0.017: p=0.017 Holm 1 <- no longer < 0.05
+  delay_manhattan_full | all common rows [all] with ours-gwn -0.10 better 68.3% of 41d: p=0.018 Holm 1 <- no longer < 0.05
+  delay_manhattan_full | bus not yet arrived in either setting [all] with ours-gwn -0.10 better 68.3% of 41d: p=0.019 Holm 1 <- no longer < 0.05
+  revision_cpu_manhattan_full | orig vs gwnet, seed 1: pooled 96.749 vs 96.899 d=-0.150 | better 68.3% of 41d p=0.023: p=0.023 Holm 1 <- no longer < 0.05
+  paired_paper_manhattan_full | hist_avg vs mta_cal [all]: p=0.024 Holm 1 <- no longer < 0.05
+  rider_manhattan_full_publish | h=5 vs lgbm wait60: p=0.024 Holm 1 <- no longer < 0.05
+  rider_manhattan_full | h=5 vs lgbm wait60: p=0.025 Holm 1 <- no longer < 0.05
+  revision_cpu_manhattan_full | orig vs gwnet, seed 0: pooled 96.892 vs 97.006 d=-0.114 | better 65.9% of 41d p=0.028: p=0.028 Holm 1 <- no longer < 0.05
+  revision_gpu_manhattan_full | ours transductive + unknown vs no graph, inductive inputs [all]: p=0.031 Holm 1 <- no longer < 0.05
+  rider_manhattan_full | h=1 vs lgbm wait0: p=0.038 Holm 1 <- no longer < 0.05
+  rider_manhattan_full | h=2 vs lgbm wait120: p=0.038 Holm 1 <- no longer < 0.05
+  revision_split_manhattan_lgbm | [mixed, as in the paper] lgbm random(matched) vs graph L1 chrono [all]: p=0.044 Holm 1 <- no longer < 0.05
+  rider_manhattan_full | h=2 vs lgbm wait0: p=0.048 Holm 1 <- no longer < 0.05
+  rider_manhattan_full_publish | h=3 vs lgbm missed30: p=0.053 Holm 1
+  rider_manhattan_full_publish | h=3 vs lgbm wait0: p=0.056 Holm 1
+  rider_manhattan_full | h=3 vs lgbm wait120: p=0.067 Holm 1
+  rider_manhattan_full | h=1 vs lgbm missed60: p=0.069 Holm 1
+  rider_manhattan_full_publish | h=4 vs lgbm wait120: p=0.08 Holm 1
+  rider_manhattan_full | h=2 vs lgbm gone: p=0.085 Holm 1
+  rider_manhattan_full_publish | h=3 vs lgbm gone: p=0.087 Holm 1
+  paired_paper_manhattan_full | staeformer vs seq [all]: p=0.1 Holm 1
+  rider_manhattan_full | h=2 vs lgbm missed30: p=0.1 Holm 1
+  rider_manhattan_full_publish | h=3 vs lgbm missed0: p=0.1 Holm 1
+  rider_manhattan_full | h=2 vs lgbm missed0: p=0.13 Holm 1
+  rider_manhattan_full | h=3 vs lgbm missed30: p=0.14 Holm 1
+  rider_manhattan_full | h=1 vs lgbm gone: p=0.18 Holm 1
+  delay_manhattan_full | all common rows [h11-15] with ours-gwn -0.06 better 63.4% of 41d: p=0.19 Holm 1
+  delay_manhattan_full | bus not yet arrived in either setting [h11-15] with ours-gwn -0.06 better 63.4% of 41d: p=0.19 Holm 1
+  rider_manhattan_full | h=1 vs lgbm missed30: p=0.19 Holm 1
+  delay_manhattan_full | bus not yet arrived in either setting [h1] without ours-lgbm +0.09 better 36.6% of 41d: p=0.21 Holm 1
+  rider_manhattan_full | h=3 vs lgbm missed0: p=0.22 Holm 1
+  rider_manhattan_full_publish | h=4 vs lgbm missed30: p=0.23 Holm 1
+  rider_manhattan_full | h=4 vs lgbm missed30: p=0.24 Holm 1
+  rider_manhattan_full | h=1 vs lgbm wait60: p=0.25 Holm 1
+  rider_manhattan_full | h=4 vs lgbm missed0: p=0.25 Holm 1
+  revision_cpu_manhattan_full | staeformer vs seq, seed 0: pooled 98.863 vs 99.013 d=-0.150 | better 51.2% of 41d p=0.26: p=0.26 Holm 1
+  rider_manhattan_full | h=3 vs lgbm gone: p=0.26 Holm 1
+  delay_manhattan_full | all common rows [h16-20] without ours-gwn -0.07 better 58.5% of 41d: p=0.29 Holm 1
+  delay_manhattan_full | bus not yet arrived in either setting [h16-20] without ours-gwn -0.07 better 58.5% of 41d: p=0.29 Holm 1
+  rider_manhattan_full_publish | h=4 vs lgbm missed0: p=0.29 Holm 1
+  delay_manhattan_full | all common rows [h16-20] with ours-gwn +0.15 better 46.3% of 41d: p=0.3 Holm 1
+  delay_manhattan_full | bus not yet arrived in either setting [h16-20] with ours-gwn +0.15 better 46.3% of 41d: p=0.3 Holm 1
+  rider_manhattan_full | h=1 vs lgbm missed0: p=0.31 Holm 1
+  rider_manhattan_full | h=2 vs lgbm missed60: p=0.31 Holm 1
+  rider_manhattan_full | h=4 vs lgbm gone: p=0.31 Holm 1
+  paired_paper_manhattan_full | stgnn_mta vs gwnet [all]: p=0.34 Holm 1
+  paired_extra_manhattan_full | cold: seq_v2 vs seq_ho [all]: p=0.35 Holm 1
+  revision_cpu_manhattan_full | staeformer vs seq, seed 1: pooled 99.057 vs 99.037 d=+0.019 | better 41.5% of 41d p=0.35: p=0.35 Holm 1
+  rider_manhattan_full | h=3 vs lgbm wait0: p=0.35 Holm 1
+  delay_manhattan_full | all common rows [h16-20] with delay effect ours +0.03 lower 41.5%: p=0.36 Holm 1
+  delay_manhattan_full | bus not yet arrived in either setting [h16-20] with delay effect ours +0.03 lower 41.5%: p=0.36 Holm 1
+  revision_gpu_manhattan_full | gwnet + unknown vs no graph, inductive inputs [all]: p=0.37 Holm 1
+  rider_manhattan_full | h=5 vs lgbm missed0: p=0.4 Holm 1
+  rider_manhattan_full_publish | h=4 vs lgbm gone: p=0.4 Holm 1
+  rider_manhattan_full_publish | h=1 vs mta_cal missed60: p=0.42 Holm 1
+  rider_manhattan_full | h=5 vs lgbm missed30: p=0.43 Holm 1
+  rider_manhattan_full | h=5 vs lgbm gone: p=0.43 Holm 1
+  paired_paper_brooklyn_full | q vs orig [all]: p=0.44 Holm 1
+  rider_manhattan_full_publish | h=2 vs mta wait120: p=0.45 Holm 1
+  revision_gpu_manhattan_full | gwnet + unknown vs no graph [all]: p=0.49 Holm 1
+  rider_manhattan_full_publish | h=2 vs lgbm missed60: p=0.51 Holm 1
+  rider_manhattan_full_publish | h=5 vs lgbm missed30: p=0.51 Holm 1
+  revision_gpu_manhattan_full | ours transductive + unknown vs no graph [all]: p=0.54 Holm 1
+  delay_manhattan_full | bus not yet arrived in either setting [h1] with ours-lgbm +0.02 better 41.5% of 41d: p=0.55 Holm 1
+  delay_manhattan_full | all common rows [h11-15] with delay effect ours -0.03 lower 51.2%: p=0.56 Holm 1
+  delay_manhattan_full | bus not yet arrived in either setting [h11-15] with delay effect ours -0.03 lower 51.2%: p=0.56 Holm 1
+  rider_manhattan_full_publish | h=5 vs lgbm gone: p=0.58 Holm 1
+  rider_manhattan_full_publish | h=5 vs lgbm missed0: p=0.59 Holm 1
+  rider_manhattan_full_publish | h=5 vs lgbm wait0: p=0.61 Holm 1
+  revision_split_manhattan_lgbm | [mixed, as in the paper] lgbm random(matched) vs q chrono [all]: p=0.69 Holm 1
+  paired_paper_brooklyn_full | q vs gwnet [all]: p=0.71 Holm 1
+  rider_manhattan_full_publish | h=1 vs lgbm missed60: p=0.78 Holm 1
+  rider_manhattan_full | h=4 vs lgbm missed60: p=0.8 Holm 1
+  rider_manhattan_full | h=4 vs lgbm wait0: p=0.81 Holm 1
+  rider_manhattan_full_publish | h=4 vs lgbm missed60: p=0.81 Holm 1
+  rider_manhattan_full_publish | h=4 vs lgbm wait0: p=0.82 Holm 1
+  paired_paper_manhattan_full | cold: ind vs indlen [all]: p=0.83 Holm 1
+  rider_manhattan_full | h=5 vs lgbm missed60: p=0.83 Holm 1
+  revision_cpu_manhattan_full | q vs gwnet_q, seed 2: pooled 96.794 vs 96.772 d=+0.022 | better 43.9% of 41d p=0.84: p=0.84 Holm 1
+  rider_manhattan_full_publish | h=3 vs lgbm wait120: p=0.86 Holm 1
+  rider_manhattan_full | h=3 vs lgbm missed60: p=0.96 Holm 1
+  rider_manhattan_full | h=5 vs lgbm wait0: p=0.96 Holm 1
+  rider_manhattan_full_publish | h=3 vs lgbm missed60: p=0.96 Holm 1
+  rider_manhattan_full_publish | h=5 vs lgbm missed60: p=0.96 Holm 1
+  rider_manhattan_full_publish | h=1 vs lgbm wait60: p=1 Holm 1
