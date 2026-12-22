@@ -1,0 +1,3 @@
+# Publication-time variant: Graph WaveNet encoder (seed 2 is in publish_a.txt).
+gwnet_mta 0 --encoder gwnet
+gwnet_mta_s1 1 --encoder gwnet

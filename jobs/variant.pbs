@@ -1,0 +1,40 @@
+#PBS -N bus_eta_variant
+#PBS -l select=1:ncpus=24:mem=120gb,walltime=12:00:00
+#PBS -q workq
+#PBS -j oe
+#
+# Rebuild the Manhattan data with a data variant (config.VARIANT) and rerun the CPU models on it.
+# Raw data, static tables, graph and context are links to the main folders. From the repo root:
+#   qsub jobs/variant.pbs                                      # data, packs and baselines
+#   qsub -v STEPS="hist lgbm" jobs/variant.pbs                 # historical average, LightGBM
+# then the neural models: train on the GPU (jobs/plans/publish_*.txt) and score the full test
+# period (jobs/plans/publish_full_*.txt with BUS_ETA_EVAL_FRAC=1).
+
+cd "${PBS_O_WORKDIR}"
+source /apps/anaconda3/bin/activate bus_eta
+export PYTHONUNBUFFERED=1 BUS_ETA_VARIANT=${BUS_ETA_VARIANT:-publish}
+export POLARS_MAX_THREADS=${NCPUS}
+D=data/$BUS_ETA_VARIANT
+mkdir -p jobs/logs $D/interim $D/processed
+[[ -e $D/raw ]] || ln -s ../raw $D/raw
+for x in static graph context; do [[ -e $D/interim/$x ]] || ln -s ../../interim/$x $D/interim/$x; done
+LOG="jobs/logs/variant_${BUS_ETA_VARIANT}_${PBS_JOBID%%.*}.log"
+R="--start 2026-03-01 --end 2026-10-11"
+step() { echo "== $* ($(date +%T))"; "$@" || { echo "FAILED: $*"; exit 1; }; }
+{
+  echo "node $(hostname), NCPUS=${NCPUS}, variant $BUS_ETA_VARIANT"
+  for s in ${STEPS:-arrivals samples state packs base}; do
+    case $s in
+      arrivals) POLARS_MAX_THREADS=2 step python -m bus_eta.arrivals $R ;;
+      samples)  POLARS_MAX_THREADS=2 step python -m bus_eta.samples $R ;;
+      state)    step python -m bus_eta.network_state ;;
+      packs)    step python -m bus_eta.models.stgnn_data
+                BUS_ETA_EVAL_FRAC=1 step python -m bus_eta.models.stgnn_data --stats-from $D/processed/nn/stats.json --out nn_full ;;
+      base)     BUS_ETA_EVAL_FRAC=1 step python -m bus_eta.models.baselines ;;
+      hist)     BUS_ETA_EVAL_FRAC=1 step python -m bus_eta.models.hist_avg ;;
+      lgbm)     BUS_ETA_EVAL_FRAC=1 step python -m bus_eta.models.lgbm --name lgbm_mta --use-mta --train-frac 0.2 ;;
+    esac
+  done
+  echo VARIANT_DONE
+} > "$LOG" 2>&1
+echo "log: $LOG"

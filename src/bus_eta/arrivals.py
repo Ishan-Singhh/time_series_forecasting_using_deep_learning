@@ -10,7 +10,9 @@ bus crossed each stop are linearly interpolated between the two bracketing pings
 arr_gap_s / dep_gap_s are the time gaps between the bracketing pings, i.e. how much
 interpolation the label involved; downstream code filters on them. arr_seen / dep_seen are
 the timestamps of the ping that revealed each crossing: the earliest moment a real-time
-system could know about it, which is what causal features and issue times must use.
+system could know about it, which is what causal features and issue times must use. With
+BUS_ETA_VARIANT=publish they are the time that ping was first *published* in the feed (a median
+13 s later); crossing times and gaps still come from the GPS timestamps.
 
 Output: data/interim/arrivals/<YYYY-MM-DD>.parquet, keyed by service date. The RT archive is split into UTC days, and a service day runs from ~04:00 UTC
 on d to ~08:00 UTC on d+1, so day d reads the archive files of d and d+1 and keeps the trips
@@ -27,7 +29,7 @@ import numpy as np
 import polars as pl
 from numba import njit
 
-from bus_eta.config import INTERIM, RAW_RT, TIMEZONE, n_cpus
+from bus_eta.config import INTERIM, RAW_RT, TIMEZONE, VARIANT, n_cpus
 from bus_eta.geo import project_track, to_xy
 from bus_eta.parallel import day_range, run_days, write_atomic
 
@@ -72,6 +74,16 @@ def crossing_times(t, d, thresholds):
     return out_t, out_gap, out_seen
 
 
+def publication_times(seen, t, pub):
+    """Publication time of the pings with timestamps `seen` (nan stays nan), for a track with ping
+    times t and publication times pub. Running maximum: a crossing also needs the pings before it."""
+    pub = np.maximum.accumulate(np.maximum(pub, t))   # the two clocks differ by up to 2 s
+    out = np.full(len(seen), np.nan)
+    ok = ~np.isnan(seen)
+    out[ok] = pub[np.searchsorted(t, seen[ok])]
+    return out
+
+
 def load_static():
     trips = pl.read_parquet(STATIC / "trips.parquet")
     stop_times = pl.read_parquet(STATIC / "stop_times.parquet")
@@ -92,9 +104,10 @@ def build_day(d: date, static) -> pl.DataFrame | None:
 
     vp = (
         pl.read_parquet(vp_paths, columns=["trip_id", "start_date", "vehicle_id", "timestamp",
-                                           "latitude", "longitude", "stop_id"])
+                                           "latitude", "longitude", "stop_id", "feed_timestamp"])
         .filter(pl.col("start_date").is_in([(d - timedelta(days=1)).strftime("%Y%m%d"), d.strftime("%Y%m%d")]))
         .drop_nulls(["trip_id", "start_date", "latitude", "longitude", "timestamp"])
+        .with_columns(pl.col("feed_timestamp").min().over("vehicle_id", "timestamp"))
         .unique(["vehicle_id", "timestamp"], keep="first")  # the two files may repeat a ping at the seam
         .join(trips.select("pick", "trip_id", "shape_id", "pattern_id"), on="trip_id", how="inner")
     )
@@ -153,6 +166,9 @@ def build_day(d: date, static) -> pl.DataFrame | None:
         sd = stops["dist_m"].to_numpy()
         t_arr, arr_gap, arr_seen = crossing_times(t_ok, d_ok, sd - ARRIVE_BEFORE_M)
         t_dep, dep_gap, dep_seen = crossing_times(t_ok, d_ok, sd + DEPART_AFTER_M)
+        if VARIANT == "publish":
+            pub = g["feed_timestamp"].to_numpy().astype(np.float64)[ok]
+            arr_seen, dep_seen = (publication_times(s, t_ok, pub) for s in (arr_seen, dep_seen))
         parts.append(stops.select("stop_idx", "stop_id", "dist_m").with_columns(
             pl.lit(trip_id).alias("trip_id"), pl.lit(start_date).alias("start_date"),
             pl.Series("t_arr", t_arr), pl.Series("arr_gap_s", arr_gap), pl.Series("arr_seen", arr_seen),

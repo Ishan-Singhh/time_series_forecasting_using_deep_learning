@@ -1,0 +1,4 @@
+# Full test period for publish_b.txt; run with BUS_ETA_EVAL_FRAC=1.
+gwnet_mta 0 --eval-only gwnet_mta --test-pack nn_full --main-table
+gwnet_mta_s1 0 --eval-only gwnet_mta_s1 --test-pack nn_full --main-table
+gwnet_mta_s2 0 --eval-only gwnet_mta_s2 --test-pack nn_full --main-table

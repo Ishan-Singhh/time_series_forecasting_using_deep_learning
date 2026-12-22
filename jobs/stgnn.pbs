@@ -50,7 +50,7 @@ LOG="jobs/logs/stgnn_${PBS_JOBID%%.*}.log"
   if [[ -n "$PLAN" ]]; then
     while read -r name seed extra; do
       [[ -z "$name" || $name == \#* ]] && continue
-      P="data${BUS_ETA_BOROUGH:+/$BUS_ETA_BOROUGH}/processed/preds"   # Manhattan: data/processed
+      P="data${BUS_ETA_BOROUGH:+/$BUS_ETA_BOROUGH}${BUS_ETA_VARIANT:+/$BUS_ETA_VARIANT}/processed/preds"   # Manhattan: data/processed
       [[ ${BUS_ETA_EVAL_FRAC:-0.25} != 0.25 ]] && P="${P}_full"           # full-test rescoring
       [[ -f $P/$name.parquet || -f $P/analysis/$name.parquet ]] && { echo "skip $name: done"; continue; }
       # RETRIES=n: a failed run (e.g. CUDA out of memory when another user's job grows) waits for

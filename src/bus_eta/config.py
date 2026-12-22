@@ -46,7 +46,13 @@ BOROUGH = os.environ.get("BUS_ETA_BOROUGH", "manhattan")
 assert BOROUGH in BOROUGHS, f"BUS_ETA_BOROUGH must be one of {list(BOROUGHS)}"
 B = BOROUGHS[BOROUGH]
 
-DATA = ROOT / B["data"]
+# Data variant: BUS_ETA_VARIANT=publish times everything by when a position was *published* in the
+# feed instead of when the bus recorded it (arrivals.py), under data/publish/. Raw data, static
+# tables, graph and context are links to the main folders (jobs/variant.pbs). Unset = the main setting.
+VARIANT = os.environ.get("BUS_ETA_VARIANT", "")
+assert VARIANT in ("", "publish"), "BUS_ETA_VARIANT must be unset or publish"
+
+DATA = ROOT / B["data"] / VARIANT
 RAW_RT = DATA / "raw" / "rt"
 RAW_STATIC = DATA / "raw" / "gtfs_static"
 INTERIM = DATA / "interim"

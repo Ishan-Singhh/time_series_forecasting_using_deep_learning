@@ -1,0 +1,8 @@
+# Publication-time variant (BUS_ETA_VARIANT=publish): our model, the same without a graph, one Graph WaveNet seed.
+stgnn_mta_q 0 --quantiles 0.05 0.1 0.25 0.5 0.75 0.9 0.95
+stgnn_mta_q_s1 1 --quantiles 0.05 0.1 0.25 0.5 0.75 0.9 0.95
+stgnn_mta_q_s2 2 --quantiles 0.05 0.1 0.25 0.5 0.75 0.9 0.95
+seq_mta 0 --no-graph
+seq_mta_s1 1 --no-graph
+seq_mta_s2 2 --no-graph
+gwnet_mta_s2 2 --encoder gwnet

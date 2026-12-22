@@ -1,0 +1,40 @@
+rows 102,417,984; with an issue time 102,417,984; y at 10 m equals the paper's y on 102,411,878 (99.9940%)
+fit rows: train 19,017,778 (5%), August 7,948,653
+valid targets per definition: 0 m 100,937,299, 10 m 102,414,951, 25 m 102,168,692, 50 m 101,728,580
+arrival at 10 m minus arrival at m (s), median / mean: 0 m +2.5 / +4.4, 10 m +0.0 / +0.0, 25 m -3.8 / -6.1, 50 m -10.2 / -15.2
+rows valid under all four definitions: 100,276,557 (97.91% of the main rows)
+
+10 m, all valid rows: ours 96.75 | MTA 117.97 | MTA calibrated (paper) 116.22
+ 0 m [all] n=100,276,557 mta 118.15 mta_train 116.28 mta_aug 116.41 ours 97.12 ours_aug 96.93 | ours-mta -21.03 better 100.0% of 41d p=9.1e-13 | ours-mta_train -19.16 better 100.0% of 41d p=9.1e-13 | ours_aug-mta_aug -19.48 better 100.0% of 41d p=9.1e-13
+ 0 m [h1] n=6,361,164 mta 40.46 mta_train 38.76 mta_aug 38.75 ours 30.12 ours_aug 29.87 | ours-mta -10.34 better 100.0% of 41d p=9.1e-13 | ours-mta_train -8.65 better 100.0% of 41d p=9.1e-13 | ours_aug-mta_aug -8.87 better 100.0% of 41d p=9.1e-13
+ 0 m [h2-5] n=27,536,859 mta 69.22 mta_train 70.48 mta_aug 70.65 ours 57.27 ours_aug 57.31 | ours-mta -11.95 better 100.0% of 41d p=9.1e-13 | ours-mta_train -13.21 better 100.0% of 41d p=9.1e-13 | ours_aug-mta_aug -13.34 better 100.0% of 41d p=9.1e-13
+ 0 m [h6-10] n=28,009,524 mta 113.30 mta_train 113.03 mta_aug 113.16 ours 95.26 ours_aug 95.14 | ours-mta -18.04 better 100.0% of 41d p=9.1e-13 | ours-mta_train -17.78 better 100.0% of 41d p=9.1e-13 | ours_aug-mta_aug -18.02 better 100.0% of 41d p=9.1e-13
+ 0 m [h11-15] n=21,589,239 mta 153.83 mta_train 150.33 mta_aug 150.44 ours 126.69 ours_aug 126.40 | ours-mta -27.13 better 100.0% of 41d p=9.1e-13 | ours-mta_train -23.64 better 100.0% of 41d p=9.1e-13 | ours_aug-mta_aug -24.03 better 100.0% of 41d p=9.1e-13
+ 0 m [h16-20] n=16,779,771 mta 190.10 mta_train 182.42 mta_aug 182.58 ours 152.97 ours_aug 152.45 | ours-mta -37.13 better 100.0% of 41d p=9.1e-13 | ours-mta_train -29.45 better 100.0% of 41d p=9.1e-13 | ours_aug-mta_aug -30.14 better 100.0% of 41d p=9.1e-13
+ 0 m signed error (prediction - arrival), median: MTA -7.95, ours -7.10
+
+10 m [all] n=100,276,557 mta 117.36 mta_train 115.63 mta_aug 115.72 ours 96.37 ours_aug 96.40 | ours-mta -20.99 better 100.0% of 41d p=9.1e-13 | ours-mta_train -19.26 better 100.0% of 41d p=9.1e-13 | ours_aug-mta_aug -19.32 better 100.0% of 41d p=9.1e-13
+10 m [h1] n=6,361,164 mta 40.85 mta_train 37.63 mta_aug 37.59 ours 28.71 ours_aug 28.84 | ours-mta -12.14 better 100.0% of 41d p=9.1e-13 | ours-mta_train -8.92 better 100.0% of 41d p=9.1e-13 | ours_aug-mta_aug -8.75 better 100.0% of 41d p=9.1e-13
+10 m [h2-5] n=27,536,859 mta 68.99 mta_train 69.72 mta_aug 69.87 ours 56.46 ours_aug 56.67 | ours-mta -12.53 better 100.0% of 41d p=9.1e-13 | ours-mta_train -13.26 better 100.0% of 41d p=9.1e-13 | ours_aug-mta_aug -13.20 better 100.0% of 41d p=9.1e-13
+10 m [h6-10] n=28,009,524 mta 112.40 mta_train 112.43 mta_aug 112.53 ours 94.58 ours_aug 94.65 | ours-mta -17.82 better 100.0% of 41d p=9.1e-13 | ours-mta_train -17.86 better 100.0% of 41d p=9.1e-13 | ours_aug-mta_aug -17.87 better 100.0% of 41d p=9.1e-13
+10 m [h11-15] n=21,589,239 mta 152.59 mta_train 149.80 mta_aug 149.86 ours 126.05 ours_aug 125.98 | ours-mta -26.54 better 100.0% of 41d p=9.1e-13 | ours-mta_train -23.75 better 100.0% of 41d p=9.1e-13 | ours_aug-mta_aug -23.88 better 100.0% of 41d p=9.1e-13
+10 m [h16-20] n=16,779,771 mta 188.67 mta_train 181.90 mta_aug 181.99 ours 152.32 ours_aug 152.06 | ours-mta -36.34 better 100.0% of 41d p=9.1e-13 | ours-mta_train -29.58 better 100.0% of 41d p=9.1e-13 | ours_aug-mta_aug -29.94 better 100.0% of 41d p=9.1e-13
+10 m signed error (prediction - arrival), median: MTA -3.84, ours -3.13
+
+25 m [all] n=100,276,557 mta 116.72 mta_train 114.94 mta_aug 115.04 ours 95.79 ours_aug 95.82 | ours-mta -20.93 better 100.0% of 41d p=9.1e-13 | ours-mta_train -19.15 better 100.0% of 41d p=9.1e-13 | ours_aug-mta_aug -19.21 better 100.0% of 41d p=9.1e-13
+25 m [h1] n=6,361,164 mta 42.31 mta_train 36.42 mta_aug 36.42 ours 27.79 ours_aug 27.73 | ours-mta -14.52 better 100.0% of 41d p=9.1e-13 | ours-mta_train -8.63 better 100.0% of 41d p=9.1e-13 | ours_aug-mta_aug -8.68 better 100.0% of 41d p=9.1e-13
+25 m [h2-5] n=27,536,859 mta 69.25 mta_train 68.83 mta_aug 68.98 ours 55.93 ours_aug 55.97 | ours-mta -13.32 better 100.0% of 41d p=9.1e-13 | ours-mta_train -12.90 better 100.0% of 41d p=9.1e-13 | ours_aug-mta_aug -13.02 better 100.0% of 41d p=9.1e-13
+25 m [h6-10] n=28,009,524 mta 111.56 mta_train 111.80 mta_aug 111.90 ours 94.03 ours_aug 94.12 | ours-mta -17.53 better 100.0% of 41d p=9.1e-13 | ours-mta_train -17.77 better 100.0% of 41d p=9.1e-13 | ours_aug-mta_aug -17.77 better 100.0% of 41d p=9.1e-13
+25 m [h11-15] n=21,589,239 mta 151.24 mta_train 149.28 mta_aug 149.34 ours 125.49 ours_aug 125.54 | ours-mta -25.75 better 100.0% of 41d p=9.1e-13 | ours-mta_train -23.79 better 100.0% of 41d p=9.1e-13 | ours_aug-mta_aug -23.81 better 100.0% of 41d p=9.1e-13
+25 m [h16-20] n=16,779,771 mta 187.02 mta_train 181.42 mta_aug 181.52 ours 151.71 ours_aug 151.66 | ours-mta -35.31 better 100.0% of 41d p=9.1e-13 | ours-mta_train -29.71 better 100.0% of 41d p=9.1e-13 | ours_aug-mta_aug -29.86 better 100.0% of 41d p=9.1e-13
+25 m signed error (prediction - arrival), median: MTA +1.77, ours +2.34
+
+50 m [all] n=100,276,557 mta 116.39 mta_train 114.07 mta_aug 114.17 ours 95.68 ours_aug 95.12 | ours-mta -20.71 better 100.0% of 41d p=9.1e-13 | ours-mta_train -18.39 better 100.0% of 41d p=9.1e-13 | ours_aug-mta_aug -19.05 better 100.0% of 41d p=9.1e-13
+50 m [h1] n=6,361,164 mta 46.24 mta_train 35.21 mta_aug 35.20 ours 28.66 ours_aug 26.51 | ours-mta -17.59 better 100.0% of 41d p=9.1e-13 | ours-mta_train -6.55 better 100.0% of 41d p=9.1e-13 | ours_aug-mta_aug -8.69 better 100.0% of 41d p=9.1e-13
+50 m [h2-5] n=27,536,859 mta 70.57 mta_train 67.71 mta_aug 67.86 ours 56.19 ours_aug 55.10 | ours-mta -14.38 better 100.0% of 41d p=9.1e-13 | ours-mta_train -11.52 better 100.0% of 41d p=9.1e-13 | ours_aug-mta_aug -12.76 better 100.0% of 41d p=9.1e-13
+50 m [h6-10] n=28,009,524 mta 110.83 mta_train 110.98 mta_aug 111.08 ours 93.83 ours_aug 93.47 | ours-mta -17.00 better 100.0% of 41d p=9.1e-13 | ours-mta_train -17.14 better 100.0% of 41d p=9.1e-13 | ours_aug-mta_aug -17.60 better 100.0% of 41d p=9.1e-13
+50 m [h11-15] n=21,589,239 mta 149.56 mta_train 148.60 mta_aug 148.67 ours 125.09 ours_aug 124.99 | ours-mta -24.47 better 100.0% of 41d p=9.1e-13 | ours-mta_train -23.51 better 100.0% of 41d p=9.1e-13 | ours_aug-mta_aug -23.68 better 100.0% of 41d p=9.1e-13
+50 m [h16-20] n=16,779,771 mta 184.79 mta_train 180.79 mta_aug 180.89 ours 151.15 ours_aug 151.15 | ours-mta -33.64 better 100.0% of 41d p=9.1e-13 | ours-mta_train -29.63 better 100.0% of 41d p=9.1e-13 | ours_aug-mta_aug -29.74 better 100.0% of 41d p=9.1e-13
+50 m signed error (prediction - arrival), median: MTA +10.38, ours +10.81
+
+exit code 0
