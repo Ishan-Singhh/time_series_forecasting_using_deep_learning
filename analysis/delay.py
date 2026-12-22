@@ -8,6 +8,8 @@ not yet visible in the feed).
 
     BUS_ETA_EVAL_FRAC=1 python analysis/delay.py
 """
+import os
+
 import numpy as np
 import polars as pl
 from scipy.stats import wilcoxon
@@ -18,6 +20,8 @@ from paired_paper_lib import BANDS, seeds
 
 MODELS = {"ours": seeds("stgnn_mta_q"), "nograph": seeds("seq_mta"), "gwn": seeds("gwnet_mta"), "lgbm": ["lgbm_mta"],
           "hist": ["hist_avg"], "mta": ["mta"], "mta_cal": ["mta_cal"]}
+for m in os.environ.get("DELAY_SKIP", "").split():  # models whose delayed predictions are not there yet
+    MODELS.pop(m)
 K = ["trip_id", "start_date", "k", "h"]
 
 
@@ -53,10 +57,10 @@ def table(df: pl.DataFrame, title: str) -> None:
         lev = s.select(pl.col(cols).cast(pl.Float64).mean()).row(0, named=True)
         day = s.group_by("service_date").agg(pl.col(cols).cast(pl.Float64).mean()).sort("service_date")
         for t, lab in (("", "without"), ("_d", "with   ")):
-            print(f"[{bn}] {lab} n={s.height:,} " + " ".join(f"{m} {lev[m + t]:.2f}" for m in MODELS)
+            print(f"[{bn}] {lab} n={s.height:,} " + " ".join(f"{m} {lev[m + t]:.3f}" for m in MODELS)
                   + f" | within60 ours {100 * lev['w60_ours' + t]:.1f} mta {100 * lev['w60_mta' + t]:.1f}"
                   + f" | gain over mta {100 * (1 - lev['ours' + t] / lev['mta' + t]):.1f}%, mta_cal {100 * (1 - lev['ours' + t] / lev['mta_cal' + t]):.1f}%", flush=True)
-            for other in ("mta", "mta_cal", "lgbm", "nograph", "gwn"):
+            for other in [m for m in ("mta", "mta_cal", "lgbm", "nograph", "gwn") if m in MODELS]:
                 d = (day["ours" + t] - day[other + t]).to_numpy()
                 print(f"    ours-{other} {lev['ours' + t] - lev[other + t]:+.2f} better {np.mean(d < 0):.1%} of {len(d)}d p={wilcoxon(d).pvalue:.2g}")
         for m in ("ours", "lgbm", "mta", "mta_cal"):
