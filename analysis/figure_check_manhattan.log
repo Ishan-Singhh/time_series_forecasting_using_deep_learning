@@ -1,0 +1,85 @@
+20260901 2721952
+20260902 2765918
+20260903 2765061
+20260904 2192344
+20260905 528068
+20260906 2275599
+20260907 2212779
+20260908 2745550
+20260909 2675438
+20260910 2551435
+20260911 2603546
+20260912 2512210
+20260913 2202535
+20260914 2750974
+20260915 2674383
+20260916 2660204
+20260917 2707109
+20260918 2677301
+20260919 2235562
+20260920 1929818
+20260921 2600901
+20260922 2009729
+20260923 2546909
+20260924 2601644
+20260925 2789348
+20260926 2578268
+20260927 2314654
+20260928 2776910
+20260929 2747755
+20260930 2713462
+20261001 2730513
+20261002 2781659
+20261003 2347584
+20261004 2005133
+20261005 2824805
+20261006 2806161
+20261007 2735250
+20261008 2812267
+20261009 2871151
+20261010 2320455
+20261011 2115640
+rows 102417984 | by stops ahead: n equal True | largest difference (s) {'ours': 0.0, 'l1': 0.0, 'nograph': 0.0, 'lgbm': 0.0, 'hist': 0.0, 'mta': 0.0, 'mta_cal': 0.0}
+gain by stops ahead [0.48, 0.69, 0.9, 1.12, 1.33, 1.57, 1.78, 1.99, 2.18, 2.35, 2.55, 2.69, 2.85, 2.99, 3.15, 3.24, 3.43, 3.52, 3.61, 3.69]
+by hour: n equal True | largest difference (s) 3.694822225952521e-13 4.405364961712621e-13
+hidden stgnn_mta_q 0: 96.791, figure 96.791
+hidden stgnn_mta_q 25: 97.505, figure 97.505
+hidden stgnn_mta_q 50: 99.317, figure 99.317
+hidden stgnn_mta_q 75: 102.171, figure 102.171
+hidden stgnn_mta_q 90: 105.073, figure 105.073
+hidden gwnet_mta 0: 97.006, figure 97.006
+hidden gwnet_mta 25: 97.337, figure 97.337
+hidden gwnet_mta 50: 98.721, figure 98.721
+hidden gwnet_mta 75: 101.244, figure 101.244
+hidden gwnet_mta 90: 102.864, figure 102.864
+hidden stgnn_mta_qsdrop 0: 97.161, figure 97.161
+hidden stgnn_mta_qsdrop 25: 97.273, figure 97.273
+hidden stgnn_mta_qsdrop 50: 97.468, figure 97.468
+hidden stgnn_mta_qsdrop 75: 97.842, figure 97.842
+hidden stgnn_mta_qsdrop 90: 98.559, figure 98.559
+without graph: mean of three seeds 98.959, seed 0 99.013
+hour  0: n  2630789 gain +1.39 s [+1.05, +1.72] days with a gain 39/41
+hour  1: n  1463364 gain +1.07 s [+0.91, +1.23] days with a gain 40/41
+hour  2: n   744643 gain +0.17 s [-0.08, +0.43] days with a gain 23/41
+hour  3: n   666918 gain +0.67 s [+0.42, +0.92] days with a gain 31/40
+hour  4: n  1004268 gain +0.10 s [-0.10, +0.28] days with a gain 22/40
+hour  5: n  2283721 gain +0.61 s [+0.43, +0.78] days with a gain 35/40
+hour  6: n  4367499 gain +1.00 s [+0.74, +1.29] days with a gain 39/40
+hour  7: n  5566013 gain +2.56 s [+1.62, +3.66] days with a gain 37/40
+hour  8: n  5908606 gain +2.09 s [+1.32, +3.32] days with a gain 39/40
+hour  9: n  5771508 gain +1.65 s [+1.04, +2.57] days with a gain 38/40
+hour 10: n  5469360 gain +1.54 s [+1.23, +1.85] days with a gain 38/40
+hour 11: n  5184306 gain +2.09 s [+1.52, +2.78] days with a gain 39/40
+hour 12: n  5142649 gain +2.65 s [+1.71, +3.97] days with a gain 37/40
+hour 13: n  5378483 gain +2.36 s [+1.65, +3.30] days with a gain 39/40
+hour 14: n  5557490 gain +3.10 s [+2.16, +4.21] days with a gain 38/40
+hour 15: n  5954092 gain +3.42 s [+2.48, +4.41] days with a gain 38/40
+hour 16: n  6106703 gain +2.51 s [+1.52, +3.64] days with a gain 37/40
+hour 17: n  5907699 gain +2.53 s [+1.75, +3.60] days with a gain 38/40
+hour 18: n  5704353 gain +1.86 s [+1.48, +2.27] days with a gain 38/40
+hour 19: n  5272974 gain +1.50 s [+1.06, +2.16] days with a gain 38/41
+hour 20: n  4781334 gain +1.59 s [+1.29, +1.95] days with a gain 40/41
+hour 21: n  4319767 gain +1.89 s [+1.23, +2.61] days with a gain 38/40
+hour 22: n  3871024 gain +2.21 s [+1.20, +3.28] days with a gain 39/40
+hour 23: n  3360421 gain +1.35 s [+1.04, +1.71] days with a gain 36/40
+exit code 0
