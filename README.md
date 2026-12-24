@@ -197,4 +197,16 @@ and writes the log next to it:
 qsub -v SCRIPT=paired_paper,BUS_ETA_EVAL_FRAC=1 analysis/verify.pbs
 ```
 
+**8. Publication delay (Manhattan).** The same pipeline with every bus position known only from
+the moment the feed published it (data in `data/publish/`):
+
+```bash
+qsub jobs/variant.pbs                                      # data, packs and baselines
+qsub -v STEPS="hist lgbm" jobs/variant.pbs                 # historical average, LightGBM
+```
+
+Then train with `jobs/plans/publish_*.txt` and score with `jobs/plans/publish_full_*.txt`.
+`analysis/delay.py` compares both settings, `analysis/arrival_point.py` tests other definitions
+of arrival, and `analysis/rider.py` computes missed buses and waiting times.
+
 `jobs/submit_seq.sh` submits a queue of jobs one at a time, without dependency chains.
